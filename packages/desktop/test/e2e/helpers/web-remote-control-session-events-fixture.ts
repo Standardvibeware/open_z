@@ -25,6 +25,11 @@ export async function prepareWebRemoteControlSessionEventsFixture(options: {
   lastEnabledWorkspacePath?: string;
   regionalDesktop?: boolean;
 }): Promise<() => Promise<void>> {
+  // FORK: remote-control culled — mobile web server and the web client are gone in this fork.
+  // Throw before any side effects (relay, env patch) so a fail-fast leaves process.env clean.
+  if (options.webUrl) {
+    throw new Error("FORK: remote-control culled — webUrl fixture spawn is unavailable");
+  }
   let linkedProfileEnabled = false;
   const relay = await createFakeRelayV2({
     users: {
@@ -118,10 +123,6 @@ export async function prepareWebRemoteControlSessionEventsFixture(options: {
   };
   const previous = Object.fromEntries(Object.keys(envPatch).map((key) => [key, process.env[key]]));
   Object.assign(process.env, envPatch);
-  // FORK: remote-control culled — mobile web server and the web client are gone in this fork.
-  if (options.webUrl) {
-    throw new Error("FORK: remote-control culled — webUrl fixture spawn is unavailable");
-  }
   const desktopCredentials = options.regionalDesktop
     ? {
         "oauth:active_provider": "zai_cn",

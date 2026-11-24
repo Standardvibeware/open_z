@@ -10,8 +10,6 @@ import { setRendererViewport, clearRendererViewport } from "#e2e/helpers/rendere
 import type { VirtualProject } from "@zcode/services";
 import { selectNativeProjectDirectories } from "#e2e/helpers/project-sidebar";
 import { openScopeProjectSubmenu } from "#e2e/helpers/settings-scope-menu";
-import { spawn } from "node:child_process";
-import { once } from "node:events";
 import { join, basename, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -20,8 +18,6 @@ import {
   TID_TASK_SETTINGS_BUTTON,
   TID_TASK_ITEM,
   TID_TASK_ARCHIVE,
-  TID_V4_COMPOSER_INPUT,
-  TID_V4_COMPOSER_SEND,
   TID_SETTINGS_SECTION_NAV,
   TID_SETTINGS_BACK_BUTTON,
   TID_AUTOMATIONS_OPEN,
@@ -37,13 +33,11 @@ import {
 } from "@zcode/shared/test-ids";
 import {
   clearAppData,
-  setInputValueByTestIdDom,
   clickTestIdByDom,
   waitForWorkspaceApp,
   DEFAULT_WORKSPACE,
 } from "#e2e/helpers/desktop-app";
 
-import { waitForUpstreamNetworkCapture } from "#e2e/helpers/upstream-capture";
 import { loginWithApiKey, prepareV4ConversationE2E } from "#e2e/helpers/v4-conversation";
 
 describe("虚拟项目", () => {
