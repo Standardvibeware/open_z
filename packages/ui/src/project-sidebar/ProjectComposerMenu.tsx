@@ -54,7 +54,7 @@ export function ProjectComposerMenu({
   allowConversationWorkspaceDetach = allowConversationWorkspaceSelection,
   onCreateTask,
   onSelectConversationWorkspace,
-  allowRemoteWorkspace = true,
+  allowRemoteWorkspace = false,
   onOpenRemoteWorkspace,
   containerClassName,
   triggerClassName,

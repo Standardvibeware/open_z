@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 import { isIP } from "node:net";
 import { quotePosixShellArg } from "./posixShell.js";
 

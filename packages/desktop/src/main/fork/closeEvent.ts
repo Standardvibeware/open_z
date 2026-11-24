@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 import { constants } from "node:os";
 import { Emitter, type Event } from "@zcode/rpc";
 

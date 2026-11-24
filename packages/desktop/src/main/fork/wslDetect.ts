@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 import { execFile } from "node:child_process";
 import type { WSLDistro } from "@zcode/shared";
 export type { WSLDistro } from "@zcode/shared";

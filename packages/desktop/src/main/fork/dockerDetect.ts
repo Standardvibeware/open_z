@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 import { execFile } from "node:child_process";
 import { accessSync, constants } from "node:fs";
 import { homedir } from "node:os";

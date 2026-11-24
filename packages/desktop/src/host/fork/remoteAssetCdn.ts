@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 import { posix } from "node:path";
 
 export interface RemoteCdnBaseOptions {

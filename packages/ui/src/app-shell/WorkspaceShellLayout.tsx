@@ -342,7 +342,7 @@ const WorkspaceShellLayoutContent = memo(function WorkspaceShellLayoutComponent(
   initialSidebarFileTreeOpen,
   initialWebRemoteControlMobileNavigationIntent,
   webRemoteControlTerminalTransportState,
-  allowRemoteWorkspace = true,
+  allowRemoteWorkspace = false,
   workspaceAbsPath,
   workspaceRemoteSessionId,
   workspaceIdentity,

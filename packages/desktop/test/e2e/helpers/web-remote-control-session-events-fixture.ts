@@ -1,6 +1,3 @@
-import { resolve } from "node:path";
-import { spawn } from "node:child_process";
-import { once } from "node:events";
 import { readFile, writeFile } from "node:fs/promises";
 import { createFakeRelayV2 } from "@zcode/shared/testing/fake-relay-v2";
 import { CODING_PLAN_TEAM_MOCK_BASE_URL_ENV } from "#e2e/helpers/coding-plan-mock-env";
@@ -121,49 +118,9 @@ export async function prepareWebRemoteControlSessionEventsFixture(options: {
   };
   const previous = Object.fromEntries(Object.keys(envPatch).map((key) => [key, process.env[key]]));
   Object.assign(process.env, envPatch);
-  const webPort = options.webUrl ? new URL(options.webUrl).port : undefined;
-  // 手机入口与 desktop relay 必须连接同一个隔离服务，不能沿用开发服务器的线上代理。
-  const web = options.webUrl
-    ? spawn(
-        process.execPath,
-        [
-          resolve(import.meta.dirname, "../../../scripts/e2e-mobile-web-server.mjs"),
-          webPort || "5173",
-        ],
-        {
-          cwd: resolve(import.meta.dirname, "../../../../../packages/web"),
-          // 原因：wdio CLI 给 worker 注入 FORCE_COLOR="0"/"1"，picocolors 把任意非空值视为开启，
-          // vite 会把端口染色成 `127.0.0.1:\x1b[1m5173`，下方就绪匹配永远失败，worker 无限等待。
-          // NO_COLOR 优先于 FORCE_COLOR，保证就绪行是纯文本。
-          env: { ...process.env, NO_COLOR: "1" },
-          stdio: ["ignore", "pipe", "pipe"],
-        },
-      )
-    : undefined;
-  if (web) {
-    await new Promise<void>((resolveReady, reject) => {
-      web.once("error", reject);
-      web.once("exit", (code) =>
-        reject(new Error(`Mobile Web fixture exited before ready: ${code}`)),
-      );
-      web.stdout.on("data", (chunk) => {
-        const origin = String(chunk).match(/http:\/\/127\.0\.0\.1:\d+/u)?.[0];
-        // Vite 的重载通知写 stdout；原来只读 ready 会丢失手机操作中断的来源。
-        // 只保留开发服务器生命周期，不转发页面控制台中的业务或配对数据。
-        for (const line of String(chunk).split("\n")) {
-          if (line.includes("[vite]") && !line.includes("[console."))
-            process.stderr.write(`[mobile-web-fixture] ${line}\n`);
-        }
-        if (!origin) return;
-        // 独立夹具可能避开已占用端口，手机配对必须使用 Vite 实际监听的端口。
-        process.env.ZCODE_WEB_REMOTE_CONTROL_URL = new URL(
-          new URL(options.webUrl!).pathname,
-          origin,
-        ).href;
-        resolveReady();
-      });
-      web.stderr.on("data", (chunk) => process.stderr.write(chunk));
-    });
+  // FORK: remote-control culled — mobile web server and the web client are gone in this fork.
+  if (options.webUrl) {
+    throw new Error("FORK: remote-control culled — webUrl fixture spawn is unavailable");
   }
   const desktopCredentials = options.regionalDesktop
     ? {
@@ -192,11 +149,6 @@ export async function prepareWebRemoteControlSessionEventsFixture(options: {
     }),
   );
   return async () => {
-    if (web && web.exitCode === null) {
-      const exited = once(web, "exit");
-      web.kill();
-      await exited;
-    }
     await relay.close();
     for (const [key, value] of Object.entries(previous)) {
       if (value === undefined) delete process.env[key];

@@ -1058,7 +1058,7 @@ export function useRemoteWorkspaceHistory({
   platform,
   supportsSettings,
   isDesktop = false,
-  allowRemoteWorkspace = true,
+  allowRemoteWorkspace = false,
   ensureConversationWorkspaceOnRestore = false,
   deferInactiveWorkspaceRestore = false,
   unavailableWorkspacePath,

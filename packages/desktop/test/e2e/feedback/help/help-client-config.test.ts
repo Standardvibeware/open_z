@@ -9,7 +9,6 @@ import {
 } from "#e2e/helpers/desktop-app";
 import { writeE2EJsonFileAtomically } from "#e2e/helpers/e2e-atomic-json-file";
 import {
-  buildHelpBrowserFixture,
   readHelpFixture,
   startHelpConfigFixture,
 } from "#e2e/helpers/help-client-config-fixture";
@@ -187,78 +186,5 @@ describe("帮助配置 client/configs", () => {
     server.setConfig({});
     expect(await available("en-US")).toBe(false);
     expect(await available("zh-CN")).toBe(false);
-  });
-
-  it("HC-05: 窄屏 Chromium Web 解析、并发缓存与页面重载重新请求", async () => {
-    const webServer = await startHelpConfigFixture(fixture.remote, await buildHelpBrowserFixture());
-    const mainHandle = await browser.getWindowHandle();
-    const existing = await browser.getWindowHandles();
-    const id = await browser.electron.execute(async (electron, url) => {
-      const win = new electron.BrowserWindow({
-        width: 390,
-        height: 844,
-        show: false,
-        webPreferences: { sandbox: true, nodeIntegration: false },
-      });
-      await win.loadURL(url);
-      return win.id;
-    }, webServer.origin);
-    try {
-      await browser.waitUntil(
-        async () => (await browser.getWindowHandles()).length > existing.length,
-        { timeout: 10000 },
-      );
-      const handle = (await browser.getWindowHandles()).find((item) => !existing.includes(item))!;
-      await browser.switchToWindow(handle);
-      const read = async (token: string | null = null) =>
-        browser.execute(async (currentToken) => {
-          const help = (
-            window as unknown as {
-              helpFixture: {
-                resolveWebCommunityUrl(
-                  locale: string,
-                  options: { endpointOrigin: string; resolveZcodeJwtToken: () => string | null },
-                ): Promise<string>;
-              };
-            }
-          ).helpFixture;
-          return Promise.all(
-            ["zh-CN", "en-US"].map((locale) =>
-              help.resolveWebCommunityUrl(locale, {
-                endpointOrigin: location.origin,
-                resolveZcodeJwtToken: () => currentToken,
-              }),
-            ),
-          );
-        }, token);
-      expect(await read()).toEqual([
-        fixture.remote.community_urls!["zh-CN"],
-        fixture.remote.community_urls!["en-US"],
-      ]);
-      expect(webServer.requests).toHaveLength(1);
-      expect(
-        new URL(webServer.requests[0]!.url, webServer.origin).searchParams.has("platform"),
-      ).toBe(false);
-      webServer.setConfig({ community_urls: { "en-US": "https://example.com/E2E_WEB_CHANGED" } });
-      expect((await read())[1]).toBe(fixture.remote.community_urls!["en-US"]);
-      await browser.refresh();
-      expect((await read())[1]).toBe("https://example.com/E2E_WEB_CHANGED");
-      expect(webServer.requests).toHaveLength(2);
-      // 登录身份改变后不能继续命中匿名或其他账号的配置缓存。
-      for (const token of ["fixture-help-a", "fixture-help-b", null]) {
-        const count = webServer.requests.length;
-        await read(token);
-        expect(webServer.requests).toHaveLength(count + (token === null ? 0 : 1));
-        if (token) expect(webServer.requests.at(-1)!.headers.authorization).toBe(`Bearer ${token}`);
-      }
-      expect(webServer.requests[0]!.headers.authorization).toBeUndefined();
-    } finally {
-      await browser.electron.execute(
-        (electron, windowId) => electron.BrowserWindow.fromId(windowId)?.destroy(),
-        id,
-      );
-      await browser.switchToWindow(mainHandle);
-      await webServer.close();
-    }
   });
 });

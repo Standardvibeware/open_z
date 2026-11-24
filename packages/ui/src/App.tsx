@@ -131,7 +131,7 @@ export function App({
   initialSidebarFileTreeOpen,
   initialWebRemoteControlMobileNavigationIntent,
   webRemoteControlTerminalTransportState,
-  allowRemoteWorkspace = true,
+  allowRemoteWorkspace = false,
   workspaceAbsPath,
   workspaceRemoteSessionId,
   workspaceIdentity: explicitWorkspaceIdentity,

@@ -2,7 +2,6 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { build } from "esbuild";
 
 export const HELP_FIXTURE_PATH = resolve(
   import.meta.dirname,
@@ -95,20 +94,4 @@ export async function startHelpConfigFixture(config: HelpFixtureConfig, browserB
       );
     },
   };
-}
-
-export async function buildHelpBrowserFixture(): Promise<string> {
-  const result = await build({
-    stdin: {
-      contents:
-        'import * as help from "./packages/web/src/communityUrl.ts"; window.helpFixture = help;',
-      resolveDir: resolve(import.meta.dirname, "../../../../.."),
-    },
-    bundle: true,
-    write: false,
-    platform: "browser",
-    format: "iife",
-    define: { "import.meta.env": "{}" },
-  });
-  return result.outputFiles[0]!.text;
 }

@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 export interface RemoteAssetNetworkPort {
   fetch: typeof globalThis.fetch;
 }

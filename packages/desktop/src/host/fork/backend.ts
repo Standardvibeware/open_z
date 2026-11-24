@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 import type { IDisposable, Event } from "@zcode/rpc";
 
 export interface RemoteEnvironment {

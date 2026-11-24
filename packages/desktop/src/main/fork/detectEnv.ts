@@ -1,3 +1,4 @@
+// FORK: remote-control culled
 function normalizeToken(raw: string): string {
   return raw.trim().toLowerCase();
 }
