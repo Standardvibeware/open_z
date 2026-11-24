@@ -8,7 +8,7 @@ import {
   type RemoteTarget,
   type SourceServerOperationLog,
 } from "@zcode/shared";
-import type { TransportContext } from "@zcode/server/source-server";
+import type { TransportContext } from "./fork/sourceServer.js";
 
 type Operation = { sequence: number; logs: SourceServerOperationLog[] };
 

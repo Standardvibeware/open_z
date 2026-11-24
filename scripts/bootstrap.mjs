@@ -12,6 +12,11 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(scriptDir, "..");
 const gitCommand = "git";
 const withRemoteAssets = process.argv.includes("--with-remote");
+// FORK: remote-control culled — bootstrap:with-remote built web/server packages that no longer exist.
+if (withRemoteAssets) {
+  console.error("[bootstrap] --with-remote was removed in the surface cull (web/server packages deleted).");
+  process.exit(1);
+}
 
 function prependPathEntries(pathValue, entries) {
   const currentEntries = pathValue ? pathValue.split(delimiter) : [];

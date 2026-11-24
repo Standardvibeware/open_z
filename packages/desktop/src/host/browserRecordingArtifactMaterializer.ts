@@ -1,7 +1,7 @@
 import { copyFile, mkdir, rename, rm } from "node:fs/promises";
 import { dirname, posix, relative, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
-import type { IRemoteBackend } from "@zcode/server/remote";
+import type { IRemoteBackend } from "./fork/backend.js";
 import type { BrowserRecordingArtifact } from "@zcode/shared";
 
 function resolveWorkspaceRecordingPath(workspacePath: string, outputPath: string): string {

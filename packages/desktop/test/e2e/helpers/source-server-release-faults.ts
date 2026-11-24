@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { rename, rm, writeFile } from "node:fs/promises";
 import type { SourceServerReleaseArchive, SourceServerReleaseDescriptor } from "@zcode/shared";
-import { normalizeRemoteArch, normalizeRemotePlatform } from "@zcode/server/remote/detectEnv.js";
+import { normalizeRemoteArch, normalizeRemotePlatform } from "../../../src/host/fork/detectEnv.js";
 
 export function selectSourceServerReleaseArchive(
   descriptor: SourceServerReleaseDescriptor,

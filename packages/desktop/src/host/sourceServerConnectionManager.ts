@@ -36,7 +36,7 @@ import {
   type SourceServerIngressInfo,
   type SourceServerTransportAdapter,
   type TransportContext,
-} from "@zcode/server/source-server";
+} from "./fork/sourceServer.js";
 import {
   connectServerRemoteOverDuplex,
   type ServerRemoteConnection,

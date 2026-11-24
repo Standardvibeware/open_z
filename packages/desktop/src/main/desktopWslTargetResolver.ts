@@ -1,5 +1,5 @@
 import type { RemoteTarget } from "@zcode/shared";
-import { WSLBackend } from "@zcode/server/remote/wsl-backend.js";
+import { WSLBackend } from "./fork/wslBackend.js";
 
 type WslTarget = Extract<RemoteTarget, { kind: "wsl" }>;
 

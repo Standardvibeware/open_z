@@ -3658,17 +3658,10 @@ function seedE2EStartupState(specs: string[] = []) {
     ),
     "utf-8",
   );
-  if (workerSpecsContain(specs, "credential-store-recovery.test.ts")) {
-    // 容器恢复专项只能在隔离 HOME 注入损坏字节，不能复用真实用户凭据。
-    writeFileSync(E2E_APP_CREDENTIALS_FILE, '{"bot:fixture":"synthetic",', "utf8");
-  }
 }
 
 function isOAuthCredentialRecoverySpec(specs: string[] = []) {
-  return (
-    workerSpecsContain(specs, OAUTH_CREDENTIAL_RECOVERY_SPEC) ||
-    workerSpecsContain(specs, "credential-store-recovery.test.ts")
-  );
+  return workerSpecsContain(specs, OAUTH_CREDENTIAL_RECOVERY_SPEC);
 }
 
 function isJwtExpiryReauthenticationSpec(specs: string[] = []) {

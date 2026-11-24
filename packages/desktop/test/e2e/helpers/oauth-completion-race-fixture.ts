@@ -4,11 +4,9 @@ import { createServer, type ServerResponse } from "node:http";
 export async function prepareOAuthCompletionRaceFixture(
   specs: string[],
 ): Promise<(() => Promise<void>) | null> {
-  const credentialRecovery = specs.some((spec) =>
-    spec.endsWith("credential-store-recovery.test.ts"),
-  );
-  if (!credentialRecovery && !specs.some((spec) => spec.endsWith("oauth-completion-race.test.ts")))
+  if (!specs.some((spec) => spec.endsWith("oauth-completion-race.test.ts")))
     return null;
+  const credentialRecovery = false;
   let tokenResponse: ServerResponse | undefined;
   let tokenRequests = 0;
   let readyResponses = 0;

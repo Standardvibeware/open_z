@@ -1,5 +1,5 @@
-import type { IRemoteBackend, RemoteUploadOptions } from "@zcode/server/remote";
-import { quotePosixPathArg } from "@zcode/server/remote/posixShell.js";
+import type { IRemoteBackend, RemoteUploadOptions } from "./fork/backend.js";
+import { quotePosixPathArg } from "./fork/posixShell.js";
 import type { TraceId, ZCodePromptAttachment } from "@zcode/shared";
 import { randomUUID } from "node:crypto";
 

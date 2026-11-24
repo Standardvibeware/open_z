@@ -1,5 +1,5 @@
 import { Emitter } from "@zcode/rpc";
-import type { IRemoteBackend } from "@zcode/server/remote";
+import type { IRemoteBackend } from "./fork/backend.js";
 import type {
   IPromptAttachmentTransferService,
   PromptAttachmentStageParams,

@@ -78,3 +78,9 @@ __pycache__/
 
 # CR-01：afterPack 生成的 NSIS helper define，按架构命名，不得入库
 packages/desktop/build/generated/
+
+# SDD session workspace (untracked session state; must not enter commits)
+.superpowers/
+
+# Claude Code session state — never enter the fork tree
+.claude/

@@ -12,7 +12,13 @@ import {
   buildServerRemoteWorkspaceIdentity,
   remoteHostIdFromWorkspaceIdentity,
 } from "@zcode/shared";
-import { createCoreHttpServer } from "../../../../../zcode-server-cli/src/server-core/http.js";
+// FORK: remote-control culled — zcode-server-cli removed; fixture server is inert.
+function createCoreHttpServer(
+  ..._args: unknown[]
+): Promise<{ close: () => Promise<void>; port: number }> {
+  throw new Error("FORK: remote-control culled — URL Server fixture unavailable");
+}
+
 
 const testHome = process.env.HOME;
 if (!testHome || basename(testHome) !== "url-server")

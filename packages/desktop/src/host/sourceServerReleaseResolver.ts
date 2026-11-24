@@ -17,17 +17,17 @@ import {
 import {
   buildReleaseAssetUrlCandidates,
   buildReleaseBaseCandidates,
-} from "@zcode/server/remote/remoteAssetCdn.js";
+} from "./fork/remoteAssetCdn.js";
 import {
   resolveRemoteAssetFetch,
   type RemoteAssetNetworkPort,
-} from "@zcode/server/remote/remoteAssetNetwork.js";
-import { createUnsupportedRemotePlatformError } from "@zcode/server/remote/remotePlatformSupport.js";
+} from "./fork/remoteAssetNetwork.js";
+import { createUnsupportedRemotePlatformError } from "./fork/remotePlatformSupport.js";
 import type {
   ServerReleaseAsset,
   SourceServerProbeResult,
   TransportContext,
-} from "@zcode/server/source-server";
+} from "./fork/sourceServer.js";
 import type { WindowRemoteAssetDirs } from "./windowRemoteConnectionRegistry.js";
 
 /** release 解析的调用方上下文：本机请求响应取消，本机下载按 `download` 阶段写进度（R3 §6.3）。 */
