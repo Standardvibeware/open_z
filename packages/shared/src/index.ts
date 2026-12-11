@@ -54,7 +54,7 @@ export type {
 } from "./locale.js";
 export { ZCODE_VERSION, ZCODE_COMMIT, ZCODE_BUILD_TIME } from "./version.js";
 export type { HelloMessage, HelloAckMessage } from "./handshake.js";
-export type { ArmsRumEnv, ZCodeEnv, ZCodeProductFlavor } from "./env.js";
+export type { ZCodeEnv, ZCodeProductFlavor } from "./env.js";
 export type { RemoteAssetInstallMode } from "./remoteAssetInstallMode.js";
 export type {
   RemoteResourcePackageId,
@@ -91,10 +91,7 @@ export {
   ZCODE_BUILD_COMMIT_ID_ENV,
   ZCODE_CLIENT_LANGUAGE_ENV,
   RUNTIME_ZCODE_DEBUG,
-  ZCODE_ARMS_RUM_ENDPOINT,
-  ZCODE_TELEMETRY_REPORT_ENDPOINT,
   ZCODE_AUTO_UPDATE_ENABLED,
-  mapZCodeEnvToArmsRumEnv,
   normalizeZCodeEnv,
   normalizeZCodeProductFlavor,
 } from "./env.js";
@@ -171,45 +168,6 @@ export {
   createOpenInEditorRemoteTarget,
   unwrapRemoteWorkspaceBindResult,
 } from "./platform.js";
-export type {
-  ArmsCustomEventPayload,
-  ConfigureFinalArmsCustomEventE2ERequest,
-  FinalArmsCustomEventE2EEntry,
-  FinalArmsCustomEventPayload,
-  MobilePluginDiscoveryTelemetry,
-  RendererTelemetryEventPayload,
-  TelemetryEventPayload,
-  TelemetryRendererContext,
-  TelemetryUiMode,
-} from "./telemetry.js";
-export {
-  PLUGIN_TELEMETRY_EVENTS,
-  mobilePluginDiscoveryTelemetrySchema,
-  sanitizePluginTelemetryDetail,
-  collectTelemetryRendererContext,
-  normalizeTelemetryUiMode,
-  telemetryUiModeSchema,
-  resolveSafeTelemetryHostname,
-  sanitizeTelemetryErrorMessage,
-  sanitizeTelemetrySkillName,
-  sanitizeTelemetryEventDetail,
-} from "./telemetry.js";
-export type {
-  RedactTelemetryTextOptions,
-  TelemetryProviderIdentity,
-  TelemetryProviderScope,
-} from "./telemetryRedaction.js";
-export {
-  TELEMETRY_SAFE_BUILTIN_MODEL_IDS,
-  TELEMETRY_TEXT_MAX_LENGTH,
-  redactTelemetryText,
-  redactTelemetryUrl,
-  resolveTelemetryModelId,
-  resolveTelemetryProviderScope,
-  sanitizeTelemetryModelValue,
-} from "./telemetryRedaction.js";
-export * from "./remoteUsageTelemetry.js";
-export * from "./sessionCreateTelemetry.js";
 export type { LaunchMarks } from "./launchMarks.js";
 export { LAUNCH_MARKS_QUERY_KEY, parseLaunchMarks, serializeLaunchMarks } from "./launchMarks.js";
 export type {
@@ -373,8 +331,18 @@ export {
 } from "./subagent-markdown-selection.js";
 export * from "./memoryDiagnostics.js";
 export * from "./database-startup.js";
-export * from "./processResourceTelemetry.js";
 export * from "./execution-state.js";
+export * from "./processResourceRoles.js";
+// FORK(open_z)：保留进程资源采样契约（CLI 与桌面 main 同源的节拍/白名单），
+// 采样出口在桌面端已删除，但 CLI 自采样与资源管理器 UI 仍消费。
+export * from "./processResourceTelemetry.js";
+
+// FORK(open_z)：遥测 payload 类型与 Skill 名称脱敏仍有协议侧消费方，保留精简版。
+export * from "./telemetry.js";
+
+// FORK(open_z)：保留 local-ttft 纯契约（schema + 时钟），CLI 侧观测链仍引用；
+// 桌面端导出器已删除，该管道不再出网。
+export * from "./local-ttft/contract.js";
 
 export { bashOutputDisplaySchema } from "./bash-output-display.js";
 
@@ -383,7 +351,6 @@ export * from "./subagent-runtime-config.js";
 export * from "./subagent-profile.js";
 export { parseAgentProfileFromMarkdown } from "./subagent-profile-parser.js";
 
-export * from "./local-ttft/contract.js";
 export * from "./pluginStoreOrder.js";
 export * from "./clientConfig.js";
 export * from "./pluginStoreOrdering.js";

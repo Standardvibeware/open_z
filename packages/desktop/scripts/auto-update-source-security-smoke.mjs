@@ -88,7 +88,7 @@ async function listen(label) {
   const installOrder = [];
   let loginToken = null;
   let failCredentialRead = false;
-  await initAutoUpdater({ onBeforeQuitAndInstall: async () => { installOrder.push('prepare'); }, updateFeedSource, deviceMid: '00000000-0000-4000-8000-000000000000', resolveZcodeJwtToken: async () => {
+  await initAutoUpdater({ onBeforeQuitAndInstall: async () => { installOrder.push('prepare'); }, updateFeedSource, resolveZcodeJwtToken: async () => {
     if (failCredentialRead) throw new Error('sensitive-fixture-credential-error');
     return loginToken;
   }, resolveEndpointOrigin: () => scenario.input === "backend" ? override.url : trusted.url });

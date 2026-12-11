@@ -1,97 +1,45 @@
-import {
-  ConversationTelemetryEngine,
-  type TelemetryPlatform,
-  type ConversationTelemetryObservation,
-} from "@zcode/shared/conversation-telemetry";
-export * from "@zcode/shared/conversation-telemetry";
-import { reportAppTelemetryEvent } from "@/lib/appTelemetry.js";
-import {
-  reportChatErrorBannerTelemetry,
-  resolveVisibleChatErrorTelemetryRecoveryAction,
-  type ChatErrorBannerSurface,
-} from "@/lib/chatErrorBannerTelemetry.js";
-import {
-  reportPlanUsageModelRequestStartedToArms,
-  reportPlanUsageTtftToArms,
-} from "@/lib/planUsageArmsTelemetry.js";
-import {
-  reportSendFunnelInputFocus,
-  reportSendFunnelSendClick,
-  reportSendFunnelSendResult,
-} from "@/lib/sendFunnelArmsTelemetry.js";
-import {
-  clearStreamStallTracking,
-  recordStreamChunkArrival,
-  reportUiFirstToken,
-  reportUiMessageComplete,
-  reportUiToolCallDetail,
-  reportUiTurnBreakdown,
-} from "@/lib/uiPerfArmsTelemetry.js";
-import type { ZCodeUiError } from "@/lib/zcodeUiError.js";
+// FORK(open_z)：conversation telemetry 引擎与本地 TTFT 管道已随遥测栈删除。
+// 本文件保留 Composer/SessionPane 仍引用的 seed 类型、ACK 落定裁决入口和
+// supervisor 类骨架；所有方法为 no-op，Web/mobile 原本就运行在 supervisor 为
+// null 的同一路径上，桌面端现在与之一致。
 
-const observers = {
-  reportSendFunnelInputFocus: (args: readonly unknown[]) =>
-    reportSendFunnelInputFocus(...(args as Parameters<typeof reportSendFunnelInputFocus>)),
-  reportSendFunnelSendClick: (args: readonly unknown[]) =>
-    reportSendFunnelSendClick(...(args as Parameters<typeof reportSendFunnelSendClick>)),
-  reportSendFunnelSendResult: (args: readonly unknown[]) =>
-    reportSendFunnelSendResult(...(args as Parameters<typeof reportSendFunnelSendResult>)),
-  reportPlanUsageModelRequestStartedToArms: (args: readonly unknown[]) =>
-    reportPlanUsageModelRequestStartedToArms(
-      ...(args as Parameters<typeof reportPlanUsageModelRequestStartedToArms>),
-    ),
-  reportPlanUsageTtftToArms: (args: readonly unknown[]) =>
-    reportPlanUsageTtftToArms(...(args as Parameters<typeof reportPlanUsageTtftToArms>)),
-  clearStreamStallTracking: (args: readonly unknown[]) =>
-    clearStreamStallTracking(...(args as Parameters<typeof clearStreamStallTracking>)),
-  recordStreamChunkArrival: (args: readonly unknown[]) =>
-    recordStreamChunkArrival(...(args as Parameters<typeof recordStreamChunkArrival>)),
-  reportUiFirstToken: (args: readonly unknown[]) =>
-    reportUiFirstToken(...(args as Parameters<typeof reportUiFirstToken>)),
-  reportUiMessageComplete: (args: readonly unknown[]) =>
-    reportUiMessageComplete(...(args as Parameters<typeof reportUiMessageComplete>)),
-  reportUiToolCallDetail: (args: readonly unknown[]) =>
-    reportUiToolCallDetail(...(args as Parameters<typeof reportUiToolCallDetail>)),
-  reportUiTurnBreakdown: (args: readonly unknown[]) =>
-    reportUiTurnBreakdown(...(args as Parameters<typeof reportUiTurnBreakdown>)),
-} satisfies Record<ConversationTelemetryObservation, (args: readonly unknown[]) => unknown>;
+export interface ConversationPromptTelemetrySeed {
+  sendTime: number;
+  extraDetail?: Record<string, unknown>;
+  sendClickId?: string;
+  queueConfirmed?: boolean;
+}
 
-export class ConversationTelemetrySupervisor extends ConversationTelemetryEngine {
-  private readonly uiPlatform: TelemetryPlatform;
-  private uiDisposed = false;
+export type ConversationSendAckSettlement =
+  | { kind: "awaitRender"; ackStatus: string }
+  | { kind: "settled"; status: string; ackStatus: string; reasonCode?: string };
 
-  constructor(
-    options: Omit<
-      ConstructorParameters<typeof ConversationTelemetryEngine>[0],
-      "reportEvent" | "observer"
-    >,
-  ) {
-    super({
-      ...options,
-      observer: (name, args) => {
-        observers[name](args);
-      },
-      reportEvent: (payload) =>
-        reportAppTelemetryEvent(options.platform, payload, "v4-conversation-telemetry"),
-    });
-    this.uiPlatform = options.platform;
+/** 遥测删除后不再有 send_result 落定消费方；恒返回 null 让调用块整体跳过。 */
+export function resolveSendAckSettlement(
+  _ack: unknown,
+): ConversationSendAckSettlement | null {
+  return null;
+}
+
+export class ConversationTelemetrySupervisor {
+  hasPendingSendRenders(): boolean {
+    return false;
   }
-
-  reportVisibleChatError(params: {
-    surface?: ChatErrorBannerSurface;
-    errorKey?: string | null;
-    displayMessage: string;
-    error: ZCodeUiError;
-  }): void {
-    if (this.uiDisposed) return;
-    void reportChatErrorBannerTelemetry(this.uiPlatform, {
-      ...params,
-      providerBusinessRecoveryAction: resolveVisibleChatErrorTelemetryRecoveryAction(params.error),
-    });
+  notifyUserInputRendered(_sourceCommandId: string): void {}
+  acceptPromptSeed(_input: unknown): void {}
+  awaitSendRender(_input: unknown): void {}
+  settleSendResult(_input: unknown): void {}
+  recordSendClick(input: {
+    seed: ConversationPromptTelemetrySeed;
+    [key: string]: unknown;
+  }): ConversationPromptTelemetrySeed {
+    return input.seed;
   }
-
-  override dispose(): void {
-    this.uiDisposed = true;
-    super.dispose();
-  }
+  resetComposerInputStart(): void {}
+  recordComposerInputStart(..._args: unknown[]): void {}
+  recordComposerFocus(..._args: unknown[]): void {}
+  recordComposerFocusClick(..._args: unknown[]): void {}
+  reportVisibleChatError(..._args: unknown[]): void {}
+  attachForeground(..._args: unknown[]): void {}
+  dispose(): void {}
 }

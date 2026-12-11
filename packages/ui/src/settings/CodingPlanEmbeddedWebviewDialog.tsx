@@ -172,12 +172,7 @@ export function CodingPlanEmbeddedWebviewDialog({
         }
         // 持久分区先撤销旧会话，再等待 Host 的原子快照，避免多个单键读取拼接账号。
         await webview.executeJavaScript(createCodingPlanCredentialClearScript(), true);
-        const [session, deviceMid] = await Promise.all([
-          oauthService.getWebsiteSession(),
-          Promise.resolve()
-            .then(() => platform.getDeviceId())
-            .catch(() => null),
-        ]);
+        const session = await oauthService.getWebsiteSession();
         const current = await oauthService.getAccountAvailability();
         if (
           generation !== authGeneration.current ||
@@ -207,7 +202,6 @@ export function CodingPlanEmbeddedWebviewDialog({
         };
         const reportContext = buildCodingPlanEmbeddedReportContext({
           funnelContext,
-          deviceMid,
           userId: session?.userId,
           appVersion: ZCODE_VERSION,
         });

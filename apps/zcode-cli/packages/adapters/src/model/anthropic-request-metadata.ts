@@ -1,22 +1,17 @@
-import { ensureCliDeviceMid } from "../device/cli-device-mid.js";
-import type { EnvRecord } from "./model-execution.js";
 import { normalizeModelSessionIdForAttribution, type ModelStatusContext } from "./runner-status.js";
 
 const REDACTED_METADATA_USER_ID = "[REDACTED]";
 
+// FORK(open_z)：deviceMid 已随遥测栈删除；metadata.user_id 只保留会话归因，不再携带设备标识。
 export function createAnthropicRequestMetadataUserId(input: {
-  deviceMid: string;
   sessionId?: ModelStatusContext["sessionId"];
 }): string {
   return JSON.stringify({
-    device_id: input.deviceMid,
-    account_uuid: "",
     session_id: normalizeModelSessionIdForAttribution(input.sessionId) ?? "",
   });
 }
 
 export async function resolveAnthropicRequestMetadataUserId(input: {
-  env: EnvRecord;
   providerKind: string | undefined;
   sessionId?: ModelStatusContext["sessionId"];
 }): Promise<string | undefined> {
@@ -24,9 +19,7 @@ export async function resolveAnthropicRequestMetadataUserId(input: {
     return undefined;
   }
 
-  const deviceMid = await ensureCliDeviceMid({ env: input.env });
   return createAnthropicRequestMetadataUserId({
-    deviceMid,
     sessionId: input.sessionId,
   });
 }

@@ -24,10 +24,10 @@ import {
   type ZCodeSessionActiveTurnKind,
   type ZCodeContextUsageBreakdownItem,
   type InputId,
-  type SessionCreateSource,
   type ManagedWorktreeCreation,
 } from "@zcode/shared";
 import type { SessionConfigState, SubmissionMode } from "@zcode/shared/zcode-protocol-v4";
+import type { SessionCreateSource } from "@/app-shell/types.js";
 import type { ZCodeUiError } from "@/lib/zcodeUiError.js";
 import type {
   AutomationsNavigationTab,

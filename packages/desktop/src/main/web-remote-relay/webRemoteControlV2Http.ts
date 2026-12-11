@@ -97,8 +97,8 @@ export function createWebRemoteControlV2Http(
         throw new WebRemoteControlV2ConnectionError("relay-unavailable");
       }
     },
-    async register(deviceMid: string, jwt: string, signal: AbortSignal) {
-      const result = await request("register", { device_mid: deviceMid }, jwt, signal);
+    async register(relayDeviceId: string, jwt: string, signal: AbortSignal) {
+      const result = await request("register", { device_mid: relayDeviceId }, jwt, signal);
       if (!result.data) throw new WebRemoteControlV2ConnectionError("relay-unavailable");
       return result.data.device_sid;
     },

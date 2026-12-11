@@ -242,12 +242,10 @@ export function createCodingPlanAuthInjectionScript({
 
 export function buildCodingPlanEmbeddedReportContext({
   funnelContext,
-  deviceMid,
   userId,
   appVersion,
 }: {
   funnelContext?: CodingPlanFunnelContext | null;
-  deviceMid?: string | null;
   userId?: string | null;
   appVersion?: string | null;
 }): CodingPlanEmbeddedReportContext {
@@ -264,7 +262,6 @@ export function buildCodingPlanEmbeddedReportContext({
     purchase_audience: funnelContext?.purchaseAudience,
     provider_family: funnelContext?.providerFamily,
     channel: funnelContext?.channel,
-    device_mid: deviceMid ?? undefined,
     user_id: userId ?? undefined,
     app_version: appVersion ?? undefined,
   });

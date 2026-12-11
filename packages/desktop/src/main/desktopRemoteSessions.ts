@@ -26,11 +26,6 @@ import {
   type HostPreparedProjectWorkspace,
   type HostProjectWorkspaceNavigationInput,
 } from "@zcode/shared";
-import type {
-  RemoteConnectionStats,
-  RemoteDisconnectReason,
-  RemoteGaugeTransition,
-} from "./desktopRemoteUsageArmsTelemetry.js";
 import type { RemoteAssetDirs } from "./desktopRuntimeEnv.js";
 import {
   ProviderProvisioningEnvironmentCoordinator,
@@ -188,17 +183,6 @@ export function createRemoteWorkspaceSessionManager(options: {
   };
   rendererAttachmentReadyTimeoutMs?: number;
   workspaceBindReadyTimeoutMs?: number;
-  reportRemoteConnectionStateChanged?: (params: {
-    rendererId: number;
-    remoteKind: RemoteTarget["kind"];
-    transition: Exclude<RemoteGaugeTransition, "none">;
-  }) => void;
-  reportRemoteDisconnect?: (params: {
-    rendererId: number;
-    remoteKind: RemoteTarget["kind"];
-    disconnectReason: RemoteDisconnectReason;
-    durationMs: number;
-  }) => void;
   monotonicNowMs?: () => number;
   webRemoteControlManagerRef: {
     current: {
@@ -498,27 +482,8 @@ export function createRemoteWorkspaceSessionManager(options: {
     options.logger.info(
       `[window-host-remote] renderer attachment ready, sessionId=${payload.sessionId}, reason=${pending.reason}`,
     );
-    if (!route.connectFinalized) {
-      route.connectFinalized = true;
-      if (route.remoteUsageTelemetryEligible) {
-        reportRemoteRouteConnected(route);
-      }
-    }
+    route.connectFinalized = true;
     pending.resolve();
-  }
-
-  function reportRemoteRouteConnected(route: RemoteAttachmentRoute): void {
-    try {
-      options.reportRemoteConnectionStateChanged?.({
-        rendererId: route.webContentsId,
-        remoteKind: route.descriptor.target.kind,
-        transition: "connected",
-      });
-    } catch (error) {
-      options.logger.warn("[remote-usage-arms] connected reporter failed", {
-        error,
-      });
-    }
   }
 
   function handleConnected(
@@ -572,12 +537,7 @@ export function createRemoteWorkspaceSessionManager(options: {
       // Bug 原因：显式 conversation bind 与 Source 自动恢复可能 join 到同一个 Host
       // logical session。过去这里覆盖 routesBySessionId，旧 candidate 的 ready ACK 会被
       // 判 stale，遗留 timer 最终又回收健康 attachment。重复 connect 只等待唯一 route ready。
-      const promoteTelemetryEligibility =
-        !existingRoute.remoteUsageTelemetryEligible && pending.remoteUsageTelemetryEligible;
       existingRoute.remoteUsageTelemetryEligible ||= pending.remoteUsageTelemetryEligible;
-      if (promoteTelemetryEligibility && existingRoute.connectFinalized) {
-        reportRemoteRouteConnected(existingRoute);
-      }
       void waitForJoinedRouteReady(existingRoute, descriptor).then(
         () => {
           pending.onConnected?.(descriptor);
@@ -797,42 +757,8 @@ export function createRemoteWorkspaceSessionManager(options: {
     }
   }
 
-  function retireActiveRoute(
-    route: RemoteAttachmentRoute,
-    reason: RemoteDisconnectReason,
-    mutate: () => void,
-  ): void {
-    const wasActive =
-      route.remoteUsageTelemetryEligible &&
-      route.attachmentState === "attachable" &&
-      route.connectFinalized;
+  function retireActiveRoute(route: RemoteAttachmentRoute, _reason: string, mutate: () => void): void {
     mutate();
-    if (!wasActive) return;
-
-    const common = {
-      rendererId: route.webContentsId,
-      remoteKind: route.descriptor.target.kind,
-    };
-    try {
-      options.reportRemoteConnectionStateChanged?.({
-        ...common,
-        transition: reason,
-      });
-    } catch (error) {
-      // telemetry 是连接生命周期的旁路，不能因 reporter 异常回滚 route 退出状态。
-      options.logger.warn("[remote-usage-arms] disconnect gauge reporter failed", { error });
-    }
-    try {
-      options.reportRemoteDisconnect?.({
-        ...common,
-        disconnectReason: reason,
-        durationMs: Math.max(0, Math.round(monotonicNowMs() - route.connectedAtMonotonicMs)),
-      });
-    } catch (error) {
-      options.logger.warn("[remote-usage-arms] disconnect reporter failed", {
-        error,
-      });
-    }
   }
 
   interface RemoteSessionClosedNotice {
@@ -1418,21 +1344,6 @@ export function createRemoteWorkspaceSessionManager(options: {
     }
   }
 
-  function getRemoteConnectionStats(): RemoteConnectionStats {
-    const activeRoutes = Array.from(routesBySessionId.values()).filter(
-      (route) =>
-        route.remoteUsageTelemetryEligible &&
-        route.attachmentState === "attachable" &&
-        route.connectFinalized,
-    );
-    return {
-      activeSessionCount: activeRoutes.length,
-      activeTargetCount: new Set(
-        activeRoutes.map((route) => buildRemoteTargetTelemetryKey(route.descriptor.target)),
-      ).size,
-    };
-  }
-
   function disposeRemoteWorkspaceSession(sessionId: string, _reason?: string): void {
     const route = routesBySessionId.get(sessionId);
     if (!route) return;
@@ -1644,7 +1555,6 @@ export function createRemoteWorkspaceSessionManager(options: {
     confirmRendererAttachmentReady,
     reattachRemoteWorkspaceSessionsForWindow,
     hasRemoteWorkspaceSessionForTarget,
-    getRemoteConnectionStats,
     disposeRemoteWorkspaceSession,
     disposeRemoteWorkspaceSessionsForWindow,
     /** 数据同步页：按设备读取 Provisioning lane 的最近结果；只在本机 Main → Host 间流转。 */

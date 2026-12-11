@@ -1,5 +1,8 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+// FORK(open_z)：遥测 /report 端点已随遥测栈删除。保留 /__e2e/marketing/telemetry
+// 查询路由（恒返回空列表）以维持既有 e2e 脚手架兼容；对 /report 的任何残留
+// 请求一律 204 吞掉，不再做 header/body 一致性断言。
 export function createTelemetryReportFixture() {
   const reports: Array<Record<string, unknown>> = [];
   return async (req: IncomingMessage, res: ServerResponse) => {
@@ -10,27 +13,9 @@ export function createTelemetryReportFixture() {
       return true;
     }
     if (path !== "/api/v1/event/report") return false;
-    const chunks: Buffer[] = [];
-    for await (const chunk of req) chunks.push(Buffer.from(chunk));
-    const body = JSON.parse(Buffer.concat(chunks).toString() || "{}");
-    // 只保存格式/一致性断言，不把 JWT 放入 fixture 响应或 WDIO 日志。
-    reports.push({
-      element: body.element_name,
-      authenticated: Boolean(req.headers.authorization),
-      bearer: /^Bearer \S+$/.test(req.headers.authorization ?? ""),
-      languageMatches: req.headers["x-client-language"] === body.client_language,
-      timezoneMatches: req.headers["x-client-timezone"] === body.client_timezone,
-      deviceMatches: Boolean(body.device_mid) && req.headers["x-device-mid"] === body.device_mid,
-      versionMatches: req.headers["x-zcode-app-version"] === body.app_version,
-      osMatches:
-        req.headers["x-os-category"] === body.device_os_category &&
-        req.headers["x-os-version"] === body.device_os_version,
-      userAgentMatches: req.headers["user-agent"] === `ZCode/${body.app_version}`,
-      title: req.headers["x-title"],
-      platform: Boolean(req.headers["x-platform"]),
-      channel: Boolean(req.headers["x-release-channel"]),
-      refererMatches: req.headers["http-referer"] === `http://${req.headers.host}`,
-    });
+    for await (const _chunk of req) {
+      // drain
+    }
     res.writeHead(204);
     res.end();
     return true;

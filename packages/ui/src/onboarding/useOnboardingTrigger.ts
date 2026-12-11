@@ -22,10 +22,9 @@ import { logger } from "@/logger.js";
 export function useOnboardingTrigger(options: {
   onboardingRecord: ReturnType<typeof useOnboardingRecordService>;
   userId: string | null;
-  loadDeviceMid: () => string;
   update: (patch: Partial<AppSettings>) => Promise<void>;
 }): [boolean | null, () => void] {
-  const { onboardingRecord, userId, loadDeviceMid, update } = options;
+  const { onboardingRecord, userId, update } = options;
   const [needsOnboarding, setNeedsOnboarding] = useState<boolean | null>(null);
   // 记录上一次判定时的 userId，回填只在身份实际变化后发生（见下方回填条件）。
   const lastSyncedUserIdRef = useRef<string | null | undefined>(undefined);
@@ -71,7 +70,7 @@ export function useOnboardingTrigger(options: {
       .catch((cause: unknown) => {
         logger.warn("[occupation-onboarding] 认领匿名引导记录失败", { error: String(cause) });
       })
-      .then(() => onboardingRecord.shouldOnboard(loadDeviceMid()))
+      .then(() => onboardingRecord.shouldOnboard())
       .then(
         (result) => {
           if (!cancelled) {
@@ -122,7 +121,7 @@ export function useOnboardingTrigger(options: {
     // 重跑条件=判定上下文（服务实例 / 身份 / 设备 id）；重跑只刷新判定上下文，不重置
     // 放行预算（见 releaseDeadlineRef）。不依赖 settings：settings 不再参与资格判定
     // （spec §6），仅由调用方用于"存量用户不等判定直接进主界面"的 UI 放行。
-  }, [onboardingRecord, userId, loadDeviceMid]);
+  }, [onboardingRecord, userId]);
   return [
     needsOnboarding,
     () => {

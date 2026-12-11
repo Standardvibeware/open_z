@@ -1,6 +1,4 @@
-import type { MobilePluginDiscoveryTelemetry } from "./telemetry.js";
 import { z } from "zod";
-import type { MobileSessionCreateTelemetry } from "./sessionCreateTelemetry.js";
 /* eslint-disable max-lines -- Web 远程控制共享 App payload 与 workspace bridge 契约。 */
 import type { WebRemoteControlRelayV2PairStatus } from "#src/web-remote-relay/index.js";
 import type {
@@ -117,7 +115,6 @@ export interface WebRemoteControlMobileDeviceInfo extends WebRemoteControlRelayD
 
 export interface WebRemoteControlV2QrParams {
   deviceSid?: string;
-  deviceMid?: string;
   deviceName?: string;
   appVersion?: string;
 }
@@ -168,7 +165,6 @@ export function matchesWebRemoteControlRoutePath(pathname: string, routePath: st
 export function buildWebRemoteControlExternalQrUrl({
   baseUrl,
   deviceSid,
-  deviceMid,
   deviceName,
   appVersion,
 }: BuildWebRemoteControlExternalQrUrlOptions): string {
@@ -177,10 +173,6 @@ export function buildWebRemoteControlExternalQrUrl({
   // 旧凭据只允许清除，不能从 base URL 重新带入新二维码。
   url.searchParams.delete("hash");
   url.searchParams.delete("t");
-
-  if (deviceMid?.trim()) {
-    url.searchParams.set("mid", deviceMid);
-  }
   if (deviceName?.trim()) {
     url.searchParams.set("name", deviceName);
   }
@@ -197,7 +189,7 @@ export function parseWebRemoteControlExternalQrParams(
   const result: WebRemoteControlV2QrParams = {};
   for (const [key, param] of [
     ["deviceSid", "sid"],
-    ["deviceMid", "mid"],
+  
     ["deviceName", "name"],
     ["appVersion", "app_version"],
   ] as const) {
@@ -608,10 +600,6 @@ export interface WebRemoteControlMobileDiagnosticPayload {
 }
 
 export type WebRemoteControlAppPayload =
-  | {
-      zcode_type: "telemetry-report";
-      event: MobileSessionCreateTelemetry | MobilePluginDiscoveryTelemetry;
-    }
   | WebRemoteControlBootstrapRequestPayload
   | WebRemoteControlBootstrapResponsePayload
   | WebRemoteControlWorkspaceListRequestPayload

@@ -28,7 +28,7 @@ export { refreshRestoredOAuthProviderFamilyAfterStartup } from "@/root/oauthProv
 
 export async function handleOAuthCallbackSuccess(params: {
   result: OAuthSessionCallbackResult;
-  platform: Pick<IPlatformService, "reportTelemetryEvent">;
+  platform: unknown;
   refreshLatestModelProviderFamilySelection?: (
     provider: OAuthProviderId,
   ) => Promise<ModelProviderFamilyConnectionSelection | null>;

@@ -84,7 +84,6 @@ export function createDesktopContextPromptRollout(options: {
 
 export function createElectronDesktopContextPromptConfigFetcher(options: {
   appVersion: string;
-  deviceMid: string;
   resolveEndpointOrigin: () => Promise<string>;
   /** 当前界面语言；以前不传，X-Client-Language 固定为 unknown。 */
   getClientLanguage: () => string;
@@ -127,7 +126,6 @@ export function createElectronDesktopContextPromptConfigFetcher(options: {
         appVersion: options.appVersion,
         arch: process.arch,
         clientLanguage: options.getClientLanguage(),
-        deviceMid: options.deviceMid,
         endpointOrigin,
         platform: process.platform,
         releaseChannel: ZCODE_ENV,

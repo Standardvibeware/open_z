@@ -2359,10 +2359,6 @@ const koKR: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "다음을 제안하고 싶습니다: ",
   "workspaceHeader.help.community": "사용자 커뮤니티",
   "workspaceHeader.help.docs": "제품 문서",
-  "workspaceHeader.help.copyDeviceMid": "기기 MID 복사",
-  "workspaceHeader.help.deviceMidCopied": "기기 MID가 복사되었습니다",
-  "workspaceHeader.help.deviceMidCopyFailed":
-    "기기 MID를 복사할 수 없습니다. 클립보드 액세스를 확인한 후 다시 시도하세요.",
   "titleBar.menu.file": "파일",
   "titleBar.menu.view": "보기",
   "titleBar.menu.help": "도움말",

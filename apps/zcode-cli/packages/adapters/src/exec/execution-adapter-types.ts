@@ -1,6 +1,6 @@
 import type { SpawnOptions } from "node:child_process";
-import type { BashFileOutput } from "./bash-file-output.js";
 import type { ZCodeToolExecResource } from "@zcode/shared";
+import type { BashFileOutput } from "./bash-file-output.js";
 import type { NetworkEgressEnvPolicy } from "../network/subprocess-env.js";
 import type { ResolvedSpawnCommand } from "./execution-command.js";
 import type {

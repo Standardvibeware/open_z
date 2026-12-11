@@ -84,7 +84,7 @@ describe("Coding Plan E2E mock env", () => {
     const unrelatedSpecs = [
       "./test/e2e/plugins/*.test.ts",
       "./test/e2e/workspace/files/workspace-file-tree-refresh.test.ts",
-      "./test/e2e/conversation-session/background/conversation-session-background.test.ts",
+      "./test/e2e/conversation-session/background/conversation-session-background-bash-output.test.ts",
     ];
     expect(
       shouldPrepareCodingPlanTeamMock([

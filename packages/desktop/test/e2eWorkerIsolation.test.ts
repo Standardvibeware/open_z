@@ -47,7 +47,7 @@ describe("desktop e2e worker isolation", () => {
     applyE2EWorkerModelRetryEnv(
       env,
       [
-        "./test/e2e/conversation-session/background/conversation-session-background-subagent-rate-limit.test.ts",
+        "./test/e2e/conversation-session/queue/conversation-session-turn-error-queue-preserved.test.ts",
       ],
       undefined,
     );
@@ -59,7 +59,7 @@ describe("desktop e2e worker isolation", () => {
     applyE2EWorkerModelRetryEnv(
       env,
       [
-        "./test/e2e/conversation-session/background/conversation-session-background-subagent-rate-limit.test.ts",
+        "./test/e2e/conversation-session/queue/conversation-session-turn-error-queue-preserved.test.ts",
       ],
       "4",
     );
@@ -78,7 +78,7 @@ describe("desktop e2e worker isolation", () => {
     expect(env.ZCODE_MODEL_RETRY_MAX_RETRIES).toBe("4");
   });
 
-  it("routes BG25 and I55 through replay proxy while keeping BG26 direct", () => {
+  it("routes BG25 and I55 through replay proxy while keeping non-isolated workers direct", () => {
     const env: Record<string, string | undefined> = {
       ZCODE_HTTP_PROXY: "http://configured-proxy:8080",
       ZCODE_NO_PROXY: "localhost",
@@ -87,7 +87,7 @@ describe("desktop e2e worker isolation", () => {
     applyE2EWorkerReplayProxyEnv(
       env,
       [
-        "./test/e2e/conversation-session/background/conversation-session-background-subagent-rate-limit.test.ts",
+        "./test/e2e/conversation-session/queue/conversation-session-turn-error-queue-preserved.test.ts",
       ],
       "http://127.0.0.1:43123",
       {
@@ -161,7 +161,7 @@ describe("desktop e2e worker isolation", () => {
     ).toBe(10_000);
     expect(
       resolveE2EWorkerModelStreamIdleTimeoutMs([
-        "./test/e2e/conversation-session/background/conversation-session-background-subagent-rate-limit.test.ts",
+        "./test/e2e/conversation-session/queue/conversation-session-turn-error-queue-preserved.test.ts",
       ]),
     ).toBeUndefined();
     expect(

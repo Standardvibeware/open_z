@@ -32,7 +32,7 @@ export interface McpResourceProcess {
 
 export interface McpResourceTelemetryOptions {
   arch: ZCodeMcpResourceSample["arch"];
-  platform: ZCodeMcpResourceSample["platform"];
+  platform: NodeJS.Platform;
   now(): number;
   getProcesses(): McpResourceProcess[];
   onResourceSamples?(samples: ZCodeMcpResourceSample[]): void;

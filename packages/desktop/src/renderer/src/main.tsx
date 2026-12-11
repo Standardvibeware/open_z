@@ -15,7 +15,6 @@ import {
   unregisterRemoteWorkspaceSession,
   createRemoteWorkspaceDisconnectedError,
   playTaskNotificationSound,
-  setStreamClientId,
   setReactErrorArmsReporter,
 } from "@zcode/ui";
 import "@zcode/ui/styles.css";
@@ -148,10 +147,6 @@ const remoteSessionAttachmentIds = new WeakMap<object, string>();
 
 const desktopPlatform = createDesktopPlatform({ isLocalDevelopmentRuntime });
 initializeDesktopLocalTtft(desktopPlatform);
-initializeDesktopUserActionTrace({
-  platform: desktopPlatform,
-  isLocalDevelopmentRuntime,
-});
 
 /**
  * 等待 preload 通过 window.postMessage 转发 MessagePort。
@@ -346,7 +341,6 @@ function initializeBusinessRoot(port: MessagePort): void {
   const settingService = supportsSettings ? services.settingService : undefined;
 
   // 初始化稳定的设备 ID，确保所有 hook 在首次渲染前就使用正确的值
-  setStreamClientId(desktopPlatform.getDeviceId());
 
   // React 错误边界捕获的异常不会冒泡到 window.onerror，RUM Browser SDK 默认收不到。
   // 必须在 createRoot 之前注入 reporter：根级 AppErrorBoundary 的职责正是兜住 Root 自身

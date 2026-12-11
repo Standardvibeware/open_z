@@ -11,7 +11,6 @@ export interface BuildZCodeSourceHeadersFromContextOptions {
   arch?: string;
   clientLanguage?: string;
   clientTimezone?: string;
-  deviceMid?: string;
   endpointOrigin?: string;
   osVersion?: string;
   platform?: string;
@@ -34,7 +33,6 @@ export function buildZCodeSourceHeadersFromContext(
   const arch = normalizeZCodeSourceHeaderValue(options.arch);
   const clientLanguage = normalizeZCodeSourceHeaderValue(options.clientLanguage) ?? "unknown";
   const clientTimezone = normalizeZCodeSourceHeaderValue(options.clientTimezone) ?? "unknown";
-  const deviceMid = normalizeZCodeSourceHeaderValue(options.deviceMid);
   const endpointOrigin =
     normalizeZCodeSourceHeaderValue(options.endpointOrigin) ?? DEFAULT_ZCODE_ENDPOINT_ORIGIN;
   const osVersion = normalizeZCodeSourceHeaderValue(options.osVersion);
@@ -54,7 +52,6 @@ export function buildZCodeSourceHeadersFromContext(
     "X-Client-Timezone": clientTimezone,
     ...(platform ? { "X-Os-Category": normalizeOsCategory(platform) } : {}),
     ...(osVersion ? { "X-Os-Version": osVersion } : {}),
-    ...(deviceMid ? { "X-Device-Mid": deviceMid } : {}),
   };
 }
 

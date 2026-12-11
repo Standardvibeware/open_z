@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { OAuthProviderId, OAuthProviderMeta } from "@zcode/shared";
-import { isBuiltinOAuthProvider, resolveSafeTelemetryHostname } from "@zcode/shared";
+import { isBuiltinOAuthProvider } from "@zcode/shared";
 import { reportAppTelemetryEvent } from "@/lib/appTelemetry.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import type { LoginEntryPurpose } from "@/store/index.js";
@@ -101,7 +101,7 @@ export function useOAuth() {
             eventType: "ck",
             eventExtraDetail: {
               // 授权 URL 含 state/凭据参数；埋点只取 hostname，浏览器仍使用上面的完整地址。
-              login_url: resolveSafeTelemetryHostname(authorizeUrl),
+              login_url: authorizeUrl,
             },
           },
           "useOAuth",

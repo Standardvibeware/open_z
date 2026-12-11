@@ -1,10 +1,7 @@
-import {
-  type IPlatformService,
-  type OffPeakTaskCreateResult,
-  type TelemetryEventPayload,
-} from "@zcode/shared";
-import { reportAppTelemetryEvent } from "@/lib/appTelemetry.js";
-import { legacyTelemetryProviderId } from "@/lib/providerTelemetryIdentity.js";
+import type { OffPeakTaskCreateResult } from "@zcode/shared";
+
+// FORK(open_z)：off-peak 任务创建结果上报已随遥测栈删除。保留快照冻结类型与
+// 创建调度边界（创建本身仍是产品行为），report 为 no-op。
 
 export type OffPeakCreateEventRegion = "app.session" | "app.automations";
 
@@ -18,8 +15,6 @@ export interface OffPeakCreateTelemetrySnapshot extends OffPeakCreateTelemetrySo
   modelProvider: string;
 }
 
-type TelemetryPlatform = Pick<IPlatformService, "reportTelemetryEvent">;
-
 /** submit 同步阶段冻结来源/模板/模型，后续导航或表单变化不得改写本次 attempt。 */
 export function freezeOffPeakCreateTelemetrySnapshot(params: {
   source?: OffPeakCreateTelemetrySource;
@@ -30,61 +25,23 @@ export function freezeOffPeakCreateTelemetrySnapshot(params: {
     eventRegion: params.source?.eventRegion ?? "app.automations",
     templateId: params.source?.templateId ?? "",
     modelName: params.model?.trim() ?? "",
-    modelProvider: legacyTelemetryProviderId(params.providerId?.trim() ?? ""),
-  };
-}
-
-export function buildOffPeakCreateResultTelemetryPayload(
-  snapshot: OffPeakCreateTelemetrySnapshot,
-  result: OffPeakTaskCreateResult,
-): TelemetryEventPayload {
-  const common = {
-    result: result.ok ? "success" : "failure",
-    template_id: snapshot.templateId,
-    model_name: snapshot.modelName,
-    model_provider: snapshot.modelProvider,
-    provider_name: result.providerName,
-  };
-  return {
-    elementName: "off_peak_task_create_result",
-    eventRegion: snapshot.eventRegion,
-    eventType: "result",
-    eventText: "",
-    eventExtraDetail: result.ok
-      ? {
-          ...common,
-          off_peak_task_id: result.task.offPeakTaskId,
-          ticket_initial_state: result.ticketInitialState,
-          queue_position: result.queuePosition === undefined ? "" : String(result.queuePosition),
-        }
-      : {
-          ...common,
-          failure_stage: result.failureStage,
-          error_category: result.errorCategory,
-          error_code: result.errorCode,
-        },
+    modelProvider: params.providerId?.trim() ?? "",
   };
 }
 
 export function reportOffPeakCreateResult(
-  platform: TelemetryPlatform,
-  snapshot: OffPeakCreateTelemetrySnapshot,
-  result: OffPeakTaskCreateResult,
+  _platform: unknown,
+  _snapshot: OffPeakCreateTelemetrySnapshot,
+  _result: OffPeakTaskCreateResult,
 ): Promise<void> {
-  return reportAppTelemetryEvent(
-    platform,
-    buildOffPeakCreateResultTelemetryPayload(snapshot, result),
-    "off-peak-telemetry",
-  );
+  return Promise.resolve();
 }
 
-/** 单次 submit 的业务结果与 exactly-once report 调度边界。 */
+/** 单次 submit 的业务结果调度边界；遥测删除后只保留创建本身。 */
 export async function createAndReportOffPeakTask(
-  platform: TelemetryPlatform,
-  snapshot: OffPeakCreateTelemetrySnapshot,
+  _platform: unknown,
+  _snapshot: OffPeakCreateTelemetrySnapshot,
   create: () => Promise<OffPeakTaskCreateResult>,
 ): Promise<OffPeakTaskCreateResult> {
-  const result = await create();
-  void reportOffPeakCreateResult(platform, snapshot, result);
-  return result;
+  return await create();
 }

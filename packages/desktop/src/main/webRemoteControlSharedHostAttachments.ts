@@ -1,6 +1,6 @@
 import { BrowserWindow, MessageChannelMain } from "electron";
 import type { MessagePortMain, UtilityProcess as ElectronUtilityProcess } from "electron";
-import { HostMessageTypes, type RemoteUsageRemoteKind } from "@zcode/shared";
+import { HostMessageTypes, type RemoteTarget } from "@zcode/shared";
 
 type WebRemoteControlSharedHostKind = "local" | "remote";
 
@@ -18,7 +18,7 @@ interface WebRemoteControlSharedHostAttachment {
   attachmentId: string;
   process: ElectronUtilityProcess;
   port: MessagePortMain;
-  remoteKind?: RemoteUsageRemoteKind;
+  remoteKind?: RemoteTarget["kind"];
 }
 
 interface WebRemoteControlSharedHostError extends Error {
@@ -53,7 +53,7 @@ export function createWebRemoteControlSharedHostAttachments(dependencies: {
   }) => {
     process: ElectronUtilityProcess;
     port: MessagePortMain;
-    remoteKind: RemoteUsageRemoteKind;
+    remoteKind: RemoteTarget["kind"];
   };
   logger: {
     info: (...args: unknown[]) => void;

@@ -1,5 +1,6 @@
 import type { DraftPluginUiOpenRequest } from "@/plugin-ui/contract.js";
-import type { ManagedWorktreeCreation, SessionCreateSource } from "@zcode/shared";
+import type { ManagedWorktreeCreation } from "@zcode/shared";
+import type { SessionCreateSource } from "@/app-shell/types.js";
 /* eslint-disable max-lines -- workspace 级状态动作集中在同一 slice，先保持收口便于维护。 */
 import {
   buildNativeSupplierKey,

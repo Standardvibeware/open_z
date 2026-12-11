@@ -1,38 +1,11 @@
-import type { IPlatformService, TelemetryEventPayload } from "@zcode/shared";
-import { reportAppTelemetryEvent } from "@/lib/appTelemetry.js";
-
-export const PROMPT_TEMPLATE_CLICK_EVENT_NAME = "prompt_template_ck";
-const PROMPT_TEMPLATE_EVENT_REGION = "app.session";
-const PROMPT_TEMPLATE_EVENT_TYPE = "ck";
-
-export interface PromptTemplateClickTelemetryParams {
-  templateId: string;
-  templateName: string;
-  templatePrompt: string;
-}
-
-export function buildPromptTemplateClickTelemetryPayload(
-  params: PromptTemplateClickTelemetryParams,
-): TelemetryEventPayload {
-  return {
-    elementName: PROMPT_TEMPLATE_CLICK_EVENT_NAME,
-    eventRegion: PROMPT_TEMPLATE_EVENT_REGION,
-    eventType: PROMPT_TEMPLATE_EVENT_TYPE,
-    eventText: params.templateName,
-    eventExtraDetail: {
-      template_id: params.templateId,
-      template_prompt: params.templatePrompt,
-    },
-  };
-}
-
+// FORK(open_z): 提示词模板点击上报已随遥测栈删除，保留 no-op。
 export function reportPromptTemplateClick(
-  platform: Pick<IPlatformService, "reportTelemetryEvent">,
-  params: PromptTemplateClickTelemetryParams,
+  _platform: unknown,
+  _params: {
+    templateId: string;
+    templateName: string;
+    templatePrompt: string;
+  },
 ): Promise<void> {
-  return reportAppTelemetryEvent(
-    platform,
-    buildPromptTemplateClickTelemetryPayload(params),
-    "prompt-template-telemetry",
-  );
+  return Promise.resolve();
 }

@@ -77,7 +77,7 @@ export interface CreateMcpTelemetryTrackerOptions {
   idSalt: string;
   now?: () => number;
   onEvent(event: McpTelemetryEvent): void;
-  platform?: ZCodeMcpTelemetryEvent["platform"];
+  platform?: NodeJS.Platform;
   randomId?: () => string;
   onResourceSamples?: McpResourceTelemetryOptions["onResourceSamples"];
   processProbe?: McpResourceTelemetryOptions["processProbe"];
@@ -106,7 +106,7 @@ export function createMcpTelemetryTracker(
 ): McpTelemetryTracker {
   const arch = options.arch ?? (process.arch as ZCodeMcpTelemetryEvent["arch"]);
   const now = options.now ?? Date.now;
-  const platform = options.platform ?? (process.platform as ZCodeMcpTelemetryEvent["platform"]);
+  const platform = options.platform ?? process.platform;
   const randomId = options.randomId ?? randomUUID;
   const connections = new Map<string, TrackedConnection>();
   const emit = (event: McpTelemetryEvent): void => {

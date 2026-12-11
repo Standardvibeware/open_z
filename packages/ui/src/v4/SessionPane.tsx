@@ -15,9 +15,8 @@ import {
 import { buildConversationShareItems } from "@/v4/conversationShareItems.js";
 import { resolveSelectionSideInheritedModel } from "@/lib/selectionSideInheritedModel.js";
 import { useStartPlanRecommendation } from "@/hooks/useStartPlanRecommendation.js";
-import type { SessionCreateSource } from "@zcode/shared";
+import type { SessionCreateSource } from "@/app-shell/types.js";
 import { reportSessionCreate } from "@/lib/sessionCreateTelemetry.js";
-import { getLocalTtftObserver } from "@/v4/telemetry/local-ttft/contract.js";
 import { BotGroupDeliveryProvider } from "@/v4/BotGroupDeliveryAction.js";
 /* oxlint-disable eslint(max-lines) -- SessionPane 是单 pane 竖切的命令编排收口（订阅/发送/停止/fork/edit/retry/queue/slash 全集），与旧 ChatView 同粒度；HEAD 已超限（693 行计数），拆散命令组会打散 dispatchCommand/snapshotRef 的闭包纪律。 */
 import { useOptionalProjectDirectoryActions } from "@/project-sidebar/index.js";
@@ -2366,25 +2365,11 @@ export function SessionPane({
         }
         let ack: CommandAck;
         try {
-          if (telemetrySeed?.localTtft && !workspaceIdentity?.trim()) {
-            envelope.ttft = getLocalTtftObserver()?.dispatch(
-              telemetrySeed.localTtft,
-              workspacePath,
-              envelope.commandId,
-              targetSessionId,
-            );
-          }
           ack =
             projectId !== undefined
               ? await sendCommand(envelope, { projectId })
               : await sendCommand(envelope);
-          if (telemetrySeed?.localTtft && ack.reasonCode === "guard.heldQueueConfirmationStale")
-            getLocalTtftObserver()?.confirmationRetry(telemetrySeed.localTtft);
-          else if (telemetrySeed?.localTtft)
-            getLocalTtftObserver()?.ack(telemetrySeed.localTtft, ack.status, ack.ttftExcluded);
         } catch (error) {
-          if (telemetrySeed?.localTtft)
-            getLocalTtftObserver()?.exclude(telemetrySeed.localTtft, "failed");
           if (commandLease) {
             commandLease.store.settleCommand(envelope.commandId);
           }

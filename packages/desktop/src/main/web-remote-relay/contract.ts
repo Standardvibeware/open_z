@@ -26,7 +26,7 @@ export type WebRemoteControlDeviceTransportState =
 
 export interface WebRemoteControlDeviceTransportOptions {
   relayWsUrl: string;
-  deviceMid: string;
+  relayDeviceId: string;
   meta: WebRemoteControlRelayV2Meta;
   getToken(signal: AbortSignal): Promise<string>;
   resolveDeviceSid(signal: AbortSignal, forceRegistration: boolean): Promise<string>;

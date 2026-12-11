@@ -5,21 +5,8 @@
  * 每个事件的属性 key 白名单、属性计数与隐私校验。真正的采样与聚合在 desktop main 侧。
  */
 
-/** 第一期 10 个进程角色。 */
-export const PROCESS_RESOURCE_ROLES = [
-  "main",
-  "renderer_main",
-  "renderer_guest",
-  "gpu",
-  "chromium_other",
-  "host",
-  "scheduler",
-  "cli_chat",
-  "cli_aux",
-  "mcp",
-] as const;
-
-export type ProcessResourceRole = (typeof PROCESS_RESOURCE_ROLES)[number];
+// FORK(open_z)：进程角色全集已拆到 ./processResourceRoles.js（资源管理器 UI 仍在用）。
+import type { ProcessResourceRole } from "./processResourceRoles.js";
 
 /**
  * zcode-cli 的自采周期，是 CLI 与 app 之间的节拍契约：
@@ -49,9 +36,6 @@ export function resolveCliProcessResourceRole(
 ): Extract<ProcessResourceRole, "cli_chat" | "cli_aux"> {
   return lane === undefined || lane === "chat" ? "cli_chat" : "cli_aux";
 }
-
-/** 进程实际运行的位置；远端 CLI / MCP 的样本自带 remote。 */
-export type ProcessResourceRuntimeSurface = "local" | "remote";
 
 export const PROCESS_RESOURCE_EVENT_NAMES = {
   processWindow: "perf_process_window",

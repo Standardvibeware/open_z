@@ -1,9 +1,12 @@
 import type { FileManagerTarget } from "@/lib/workspaceSidePane.js";
 import type { ComposerDraftHandoff } from "@/v4/composer/composerDraftWorkspaceTransfer.js";
 import type { RefObject } from "react";
+
+/** 会话创建入口的 UI 组织来源（分组/项目/会话内）；仅用于路由与草稿交接。 */
+export type SessionCreateSource = "group" | "project" | "session";
+
 import type {
   ZCodeProvider,
-  SessionCreateSource,
   ZCodeTaskRuntimeStatus,
   ZCodeTaskMeta,
   GitChangeSourceId,

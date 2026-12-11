@@ -71,7 +71,6 @@ export interface FeedbackDeviceInfo {
   /** 提交反馈时当前模型列表的展示名预览，用于排查配置上下文。 */
   agentModelOptionsPreview?: string[];
   hostname?: string;
-  deviceMid?: string;
 }
 
 export interface CreateFeedbackTicketInput {

@@ -2397,10 +2397,6 @@ const ruRU: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "Хочу предложить: ",
   "workspaceHeader.help.community": "Сообщество пользователей",
   "workspaceHeader.help.docs": "Документация",
-  "workspaceHeader.help.copyDeviceMid": "Копировать MID устройства",
-  "workspaceHeader.help.deviceMidCopied": "MID устройства скопирован",
-  "workspaceHeader.help.deviceMidCopyFailed":
-    "Не удалось скопировать MID устройства. Проверьте доступ к буферу обмена и повторите.",
   "titleBar.menu.file": "Файл",
   "titleBar.menu.view": "Вид",
   "titleBar.menu.help": "Справка",

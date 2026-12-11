@@ -60,9 +60,8 @@ export function createOnboardingRecordService(
     writeQueue = queued.catch(() => {});
     return queued;
   };
-  const createFile = (deviceMid: string): OnboardingRecordFile => ({
+  const createFile = (): OnboardingRecordFile => ({
     version: 2,
-    deviceMid,
     entries: [],
     decisions: [],
   });
@@ -71,32 +70,14 @@ export function createOnboardingRecordService(
     file.decisions.some((decision) => decision.userId === userId);
 
   return {
-    async appendRecord(deviceMid: string, entry: OnboardingRecordEntryInput): Promise<void> {
+    async appendRecord(entry: OnboardingRecordEntryInput): Promise<void> {
       const userId = await options.loadUserId();
       await enqueueWrite(async () => {
         const filePath = getRecordFile();
-        const existing = await readRecordFile(filePath);
-        // deviceMid 以文件内已有值为权威：本地文件不变是设备关联的前提，
-        // 调用方传入不同值只说明异常（如 getDeviceId 行为变化），记录并沿用旧值。
-        let file: OnboardingRecordFile;
-        if (existing) {
-          if (existing.deviceMid !== deviceMid) {
-            logger.warn(
-              undefined,
-              "deviceMid mismatch, keep existing:",
-              existing.deviceMid,
-              "incoming:",
-              deviceMid,
-            );
-          }
-          file = existing;
-        } else {
-          file = createFile(deviceMid);
-        }
+        const file = (await readRecordFile(filePath)) ?? createFile();
         const record: OnboardingRecordEntry = {
           userId,
           ...entry,
-          uploadState: "pending",
         };
         // 每 userId（含 null）至多一条：同一用户重复完成引导（debug 重置后再答等）覆盖旧条目，
         // 而不是追加——覆盖后的新答案重新置 pending，等待上传。
@@ -138,14 +119,14 @@ export function createOnboardingRecordService(
       });
     },
 
-    async shouldOnboard(deviceMid: string): Promise<boolean> {
+    async shouldOnboard(): Promise<boolean> {
       const userId = await options.loadUserId();
       const file = await readRecordFile(getRecordFile());
       if (file && hasIdentityRecord(file, userId)) return false;
       if (!(await options.hasExistingLocalTask())) return true;
       await enqueueWrite(async () => {
         const filePath = getRecordFile();
-        const current = (await readRecordFile(filePath)) ?? createFile(deviceMid);
+        const current = (await readRecordFile(filePath)) ?? createFile();
         if (hasIdentityRecord(current, userId)) return;
         current.decisions.push(
           onboardingDecisionSchema.parse({
@@ -161,11 +142,11 @@ export function createOnboardingRecordService(
       return false;
     },
 
-    async dismissOnboarding(deviceMid: string): Promise<void> {
+    async dismissOnboarding(): Promise<void> {
       const userId = await options.loadUserId();
       await enqueueWrite(async () => {
         const filePath = getRecordFile();
-        const file = (await readRecordFile(filePath)) ?? createFile(deviceMid);
+        const file = (await readRecordFile(filePath)) ?? createFile();
         if (file.entries.some((entry) => entry.userId === userId)) return;
         const decision = onboardingDecisionSchema.parse({
           userId,

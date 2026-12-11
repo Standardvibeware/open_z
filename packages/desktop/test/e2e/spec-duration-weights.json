@@ -11,7 +11,6 @@
     "./test/e2e/infrastructure/smoke/container-boot.test.ts": 106204,
     "./test/e2e/conversation-session/automations/conversation-session-automation-cron-create.test.ts": 240536,
     "./test/e2e/conversation-session/automations/conversation-session-automation-run-title-stable.test.ts": 164117,
-    "./test/e2e/conversation-session/background/conversation-session-background-subagent-rate-limit.test.ts": 194260,
     "./test/e2e/conversation-session/context/conversation-session-compact-stream-fallback.test.ts": 106622,
     "./test/e2e/conversation-session/projects/conversation-session-conversation-workspace.test.ts": 104784,
     "./test/e2e/conversation-session/branching/conversation-session-fork-merged-assistant.test.ts": 129182,

@@ -23,7 +23,6 @@ const reportSchema = z.object({
 export function createMarketingTouchService(options: {
   apiClient: ApiClient;
   getToken: () => Promise<string | null | undefined>;
-  getDeviceMid: () => string | undefined;
   baseUrl: string;
   appVersion: string;
   onSnapshot?: (snapshot: ReturnType<typeof parseMarketingTouchResponse>) => void;
@@ -36,11 +35,12 @@ export function createMarketingTouchService(options: {
       previousToken = token;
       scope = randomUUID();
     }
-    const device = z.string().uuid().parse(options.getDeviceMid());
+    // 服务端契约要求 X-Device-Mid 为 UUID；本 fork 不持久化设备指纹，
+    // 复用本次启动的随机 scope，服务端按 scope+campaign 去重已足够。
     return {
       scope,
       headers: {
-        "X-Device-Mid": device,
+        "X-Device-Mid": scope,
         "X-Client-Language": localeSchema.parse(locale),
         "X-ZCode-App-Version": options.appVersion,
         ...(token ? { Authorization: `Bearer ${token}` } : {}),

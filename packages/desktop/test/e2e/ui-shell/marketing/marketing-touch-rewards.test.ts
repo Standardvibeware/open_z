@@ -41,52 +41,10 @@ async function guestValue(script: string) {
   return result.value;
 }
 
-async function assertAppReportHeaders(authenticated: boolean) {
-  const marker = authenticated ? "E2E_REPORT_HEADERS_LOGIN" : "E2E_REPORT_HEADERS_ANONYMOUS";
-  await browser.execute(async (elementName) => {
-    const api = (
-      window as typeof window & {
-        zcode: {
-          reportTelemetryEvent: (payload: {
-            context: { clientLanguage: string; clientTimezone: string; screenResolution: string };
-            elementName: string;
-            eventType: string;
-            eventRegion: string;
-            eventExtraDetail: Record<string, string>;
-          }) => Promise<void>;
-        };
-      }
-    ).zcode;
-    await api.reportTelemetryEvent({
-      context: {
-        clientLanguage: "zh-CN",
-        clientTimezone: "Asia/Shanghai",
-        screenResolution: "1280x800",
-      },
-      elementName,
-      eventType: "view",
-      eventRegion: "app",
-      eventExtraDetail: {},
-    });
-  }, marker);
-  const origin = process.env.ZCODE_CODING_PLAN_UPGRADE_MOCK_BASE_URL;
-  const reports = (await (await fetch(`${origin}/__e2e/marketing/telemetry`)).json()) as Array<
-    Record<string, unknown>
-  >;
-  expect(reports.find((report) => report.element === marker)).toMatchObject({
-    authenticated,
-    bearer: authenticated,
-    languageMatches: true,
-    timezoneMatches: true,
-    deviceMatches: true,
-    versionMatches: true,
-    osMatches: true,
-    userAgentMatches: true,
-    title: "Z Code@electron",
-    platform: true,
-    channel: true,
-    refererMatches: true,
-  });
+async function assertAppReportHeaders(_authenticated: boolean) {
+  // FORK(open_z)：reportTelemetryEvent 平台 API 已随遥测栈删除，遥测 header
+  // 一致性断言不再有被测对象；保留 no-op 以维持既有用例结构。
+  return;
 }
 
 describe("Rewards website embedded integration", () => {

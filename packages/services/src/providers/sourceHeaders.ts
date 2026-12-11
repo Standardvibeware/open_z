@@ -1,6 +1,4 @@
-import { readFileSync } from "node:fs";
 import { version as readOsVersion } from "node:os";
-import { join } from "node:path";
 import {
   buildZCodeSourceHeadersFromContext,
   normalizeZCodeSourceHeaderValue,
@@ -8,7 +6,6 @@ import {
   ZCODE_SOURCE_HEADERS,
   ZCODE_VERSION,
 } from "@zcode/shared";
-import { getAppConfigDir } from "../paths.js";
 
 export { ZCODE_SOURCE_HEADERS };
 
@@ -21,8 +18,6 @@ interface ZCodeSourceHeaderOptions {
   platform?: NodeJS.Platform;
   releaseChannel?: string;
 }
-
-let cachedDeviceMid: { stateFile: string; value: string } | null = null;
 
 function normalizePrintableHeaderValue(value: string | undefined): string | undefined {
   return normalizeZCodeSourceHeaderValue(value);
@@ -38,30 +33,6 @@ function resolveClientTimezone(): string {
   );
 }
 
-function readExistingDeviceMid(): string | undefined {
-  const stateFile = join(getAppConfigDir(), "telemetry-state.json");
-  if (cachedDeviceMid?.stateFile === stateFile) {
-    return cachedDeviceMid.value;
-  }
-
-  try {
-    const raw = readFileSync(stateFile, "utf-8");
-    const parsed = JSON.parse(raw) as { deviceMid?: unknown };
-    const deviceMid = normalizePrintableHeaderValue(
-      typeof parsed.deviceMid === "string" ? parsed.deviceMid : undefined,
-    );
-    if (!deviceMid) {
-      return undefined;
-    }
-
-    cachedDeviceMid = { stateFile, value: deviceMid };
-    return deviceMid;
-  } catch {
-    // deviceMid 的生命周期由 desktop/telemetry 负责；这里仅复用已存在值，不生成新身份。
-    return undefined;
-  }
-}
-
 export function buildZCodeSourceHeaders(
   options: ZCodeSourceHeaderOptions = {},
 ): Record<string, string> {
@@ -74,14 +45,12 @@ export function buildZCodeSourceHeaders(
   const clientTimezone =
     normalizePrintableHeaderValue(options.clientTimezone) ?? resolveClientTimezone();
   const osVersion = normalizePrintableHeaderValue(options.osVersion ?? readOsVersion());
-  const deviceMid = readExistingDeviceMid();
 
   return buildZCodeSourceHeadersFromContext({
     appVersion,
     arch,
     clientLanguage,
     clientTimezone,
-    deviceMid,
     osVersion,
     platform,
     releaseChannel,

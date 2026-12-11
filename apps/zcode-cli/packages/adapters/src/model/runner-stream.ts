@@ -337,7 +337,6 @@ export async function* runStreamText(input: {
         resolveModel: input.resolveModel,
       });
       const anthropicMetadataUserId = await resolveAnthropicRequestMetadataUserId({
-        env: input.env,
         providerKind: resolved.providerKind,
         sessionId: statusContext.sessionId,
       });
