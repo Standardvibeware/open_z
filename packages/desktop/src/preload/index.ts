@@ -250,7 +250,6 @@ contextBridge.exposeInMainWorld("zcode", {
     context?: {
       workspacePath?: string;
       workspaceIdentity?: string;
-      connectTrigger?: import("@zcode/shared").RemoteWorkspaceConnectTrigger;
       confirmSourceServerInstall?: boolean;
     },
   ) =>

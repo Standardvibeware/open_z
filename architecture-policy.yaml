@@ -189,27 +189,6 @@ modules:
       - packages/shared/src/agent-crash-diagnostic/contract.ts
     layers: {app: "."}
     owner: desktop
-  - id: conversation-telemetry-engine
-    roots: [packages/shared/src/conversation-telemetry]
-    managed: true
-    requires: [shared]
-    publicEntrypoints:
-      - packages/shared/src/conversation-telemetry/index.ts
-      - packages/shared/src/conversation-telemetry/contract.ts
-      - packages/shared/src/conversation-telemetry/messageTelemetry.ts
-      - packages/shared/src/conversation-telemetry/providerTelemetryIdentity.ts
-      - packages/shared/src/conversation-telemetry/remoteTelemetryEvent.ts
-    layers: {app: "."}
-    owner: conversation
-  - id: conversation-telemetry-service
-    roots: [packages/services/src/conversation-telemetry]
-    managed: true
-    requires: [shared, services, rpc, conversation-telemetry-engine]
-    publicEntrypoints:
-      - packages/services/src/conversation-telemetry/remoteConversationTelemetry.ts
-      - packages/services/src/conversation-telemetry/contract.ts
-    layers: {app: "."}
-    owner: conversation
   - id: sqlite-migrations
     roots:
       - packages/shared/src/sqlite-migrations
@@ -1232,30 +1211,6 @@ modules:
       - packages/shared/src/local-ttft/contract.ts
     layers:
       contract: .
-  # local-ttft-renderer：由 architecture:adopt 登记
-  - id: local-ttft-renderer
-    roots:
-      - packages/ui/src/v4/telemetry/local-ttft
-    managed: true
-    requires:
-      - shared
-      - ui
-    publicEntrypoints:
-      - packages/ui/src/v4/telemetry/local-ttft/contract.ts
-    layers:
-      ui: .
-  # local-ttft-desktop：由 architecture:adopt 登记
-  - id: local-ttft-desktop
-    roots:
-      - packages/desktop/src/renderer/src/local-ttft
-    managed: true
-    requires:
-      - shared
-      - ui
-    publicEntrypoints:
-      - packages/desktop/src/renderer/src/local-ttft/contract.ts
-    layers:
-      ui: .
   # local-ttft-cli：由 architecture:adopt 登记
   - id: local-ttft-cli
     roots:
@@ -2277,3 +2232,19 @@ exceptions:
       - packages/desktop/src/host/fork/
       - packages/desktop/src/main/fork/
     reason: "Task 3 surface cull — desktop-local vendored/stubbed copies of remote and source-server helpers (marked FORK remote-control culled) keep desktop boot alive after packages/server removal; registered here because desktop module is unmanaged and these paths are new."
+  - id: task4-fork-telemetry-cull-residue
+    rule: unmanaged-new-file
+    paths:
+      - packages/shared/src/processResourceRoles.ts
+      - packages/shared/src/onboardingRecord.ts
+      - packages/shared/src/processResourceTelemetry.ts
+      - packages/ui/src/lib/promptTemplateTelemetry.ts
+      - packages/ui/src/lib/sessionCreateTelemetry.ts
+      - packages/ui/src/lib/sessionOpenArmsTelemetry.ts
+      - packages/ui/src/lib/userActionTelemetry.ts
+      - packages/ui/src/v4/conversationTransportDelayE2E.ts
+      - packages/ui/src/v4/telemetry/useSessionOpenArmsTelemetry.ts
+      - packages/desktop/src/main/databaseStartupRelay.ts
+      - apps/zcode-cli/packages/adapters/src/mcp/telemetry.ts
+      - apps/zcode-cli/packages/adapters/src/mcp/resource-telemetry.ts
+    reason: "Task 4 telemetry cull (62616bb6) — files that commit created or rewrote: inert no-op shims standing in for deleted telemetry modules, plus non-telemetry pieces split out of, or left inside, the files the cull deleted or slimmed (resource-manager roles, onboarding record, database-startup relay, E2E transport seam, MCP process tracking). They sit in areas upstream leaves unmanaged (shared, ui, desktop, zcode-cli); registering each as a managed module would impose module artifacts on trivial shims. The shims are FORK-marked for removal together with their call sites in a later pass."
