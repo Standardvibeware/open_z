@@ -1,0 +1,8 @@
+[Unit]
+Description=open_z feedback issue monitor (dry-run by default)
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=AUTO_FIX=0
+ExecStart=%h/monitors/zcode-feedback/watch.sh

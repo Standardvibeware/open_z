@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the open_z feedback monitor every 12 hours
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=12h
+Persistent=true
+Unit=zcode-feedback-watch.service
+
+[Install]
+WantedBy=timers.target

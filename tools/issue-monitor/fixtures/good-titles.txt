@@ -1,0 +1,5 @@
+MCP tool call hangs when the provider stream is interrupted
+CLI worktree hook runs twice on Windows
+Desktop model picker loses the selected model after restart
+Streaming response stops mid-message in TUI
+Provider returns 502 when the model id contains a slash
