@@ -24,6 +24,7 @@ Environment:
 | `MAX_AGE_DAYS` | `14` | only issues updated within this many days |
 | `WATCH_FIXTURE` | unset | read titles from a file instead of GitHub (test mode) |
 | `FEEDBACK_REPO` | `zai-org/feedback` | owner/repo to query |
+| `CLAUDE_MODEL` | `opencode-go/deepseek-v4.1-flash` | model passed to spawned fix sessions |
 
 Only attempted sessions write state (`spawned` or `spawn-failed`). Dry runs and
 issues skipped for `MAX_NEW_SESSIONS` or a missing `claude` binary are listed

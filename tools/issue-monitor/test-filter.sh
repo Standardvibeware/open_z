@@ -21,3 +21,12 @@ if [[ "$bad_count" -ne 0 || "$good_count" -ne "$expected_good" ]]; then
   echo "filter regression" >&2
   exit 1
 fi
+
+# Control characters are stripped without mangling printable text.
+ctrl_fixture="$TMP_DIR/ctrl-title.txt"
+printf 'MCP tool \007call hangs when the provider stream is interrupted\n' >"$ctrl_fixture"
+ctrl_title="$(WATCH_FIXTURE="$ctrl_fixture" STATE_FILE="$TMP_DIR/state.json" AUTO_FIX=0 "$HERE/watch.sh" 2>/dev/null | cut -f2)"
+if [[ "$ctrl_title" != "MCP tool call hangs when the provider stream is interrupted" ]]; then
+  printf 'control-char stripping regression: %q\n' "$ctrl_title" >&2
+  exit 1
+fi
