@@ -1,5 +1,8 @@
 # 用户反馈与工单上传隐私优化实施计划
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 2026-09-29 默认值更新：按用户要求，新反馈日志默认勾选，可手动取消；FB-PRIV-01/08 改验默认开启与可取消，FB-PRIV-02 保留提交时选择及后台恢复断言。本文默认值与验收矩阵已同步，当前默认行为以 `docs/feedback-simplified-flow.md` 为准，日志收集与脱敏边界不变。
 
 > 2026-12-01 脱敏规则更新（ZCT-2127738000349102080）：上传包里的 app 日志、CLI 日志和 CLI 配置投影改为与手动导出共用日志脱敏，只删除凭据，保留日志行、`message` 和 URL 路径。本文「正文字段递归删除」和 FB-PRIV-05 现在只适用于 CLI `rollout/` 模型原文；当前规则以 `docs/feedback-log-export-alignment.md` 为准。

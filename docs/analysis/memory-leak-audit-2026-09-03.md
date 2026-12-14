@@ -1,5 +1,8 @@
 # 内存泄漏静态审计（2026-09-03）
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 背景：用户反馈桌面端内存持续增长。本次对全仓做只读静态审计，按进程边界分 6 路（desktop main/host、services、UI store/hooks、UI 组件、agent CLI、rpc/server/shared），共约 90 万行源码（不含测试）。每条发现均已阅读上下文确认清理路径缺失，纯 grep 命中未收录；标 ✔ 的条目由主审二次核实源码。
 
 审计结论只定位风险，不含代码修改。修复前需先在 spec 层面确认设计取舍（见「需要决策的设计问题」）。

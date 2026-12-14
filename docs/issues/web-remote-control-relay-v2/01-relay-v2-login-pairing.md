@@ -1,5 +1,8 @@
 # 01 — Web 远控接入 Relay V2：手机登录后连接桌面
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 **What to build:** 把 Web 远控的 relay 层从 V1（匿名注册 + 二维码携带 `pass_hash` 的 nonce/HMAC 挑战应答）切换到 zcode-server 的 Relay V2（JWT 注册设备 + 一次性连接 token）。桌面端与手机端都只实现 V2；手机端必须用与桌面相同的账号登录，才能扫码或从设备列表选择桌面并进入现有的 workspace bridge / `rpc-frame` 链路。手机页面继续部署在 `/remote/v4`，靠 OSS 版本目录与旧版本 App 隔离。
 
 **Blocked by:** 开发不受阻。生产发布受「补充说明 → 外部依赖」中的四项阻塞。

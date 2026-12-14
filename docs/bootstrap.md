@@ -1,5 +1,8 @@
 # Bootstrap 命令
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 `pnpm bootstrap` 是默认本地初始化入口。它会先拉取 `apps/zcode-cli` submodule，再安装依赖、准备 desktop 本地 runtime 资源，并执行 bootstrap 构建；默认不准备 remote `mock-cdn` 资源。
 
 `pnpm bootstrap:with-remote` 保留远程调试需要的完整初始化流程。它会先拉取 `apps/zcode-cli` submodule，再安装依赖、准备 desktop 本地 runtime 资源并执行 bootstrap 构建，最后通过 `@zcode/server-cli stage:remote-assets` 生成 `source-server-release.json` 与四个平台 archive。它不再生成 legacy manifest/components。

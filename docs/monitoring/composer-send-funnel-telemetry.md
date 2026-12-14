@@ -1,5 +1,8 @@
 # Composer 发送漏斗埋点（ARMS：send_input_focus / send_click / send_result）
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 **状态**：**已实现**，随 MR !2000 合入——三个事件与 `send_result` 的端到端耗时口径在同一个 MR 里落地（新建 `sendFunnelArmsTelemetry.ts`；supervisor 的 `awaitSendRender()` / `notifyUserInputRendered()` 与 `resolveSendAckSettlement()` 的 `awaitRender` 分支；`SessionPane` 的渲染信号 effect；单测见 `v4ComposerSendFunnelTelemetry.test.ts` 的「待渲染等待」小节）。耗时口径已从「ACK accepted」改为「用户消息呈现到对话历史」，桌面端**真机**验证端到端 230 ms 上下（其中 ACK 段 55 ~ 100 ms）；**尚未发版**，线上分位数待上线后回看。
 **待观察**：上线满两周后按 ARMS 分位数回看两件事。其一，校准 §5.4 的 30 s `render_timeout` 阈值——真机 p50 仅 230 ms，30 s 大概率过宽，但要有线上长尾佐证才好收窄。其二，看 `send_cost_ms − ack_cost_ms`（投影回流 + 渲染那一段）在低配设备上的占比是否与真机一致；若该段显著膨胀，优化重心在渲染而非网络。
 **已知缺口**：composer 的 slash 命令路径尚未接入 —— `dispatchSlashCommand()` 未接 `telemetrySeed`，已有会话里的 `/compact`、`/goal`，以及 `emptyGoal` / `unsupportedGoal` 的本地同步拒绝，都只会上报 `send_click` 而不落定 `send_result`。ARMS 侧按 `send_click_id` 算成功率时该子集会计入分母当作放弃，需另行剔除；修复另行跟进。

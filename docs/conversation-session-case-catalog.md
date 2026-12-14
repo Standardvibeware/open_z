@@ -1,5 +1,8 @@
 # Conversation Session Case Catalog
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 2026-11-12：本轮 33 个候选文件完成正式独立夹具与默认回放后转正；当前状态与逐文件证据见[覆盖矩阵](testing/conversation-session-e2e-coverage-matrix.md#2026-11-12-对话与会话候选转正)。旧日期的 pending 记录仅表示当时状态。
 
 ## 会话活动退出确认（SAC，2026-11-12 accepted）

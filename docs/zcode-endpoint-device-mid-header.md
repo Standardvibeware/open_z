@@ -1,5 +1,8 @@
 # ZCode Endpoint DeviceMid Header
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 ## 背景
 
 App 层访问 ZCode endpoint（默认 `https://zcode.z.ai`，或当前 `ZCODE_BASE_URL` / `ZCODE_PRODUCTION_BASE_URL` 派生 endpoint）时，需要统一携带设备标识 header，便于后端把 OAuth、client configs、billing、snapshot 等请求和既有 telemetry/ARMS 设备维度对齐。

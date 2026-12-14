@@ -1,5 +1,8 @@
 # Web Remote Control 浏览器标签图标设计
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 ## 背景
 
 手机端通过浏览器打开 Web Remote Control 页面时，标签页显示浏览器默认图标。根因是 `packages/web/index.html` 只设置了页面标题，没有声明 favicon；`packages/web/public` 中也没有 ZCode 品牌 favicon。

@@ -1,5 +1,8 @@
 # 虚拟项目设计规划
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 新建草稿、模型与权限默认值及未归类任务目录生命周期以 [统一设计](../../ui/project-task-draft-lifecycle.md) 为准：按客户端、目标主机及项目 ID 隔离；首发接纳后消费未归类待发送目录。本文其他组织态与执行目录约束继续适用。
 
 > 2026-10-13 裁决覆盖：Project 与 Group 并存。恢复筛选菜单中的“按分组”，

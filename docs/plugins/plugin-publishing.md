@@ -1,5 +1,8 @@
 # 插件发布：从插件商店下载带扩展的插件
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 状态：§4 与 §6.3 的 z-code 一侧已实现（商店挡不兼容版本、安装前显示扩展信息、示例迁出，2026-11-07）；其余是设计。上位规格是[扩展进程](./extension-host.md)。z-code 代码位置按 staging `0e7fd207a2` 核对；市场仓库 `zcode-plugins` 按 staging `b67164f9` 核对。
 >
 > 前提：MR !3556（扩展回答审批与提问、切换权限模式、已有授权重新确认、context-inspector 总量对齐、dot 改名 Jarvis）已合入 staging（2026-11-07）。本文的 Jarvis、插件 API `1.4.0` 都来自这个 MR。

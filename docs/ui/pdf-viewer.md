@@ -1,5 +1,8 @@
 # PDF Viewer
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 `packages/ui/src/components/ui/pdf-viewer.tsx` 是通用 `PdfViewer` 只读 PDF 预览组件，基于依赖 `react-pdf` 封装。组件只负责渲染与浏览交互，不承担编辑、批注能力；PDF 数据由调用方传入。
 
 ## 渲染

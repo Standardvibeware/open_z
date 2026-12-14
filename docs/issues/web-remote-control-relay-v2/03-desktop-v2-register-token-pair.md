@@ -1,5 +1,8 @@
 # 03 — 桌面端以 V2 注册设备、申请 token 并配对
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 **What to build:** 已登录的桌面用户打开远控弹窗后，桌面 main 用 zcode JWT 懒注册设备并持久化身份，每次建连前申请一次性 `role=device` token，连接 `/api/v1/remote/ws2` 完成 `auth_init`/`auth_ack`，弹窗展示新的二维码 `/remote/v4?app_version&sid&mid&name`。5 秒心跳、15 秒 ACK watchdog、`KICKED` 有界重试、token 失败退避全部生效；"刷新二维码"入口移除。桌面端此后只有 V2 实现。在测试环境可演示：桌面拿到二维码并进入等待手机状态；配对成功可用假 relay 验证。
 
 **Blocked by:** 02

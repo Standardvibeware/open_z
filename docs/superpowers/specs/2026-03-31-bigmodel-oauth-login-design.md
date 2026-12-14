@@ -1,5 +1,8 @@
 # BigModel OAuth 登录设计
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 ## 概述
 
 将现有的用户名密码登录替换为 BigModel OAuth 登录。登录非强制，用户可不登录直接使用应用。点击主界面右上角登录按钮弹出 LoginDialog，通过 OAuth 跳转浏览器完成认证后自动回到应用。

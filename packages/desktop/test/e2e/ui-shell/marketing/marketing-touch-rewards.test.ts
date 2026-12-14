@@ -41,14 +41,8 @@ async function guestValue(script: string) {
   return result.value;
 }
 
-async function assertAppReportHeaders(_authenticated: boolean) {
-  // FORK(open_z)：reportTelemetryEvent 平台 API 已随遥测栈删除，遥测 header
-  // 一致性断言不再有被测对象；保留 no-op 以维持既有用例结构。
-  return;
-}
-
 describe("Rewards website embedded integration", () => {
-  it("REF-11: Banner 和独立弹窗 navigate rewards 打开邀请页并各上报一次", async () => {
+  it("REF-11: Banner 和独立弹窗 navigate rewards 打开邀请页并各产生一次 confirm 事件", async () => {
     const origin = process.env.ZCODE_CODING_PLAN_UPGRADE_MOCK_BASE_URL;
     if (!origin) throw new Error("Missing isolated App fixture");
     const assets = (await (await fetch(`${origin}/__e2e/marketing/assets`)).json()) as Record<
@@ -125,9 +119,7 @@ describe("Rewards website embedded integration", () => {
     });
     await browser.reloadSession();
     await waitForDefaultWorkspaceReady();
-    // 只记录头是否正确，不把令牌写入 WebDriver 结果或日志；观测真实网络发送阶段。
-    await assertAppReportHeaders(true);
-    // WDIO 序列化会删除首个形参，必须引用全局 electron，不能解构 session。
+        // WDIO 序列化会删除首个形参，必须引用全局 electron，不能解构 session。
     await browser.electron.execute((electron) => {
       const target = globalThis as typeof globalThis & { rewardsHeaderProbe?: unknown[] };
       target.rewardsHeaderProbe = [];
@@ -313,7 +305,7 @@ describe("Rewards website embedded integration", () => {
       .click();
     await $('[data-testid="rewards-surface"]').waitForExist({ reverse: true });
   });
-  it("REF-12: 匿名营销导航打开登录，取消后不打开邀请页并保留 confirm 上报", async () => {
+  it("REF-12: 匿名营销导航打开登录，取消后不打开邀请页并保留 confirm 事件", async () => {
     const origin = process.env.ZCODE_CODING_PLAN_UPGRADE_MOCK_BASE_URL;
     if (!origin) throw new Error("Missing isolated App fixture");
     const byId = (id: string) => $(`[data-testid="${id}"]`);
@@ -350,7 +342,6 @@ describe("Rewards website embedded integration", () => {
       await byId(TID_LOGIN_API_KEY_SKIP_BUTTON).click();
     }
     await waitForDefaultWorkspaceReady();
-    await assertAppReportHeaders(false);
     const assets = (await (await fetch(`${origin}/__e2e/marketing/assets`)).json()) as Record<
       string,
       { src: string; sha256: string }

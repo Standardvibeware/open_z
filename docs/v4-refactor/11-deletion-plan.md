@@ -1,5 +1,8 @@
 # 删除与复用清单（历史执行记录）
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > **状态：V4 硬切迁移的文件级轨迹。** 表中的旧路径、行数和“待删除”来自 2026-07-05
 > 至 2026-07-06 的执行上下文；大量文件已经删除、re-home 或缩减，不能用于判断当前依赖关系。
 > 当前代码入口和仍存边界见 [README.md](./README.md) 与 [06-ui.md](./06-ui.md)。

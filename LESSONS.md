@@ -41,3 +41,18 @@ Symptom: CLI e2e said "Select a model before sending a message" even with defaul
 Root cause: `deepseek/deepseek-v4.1-flash` requires `options.reasoningLevel`; missing option made selection invalid and fell back to first model (MiniMax). Personal provider rule also needs `config.group: "standard-personal"` to resolve from template.
 Fix: Configured scratch provider rule with group + enabled model rule + default selection with `{reasoningLevel:"high"}`.
 Prevent: For OpenRouter CLI e2e keep the full selection with reasoningLevel and verify `runtime_config.completed` model log.
+
+## [2026-12-14] Cleanup docs sweep and stale doc checker
+Symptom: 135 upstream docs still described removed packages (`packages/web|server|web-share|zcode-server-cli`), removed commands (`dev:web`, `build:zcode`), and removed telemetry APIs; stale-phrase check only knew old phrase-list regressions.
+Fix: Rewrote README front sections for fork commands, added a machine-detectable `<!-- FORK(open_z) culled-surface notice -->` banner to historical docs, and extended `scripts/check-stale-doc-phrases.mjs` with culled-surface patterns exempting marked historical docs (fork design/plan docs excluded).
+Prevent: New or edited current docs must not mention culled packages/commands/telemetry APIs unless marked as historical; run `pnpm docs:stale-phrases:check` before push.
+
+## [2026-12-14] E2E telemetry capture assertions after telemetry removal
+Symptom: Upstream v4.2.0 E2E specs imported restored `conversation-telemetry-parity-capture` helper and asserted `/event/report` payloads that no longer exist; telemetry-only pending specs/fixtures also remained.
+Fix: Deleted telemetry-only specs/fixtures/helpers, pruned report assertions from shared specs keeping their UI/file/network behavior checks, removed marketing no-op helper and retitled confirm-event tests, removed login-result spec refs from OAuth fixture.
+Prevent: When a feature stack is removed, audit E2E assertions and fixtures alongside runtime code; keep helper manifests/typechecks green and retry smoke only when idle.
+
+## [2026-12-14] Pre-push renderer hole and build-info quirk
+Symptom: `verify:pre-push` ran lint/architecture/engineering but no typecheck/desktop build/boot gate; after dev boot `pnpm typecheck` fails TS6305 from stale app-navigation tsbuildinfo.
+Fix: Added `pnpm typecheck` and `pnpm verify:desktop` (production build + `scripts/check-desktop-boot.mjs` isolated Xvfb boot/renderer gate) to `verify:pre-push`; repair command `pnpm exec tsc -b packages/desktop/tsconfig.app-navigation.json --force` documented.
+Prevent: Run `pnpm verify:desktop` or full `pnpm verify:pre-push` before pushing desktop/UI changes; keep boot gate after typecheck in pre-push order.

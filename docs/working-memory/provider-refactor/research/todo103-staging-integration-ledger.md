@@ -1,5 +1,8 @@
 # Todo103：staging 固定范围整合账本
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 执行中。基线 recovery `f0174b57f5c9157760879d17a5ebeeacf90bb85d`、staging `790884b1ce4b990583ab40625b5f283e2169eb36`；以来源 JSON 的完整 SHA 为机械校验依据。
 > 分组、建议方向与事实证据分开记录；“计划保留”不是“已经保留”。源提交内不同意图允许拆开裁决。
 

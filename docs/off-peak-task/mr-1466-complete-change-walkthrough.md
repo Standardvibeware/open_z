@@ -1,5 +1,8 @@
 # MR !1466 闲时任务（Off-Peak Task）完整改动梳理
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 本文按 **MR 的真实 Git 边界**、**最终代码行为**、**测试覆盖**和**已知缺口**梳理，不把早期方案、提交中间态或文档愿景误写成已经落地的能力。
 >
 > 盘点时间：2026-07-21；MR：`!1466`；目标分支：`main`；源分支：`feat/off-peak-task`。

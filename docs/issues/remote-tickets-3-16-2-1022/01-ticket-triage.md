@@ -1,5 +1,8 @@
 # 3.16.2 远程连接工单分诊（2026-10-22 批次）
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 Status: ready-for-human
 
 本批 12 条工单的分析已完成。下文“待决定与待补证据”中的问题仍未修复，等待产品决定、设计确认或用户补充材料。

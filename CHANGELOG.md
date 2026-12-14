@@ -1,5 +1,16 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — cleanup pass + E2E telemetry pruning
+
+- Deleted orphan `packages/share-ui` (1,783 files / 17 MB) and refreshed generated indexes: `pnpm-lock.yaml` (`pnpm install`), `dependency-graph.mmd` (`pnpm dep:graph`), `third-party/inventory.json` entry.
+- Removed pure no-op UI telemetry modules + call sites: `promptTemplateTelemetry`, `reactErrorArmsTelemetry`, `sessionCreateTelemetry`, `uiPerfArmsTelemetry`, `launchToInputReport`, `useOnboardingTelemetry`, `useSessionOpenArmsTelemetry`, `useSessionSubscriptionErrorTelemetry`, `offPeakTelemetry`, `automationTelemetry`; dropped corresponding imports, effects, hook calls, and lint-unnecessary dependencies (`SessionPane`, `ConversationComposer` supervisor shell retained; rationale in FORK.md). Removed unused `host/fork/detectEnv.ts` deletion was reverted because a test helper imports it; both copies documented in FORK.md.
+- Trimmed `packages/shared/src/telemetry.ts` to `sanitizeTelemetrySkillName` only and deleted unused `telemetryRedaction.ts`; removed dead `HostResponseTypes.NetworkTelemetryBatch` + `hostNetworkTelemetryBatchResponseSchema` from shared channels/validation.
+- Cleaned architecture policy: removed obsolete conversation-telemetry/host resource telemetry exceptions, dropped deleted path from locales exception, corrected Task 4 residue reason wording; added FORK.md sections for vendored desktop helpers and retained shims.
+- Docs sweep: rewrote `README.md`/`README.en.md` development/CLI/packaging/config sections for the fork (no Web mode / `dev:web` / `build:zcode`; actual CLI build commands); added `<!-- FORK(open_z) culled-surface notice -->` banner to 135 upstream docs referencing culled packages/commands or telemetry APIs; extended `scripts/check-stale-doc-phrases.mjs` with removed-package/command/telemetry patterns (unmarked current docs fail, marked historical docs exempt) and excluded fork design/plan docs.
+- E2E telemetry pruning: deleted telemetry-only specs/fixtures/helpers (`conversation-session-telemetry-*`, `windows-runtime-quit-telemetry`, `login-result-telemetry*`, `conversation-telemetry-parity-capture.ts`, `login-result-telemetry.ts`, parity/field-contract `.d.mts`, matching fixture JSONs); pruned `/event/report` assertions from six shared specs (`rewind-files`, `permission`, `sendnow`, `tool-input-validation`, workflow amend/stop); removed marketing rewards no-op `assertAppReportHeaders` helper and retitled confirm-event tests; removed login-result-* references from OAuth fixture.
+- Hardened pre-push verification: added `pnpm typecheck` and `pnpm verify:desktop` (production desktop build + isolated Xvfb boot/renderer check via `scripts/check-desktop-boot.mjs`) to `verify:pre-push`; documented `pnpm verify:pre-push`/`verify:desktop`.
+- Verification after cleanup: typecheck 0, lint 0 errors (554 warnings, down from 556), full engineering 172 passed / 3 skipped (1095 tests), `pnpm verify:desktop` PASS (build 25.4s + renderer mounted 16.1s), e2e smoke PASS on idle retry, OpenRouter DeepSeek CLI e2e `OK`, monitor filter 5/5, telemetry grep gates 0/0, architecture changed+full 0, docs stale phrases check pass (2375 files), db schema check pass.
+
 ## 2026-12-14
 
 - Synced fork from upstream ZCode v3.18.2 to **v4.2.0** (`9289fa31`; follow-ups `e3cbdf71`, `cd234842`, `a5ea18c1`), pushed to private `origin/main`.

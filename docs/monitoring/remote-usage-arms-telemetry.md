@@ -1,5 +1,8 @@
 # 远程工作区连接 ARMS 自定义事件埋点
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 状态：已实现，待测试环境 ARMS 验收
 > 关联分支：`fix/add-arms-for-remote`
 > 关联规范：[远程场景使用量埋点 V1](./remote-usage-telemetry-v1.md)（数仓 `/report` 通道；本文档是其 ARMS 通道补充，不取代 V1）

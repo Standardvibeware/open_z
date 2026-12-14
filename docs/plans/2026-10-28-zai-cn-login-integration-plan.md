@@ -1,5 +1,8 @@
 # ZCode 中国区登录与关联套餐接入计划
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 当前技术方案见[分区登录与账号关联技术方案](../zcode-login-rework.md)。本文件保留逐文件影响分析、候选验收场景与联调证据，作为实施附件。
 
 状态：客户端实施与本地合成验收已落地；真实账号/上游接口及目标设备验收尚未闭环。用户已确认按现有OAuth实现、无升级弹窗、不强退、单按钮区域切换。早期分析和问题表作为历史保留，当前状态以文末“完整性核对”及后端确认补充为准。

@@ -1,5 +1,8 @@
 # Web Embedded Browser Capability
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 ## 背景
 
 当前右侧 side pane 的“浏览器”标签依赖 Electron `webview`，适合桌面端。Web app 和手机远控运行在普通浏览器环境中，本版本不支持内嵌浏览器标签，也不应展示会创建该标签的入口。

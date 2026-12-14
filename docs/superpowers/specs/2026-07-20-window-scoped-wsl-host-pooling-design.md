@@ -1,5 +1,8 @@
 # 窗口级 WSL Remote Host 共享与资源生命周期设计
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 ## 实施状态
 
 阶段 1、阶段 2 已在 `fix/wsl-remote-process-cleanup` 完成；阶段 3 已完成本次范围内的自动化验证与

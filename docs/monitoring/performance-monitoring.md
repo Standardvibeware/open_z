@@ -1,5 +1,8 @@
 # 性能监控
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 本文维护稳定性、网络与 UI 性能；进程资源契约见 [全进程 CPU / 内存监控埋点](./process-resource-telemetry.md)。业务质量见 [business-monitoring.md](./business-monitoring.md)。
 >
 > 全部性能埋点（含消息链路 `/report` agent_trace）的事件名 / value / 字段速查见 [performance-telemetry-catalog.md](./performance-telemetry-catalog.md)。

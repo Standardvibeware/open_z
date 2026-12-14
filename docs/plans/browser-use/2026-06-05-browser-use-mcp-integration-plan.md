@@ -1,5 +1,8 @@
 # Browser Use MCP Integration Implementation Plan
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > **状态：历史规划，未实现。** 本文拟议的 `automationSurface` / `browser_use` 模块在当前分支不存在，
 > 不可据此判断现行浏览器自动化能力。当前产品 CUA 权限边界见
 > [ZCode CUA Permission Broker](../../cua-permission-broker/zcode-cua-permission-broker.md)。

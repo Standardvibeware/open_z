@@ -1,5 +1,8 @@
 # staging pre-push 单测基线失败报告（2026-08-24）
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > **环境复核说明：** 已通过 MacBook Pro 的受限 SSH 转发访问内网资产服务，并使用仓库锁定的
 > **Node v24.14.0 + pnpm 10.33.2** 成功执行完整 `pnpm bootstrap`。install、Desktop
 > `node-pty` rebuild、Agent/CUA bundle、native-search-tools 下载与校验、workspace build 和

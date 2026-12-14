@@ -1,5 +1,8 @@
 # systemd user service 未开启 linger：断线后 Core、Agent 与任务一起被停止
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 Status: ready-for-human
 
 所属：[01 分诊记录](01-ticket-triage.md)。工单：ZCT-2112831808419442688（无日志，机制已复现，本工单未证实）。行号以 `v3.16.2` 为准。

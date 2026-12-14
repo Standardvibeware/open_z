@@ -1,5 +1,8 @@
 # 端侧 UI 性能 ARMS 上报 Implementation Plan
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 状态（2026-07-15）：已实施，本文保留为历史实施计划。当前埋点契约以
 > `docs/monitoring/performance-monitoring.md`、`docs/monitoring/performance-telemetry-catalog.md`
 > 和 `packages/ui/src/lib/uiPerfArmsTelemetry.ts` 为准；下文 `useZCodeChat` 等接入路径是实施时轨迹。

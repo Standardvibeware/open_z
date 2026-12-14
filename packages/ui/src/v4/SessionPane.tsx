@@ -16,7 +16,6 @@ import { buildConversationShareItems } from "@/v4/conversationShareItems.js";
 import { resolveSelectionSideInheritedModel } from "@/lib/selectionSideInheritedModel.js";
 import { useStartPlanRecommendation } from "@/hooks/useStartPlanRecommendation.js";
 import type { SessionCreateSource } from "@/app-shell/types.js";
-import { reportSessionCreate } from "@/lib/sessionCreateTelemetry.js";
 import { BotGroupDeliveryProvider } from "@/v4/BotGroupDeliveryAction.js";
 /* oxlint-disable eslint(max-lines) -- SessionPane 是单 pane 竖切的命令编排收口（订阅/发送/停止/fork/edit/retry/queue/slash 全集），与旧 ChatView 同粒度；HEAD 已超限（693 行计数），拆散命令组会打散 dispatchCommand/snapshotRef 的闭包纪律。 */
 import { useOptionalProjectDirectoryActions } from "@/project-sidebar/index.js";
@@ -330,8 +329,6 @@ import {
   resolveSendAckSettlement,
 } from "@/v4/telemetry/conversationTelemetrySupervisor.js";
 import { reportAppTelemetryEvent } from "@/lib/appTelemetry.js";
-import { useSessionSubscriptionErrorTelemetry } from "@/v4/telemetry/useSessionSubscriptionErrorTelemetry.js";
-import { useSessionOpenArmsTelemetry } from "@/v4/telemetry/useSessionOpenArmsTelemetry.js";
 import {
   parseV4VisibleSlashCommand,
   resolveConversationSubmission,
@@ -666,7 +663,6 @@ function createAgentPresentationCapabilities(agents: ReturnType<typeof useSubage
 export function SessionPane({
   paneId,
   sessionId,
-  openTrigger,
   rootSessionId,
   readOnly: workspaceReadOnly = false,
   readOnlyReason: workspaceReadOnlyReason,
@@ -1180,22 +1176,6 @@ export function SessionPane({
     workspacePath,
   ]);
   const sessionLeaseReady = lease?.sessionId === sessionId;
-  const shouldMeasureExistingSessionOpen =
-    sessionLeaseReady && newlyCreatedSessionIdRef.current !== sessionId;
-  useSessionOpenArmsTelemetry({
-    sessionId,
-    snapshot,
-    openTiming: sessionLeaseReady ? state.openTiming : undefined,
-    rendererTiming: sessionLeaseReady ? state.rendererTiming : undefined,
-    openKind: sessionLeaseReady ? lease?.openKind : undefined,
-    openTrigger,
-    startedAt: sessionLeaseReady ? lease?.startedAt : undefined,
-    status: state.status,
-    lastError: state.lastError,
-    enabled: shouldMeasureExistingSessionOpen,
-    readOnly,
-    reporter: platform,
-  });
   useEffect(() => {
     const newlyCreatedSessionId = newlyCreatedSessionIdRef.current;
     if (newlyCreatedSessionId !== null && newlyCreatedSessionId !== sessionId) {
@@ -2162,28 +2142,6 @@ export function SessionPane({
     draftNavigation.controller = new AbortController();
     return () => draftNavigation.controller.abort();
   }, [draftNavigation]);
-  // 首发 commandId 在 accepted 时已存在，也是 completion 的 message_id；不必等回复完成。
-  const reportDraftCreated = useCallback(
-    (createdSessionId: string, source: SessionCreateSource, messageId: string) => {
-      void reportSessionCreate(platform, {
-        sessionId: createdSessionId,
-        messageId,
-        workspacePath,
-        workspaceIdentity,
-        remoteSessionId,
-        source,
-        clientKind: isDesktop ? "desktop" : compactForRemoteControl ? "mobile" : "web",
-      });
-    },
-    [
-      platform,
-      workspacePath,
-      workspaceIdentity,
-      remoteSessionId,
-      isDesktop,
-      compactForRemoteControl,
-    ],
-  );
   const handleDraftSessionCreated = useCallback(
     async (
       createdSessionId: string,
@@ -2191,7 +2149,6 @@ export function SessionPane({
       messageId?: string,
       taskGroupId?: string | null,
     ) => {
-      if (messageId) reportDraftCreated(createdSessionId, createSource ?? "session", messageId);
       let cancelGroupReveal: (() => void) | undefined;
       let groupPlacementFailed = false;
       const commit = () => {
@@ -2269,7 +2226,6 @@ export function SessionPane({
       revealTask,
       intl,
       draftNavigation,
-      reportDraftCreated,
       onSessionCreated,
       promoteComposerDraft,
       workspaceIdentity,
@@ -3788,7 +3744,7 @@ export function SessionPane({
       offOnlineModelTransition();
       nextLease.release();
     };
-  }, [layer, effectiveSessionId]);
+  }, [layer, effectiveSessionId, sessionId, setLease]);
 
   useEffect(() => {
     if (!sessionId || !lease || snapshot?.sessionId !== sessionId) return;
@@ -3834,7 +3790,6 @@ export function SessionPane({
       heldQueueDisposition: "clearQueueAndSend" | "keepQueueAndSend" | undefined,
       expectedHeldQueueItemIds?: readonly string[],
       submission?: ComposerSubmissionConfig,
-      onAccepted?: (messageId: string) => void,
     ): Promise<boolean | "confirmationRequired"> => {
       let type: CommandType | null = null;
       let payload: Record<string, unknown> = {};
@@ -3888,7 +3843,6 @@ export function SessionPane({
         targetSessionId,
         withBaseRevision ? baseRevision : undefined,
       );
-      if (ack.status === "accepted") onAccepted?.(ack.commandId);
       if (ack.reasonCode === "guard.heldQueueConfirmationStale") {
         return "confirmationRequired";
       }
@@ -4266,7 +4220,6 @@ export function SessionPane({
           heldQueueDisposition,
           expectedHeldQueueItemIds,
           submission,
-          (messageId) => reportDraftCreated(targetSessionId, createSourceAtSend, messageId),
         );
         if (consumed === "confirmationRequired") return consumed;
         if (consumed) {
@@ -4381,16 +4334,17 @@ export function SessionPane({
       availableSelectionSideSlashCommandNames,
       appSlashCommands,
       handleDraftSessionCreated,
-      reportDraftCreated,
       handleOpenSelectionSideConversationWithPrompt,
       invalidateActiveHighspeedCard,
       intl,
       prepareHighspeedTurnFrom,
-      resolveInitialDraftConfig,
-      createSubmissionFromComposer,
       sessionId,
       settleCurrentQueueInputs,
+      viewWorktreeCreation,
       waitForDraftSession,
+      workspaceIdentity,
+      workspaceKey,
+      workspacePath,
     ],
   );
 
@@ -5734,12 +5688,6 @@ export function SessionPane({
   const runtimeExitBanner = runtimeExitNotice.exit ? (
     <AgentRuntimeExitBanner exit={runtimeExitNotice.exit} onDismiss={runtimeExitNotice.dismiss} />
   ) : null;
-  useSessionSubscriptionErrorTelemetry({
-    supervisor: conversationTelemetry,
-    sessionId,
-    lastError: state.lastError,
-    visible: errored && telemetryVisible && conversationTelemetryForegroundEnabled,
-  });
   // retry 的产品裁决属于行级权威投影。这里仅提供命令能力，入口是否展示
   // 完全读取 row.actions.canRetry，禁止再用 pane phase 形成第二套 guard。
   const retryActionsEnabled = runtimeReady && !readOnly && !selectionSideChat && Boolean(sessionId);

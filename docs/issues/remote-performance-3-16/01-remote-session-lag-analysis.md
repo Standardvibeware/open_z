@@ -1,5 +1,8 @@
 # 3.16.2 远程（SSH）会话卡顿：根因与优化方案
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 Status: in-progress
 
 P0-1 已实施（见下文 P0-1「实施结果」）。P0-2、P1-2 仍等待下文「待确认决定」中的产品决定，确认后按 spec → 测试 → 实现的顺序实施。

@@ -1,5 +1,8 @@
 # Web 浏览器支持范围
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 `packages/web` 产物（远控 `/remote`、分享页、Web 登录）运行在用户自己的浏览器里，版本不受我们控制。桌面 Electron 自带新版 Chromium，不在本文范围内。
 
 ## 最低版本

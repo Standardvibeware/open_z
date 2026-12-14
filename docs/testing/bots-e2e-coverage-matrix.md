@@ -1,5 +1,8 @@
 # Bots E2E Coverage Matrix
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 ## BOT-E2E-STORAGE-01：损坏文件保存保护
 
 - 恢复入口增量：covered / manual-review pending。2026-12-01 Windows common-only replay 4/4 通过（取消/确认、原件备份、有效文件保留及同弹窗创建 Telegram Bot），深浅主题、1200/560 px 窗口截图已检查。证据：`packages/desktop/.e2e-artifacts/desktop-e2e-20261201070353730-p22424-dbf1f2dc6b7188c3`。同批 Feishu/Lark 群授权回归 2/2 通过。用例未转正或新增 CI 准入。

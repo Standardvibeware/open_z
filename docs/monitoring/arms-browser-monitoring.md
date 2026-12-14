@@ -1,5 +1,8 @@
 # ARMS Electron 监控
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 当前只在 Electron 桌面端接入 `@arms/rum-electron`。Web/手机远控端暂不接入 ARMS Browser SDK。ARMS SDK 只接在 main 进程入口，不进入 `packages/ui`。
 
 参考：[阿里云 ARMS Electron 接入文档](https://www.alibabacloud.com/help/zh/arms/user-experience-monitoring/integrating-with-an-electron-application)

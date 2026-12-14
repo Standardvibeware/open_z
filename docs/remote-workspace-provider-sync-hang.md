@@ -1,5 +1,8 @@
 # 远程 workspace 选目录卡死：RPC 永久 pending 毒化 provider 同步 in-flight 缓存
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 事故取证 + 修复设计。对应分支 `fix/ssh-hang-2`。
 > 事故版本：3.8.1（commit `99f955e2`）；取证材料：用户日志包 `zcode-logs-full-20260821-100852-ssh-hang`（2026-08-21，本地时区 UTC+8）。
 > Provider Refactor 已整体删除涉案的 Registry 同步功能，因此本文只描述 3.8.1 事故和通用 RPC

@@ -1,5 +1,8 @@
 # Web 远控页面登录校验设计
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 已被 [Web 远控 Relay V2 spec](../../issues/web-remote-control-relay-v2/01-relay-v2-login-pairing.md) 取代。以下为历史设计；当前登录入口、二维码与设备选择以 [Relay V2](../../web-remote-control/relay-v2-pairing.md) 为准。
 
 

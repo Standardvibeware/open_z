@@ -1,5 +1,8 @@
 # Web 远程控制移动端稳定性分析
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 状态：稳定性背景分析，部分“当前风险”已被后续实现修复。
 >
 > 当前有效架构是 shared-host attachment + 桌面 `continuous` / 手机 `replayable`

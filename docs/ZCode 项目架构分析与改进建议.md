@@ -1,5 +1,8 @@
 # ZCode 项目架构分析与改进建议
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > **状态：2026-06-10 历史审计。** V4 竖切和窗口作用域 Local/Remote Host 重构后，本文的规模、路径、
 > 多窗口与旧协议判断不再代表当前事实。当前架构请读
 > `docs/architecture/zcode-code-architecture-overview.md`。

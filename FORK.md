@@ -11,11 +11,24 @@ This is a private fork of [zai-org/ZCode](https://github.com/zai-org/ZCode).
 
 ## Culled
 
-Removed `packages/web`, `packages/server`, `packages/web-share`, `packages/zcode-server-cli`, and the remote-control entry points. Desktop (`packages/desktop`) and the CLI (`apps/zcode-cli`) are the only surfaces that remain. Remote workspace support (SSH/WSL) is retained through vendored copies of the needed server helpers under `packages/desktop/src/{host,main}/fork/`. Both READMEs carry a fork banner marking the remaining upstream web/server sections as not applicable; the wider documentation sweep is tracked in the cleanup checklist.
+Removed `packages/web`, `packages/server`, `packages/web-share`, `packages/zcode-server-cli`, `packages/share-ui` (orphaned by the web-share cull), and the remote-control entry points. Desktop (`packages/desktop`) and the CLI (`apps/zcode-cli`) are the only surfaces that remain. Remote workspace support (SSH/WSL) is retained through vendored copies of the needed server helpers under `packages/desktop/src/{host,main}/fork/`. Both READMEs carry a fork banner and were rewritten for the fork's actual desktop/CLI commands; upstream docs that still reference removed packages/commands/telemetry APIs carry a `FORK(open_z) culled-surface notice` banner, and `scripts/check-stale-doc-phrases.mjs` fails unmarked current docs that mention removed packages/commands/telemetry APIs.
+
+### Vendored desktop helpers
+
+`packages/desktop/src/{host,main}/fork/` hold locally vendored copies of helpers that lived in the removed `packages/server` (remote backend types, environment detection, POSIX shell quoting, remote asset/CDN helpers). Host and Main are separate bundle entrypoints, so their copies are intentionally not cross-imported. Drift policy: when upstream changes a server helper, port the same change to both copies and run the desktop typecheck/build + isolated boot gate; `host/fork/backend.ts` and `main/fork/backend.ts` differ only in host/main-specific comments/imports, while `detectEnv.ts` and `posixShell.ts` are byte-identical.
 
 ## Telemetry
 
-ARMS, OTLP export, deviceMid fingerprinting, OSS snapshot upload, and the associated funnels were deleted outright, not gated. The v4.2.0 merge re-applied the cull: upstream conversation-telemetry services/modules, ARMS/OTLP wiring, and telemetry-only tests were dropped again, and UI callers use the no-op telemetry shims. Verified gates: zero non-loopback connections from Electron, no Aliyun hosts in source, grep gates return zero runtime hits. The stock AppImage's `/etc/hosts` block remains as belt-and-suspenders for the unmodified binary.
+ARMS, OTLP export, deviceMid fingerprinting, OSS snapshot upload, and the associated funnels were deleted outright, not gated. The v4.2.0 merge re-applied the cull: upstream conversation-telemetry services/modules, ARMS/OTLP wiring, and telemetry-only tests were dropped again. Verified gates: zero non-loopback connections from Electron, no Aliyun hosts in source, grep gates return zero runtime hits. The stock AppImage's `/etc/hosts` block remains as belt-and-suspenders for the unmodified binary.
+
+Retained compatibility shells (no network egress; kept because upstream call sites, protocol V4 contracts or tests still reference them):
+- `packages/shared/src/telemetry.ts` — only `sanitizeTelemetrySkillName` (with secret-shape rejection); no payload types or reporters.
+- `packages/ui/src/lib/appTelemetry.ts` — OAuth/interface-mode helper functions plus no-op `reportAppTelemetryEvent`; `codingPlanFunnelTelemetry.ts` — plan-state parsing/types plus no-op upgrade click report; `userActionTelemetry.ts` — pure passthrough wrapper around product actions.
+- `packages/ui/src/v4/telemetry/{ConversationTelemetryAttachment.tsx,conversationTelemetrySupervisor.ts,conversationPromptTelemetry.ts}` — structural seed/supervisor no-op hooks used by Composer/SessionPane; `packages/ui/src/lib/sessionOpenArmsTelemetry.ts` — type definitions only.
+- `apps/zcode-cli/packages/telemetry` shim package + `apps/zcode-cli/packages/bootstrap/src/telemetry-bootstrap.ts` identity passthrough (complete no-op writer port; empty object cast previously crashed `--prompt`).
+- CLI local-ttft observation chain (`bootstrap/src/zcode-protocol-v4/local-ttft*`, `conversation-telemetry-facts.ts`, `core/src/runtime/methods/turn.ts` stage timings, `v4-gateway.ts` ttft fields) — protocol-V4 contract/tests still reference these pure facts; no exporter remains.
+
+Removed/retired during the 2026-12-14 cleanup: no-op UI modules `promptTemplateTelemetry`, `reactErrorArmsTelemetry`, `sessionCreateTelemetry`, `uiPerfArmsTelemetry`, `launchToInputReport`, `useOnboardingTelemetry`, `useSessionOpenArmsTelemetry`, `useSessionSubscriptionErrorTelemetry`, `offPeakTelemetry`, `automationTelemetry` and their call sites; dead `HostResponseTypes.NetworkTelemetryBatch`/`hostNetworkTelemetryBatchResponseSchema`; E2E telemetry-capture helper and telemetry-only E2E specs/fixtures (telemetry assertions pruned from shared specs, marketing no-op report helper removed/retitled).
 
 ## OpenRouter
 
@@ -102,12 +115,12 @@ The monitor lives in `tools/issue-monitor` and is installed at `~/monitors/zcode
 
 Desktop changes are verified by four gates, in order of increasing cost:
 
-1. `pnpm typecheck` and `pnpm lint`.
-2. Production desktop build: `pnpm --filter @zcode/desktop build:no-runtime-assets` (about 2 minutes).
-3. Isolated dev boot plus the renderer-load check: `tools/dev-boot-isolated.sh` and `tools/renderer-load-check.mjs` (about 2 minutes).
-4. The wdio e2e smoke spec on Xvfb: `cd packages/desktop && xvfb-run -a -s "-screen 0 1600x1000x24" pnpm test:e2e:serial -- --spec test/e2e/infrastructure/smoke/smoke.test.ts`. After a reboot, copy the downloaded chromedriver into the exact-version path: `mkdir -p /tmp/chromedriver/linux-152.0.7977.130/chromedriver-linux64 && cp /tmp/chromedriver/linux-152.0.7977.82/chromedriver-linux64/chromedriver /tmp/chromedriver/linux-152.0.7977.130/chromedriver-linux64/chromedriver`. Retry once on a `toBeDisplayed` timeout.
+1. `pnpm typecheck` and `pnpm lint`. (`pnpm typecheck` excludes renderer/preload projects by design; those are covered by gates 2–4.)
+2. Production desktop build: `pnpm --filter @zcode/desktop build:no-runtime-assets`.
+3. Isolated dev boot plus the renderer-load check: `pnpm verify:desktop` runs gate 2, then `scripts/check-desktop-boot.mjs` (which drives `tools/dev-boot-isolated.sh` and `tools/renderer-load-check.mjs`; Linux Xvfb only). `verify:pre-push` now runs `pnpm typecheck` + `pnpm verify:desktop` before affected engineering tests.
+4. The wdio e2e smoke spec on Xvfb: `cd packages/desktop && xvfb-run -a -s "-screen 0 1600x1000x24" pnpm test:e2e:serial -- --spec test/e2e/infrastructure/smoke/smoke.test.ts`. After a reboot, copy the downloaded chromedriver into the exact-version path: `mkdir -p /tmp/chromedriver/linux-152.0.7977.130/chromedriver-linux64 && cp /tmp/chromedriver/linux-152.0.7977.82/chromedriver-linux64/chromedriver /tmp/chromedriver/linux-152.0.7977.130/chromedriver-linux64/chromedriver`. Retry once on a `toBeDisplayed` timeout when the machine is busy.
 
-Telemetry grep gates (zero non-comment hits for runtime identifiers), the CLI build (`pnpm --filter @zcode/cli build`), and the OpenRouter end-to-end turn are additional gates for the full verification task.
+Telemetry grep gates (zero non-comment hits for runtime identifiers), the CLI build (`node scripts/build-desktop-agent-cli.mjs && pnpm --filter @zcode/cli build`), and the OpenRouter end-to-end turn are additional gates for the full verification task.
 
 ## Upstream sync
 
@@ -117,8 +130,10 @@ git fetch upstream --tags
 git merge upstream/main   # or a specific upstream tag
 # resolve conflicts in: package.json, culled paths (prefer our deletion),
 # telemetry files (prefer our deletion), provider config (careful merge)
-pnpm typecheck && pnpm lint
+pnpm typecheck && pnpm lint && pnpm docs:stale-phrases:check
 # re-run the telemetry grep gates and the monitor filter test
+bash tools/issue-monitor/test-filter.sh
+# new upstream docs that mention culled packages/telemetry APIs need the fork notice
 ```
 
 Prefer merging upstream tags over rebasing so the fork's deletion decisions are recorded as explicit conflict resolutions.

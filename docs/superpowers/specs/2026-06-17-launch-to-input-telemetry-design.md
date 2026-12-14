@@ -1,5 +1,8 @@
 # 桌面端「应用启动 → 能输入」分阶段耗时埋点设计
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > 日期：2026-06-17　负责人：数据与可观测性负责人
 > 范围：把启动链路「进程创建 → 用户能输入」拆成 7 段，各段独立经 ARMS `sendCustom` 上报，用于后续性能优化定位。替换现有只测 renderer 内部渲染的 `perf_ui_first_screen`。
 

@@ -2368,22 +2368,9 @@ exceptions:
     rule: unmanaged-new-file
     paths: [apps/zcode-cli/packages/core/src/tool/handlers/workflow-skill-gate.ts]
     reason: 已入库的工作流技能门只更新一句注释，跟随 compaction 后读取状态改为只留补回的文件；门的判据、代码与 Core 模块边界不变，接管整个 tool 目录不在本次范围内。
-  - id: conversation-telemetry-existing-state-machine-size
-    rule: max-file-lines
-    paths:
-      - packages/shared/src/conversation-telemetry/conversationTelemetryEngine.ts
-      - packages/shared/src/conversation-telemetry/messageTelemetry.ts
-    reason: Relocate the existing renderer state machine and builders unchanged so desktop and execution share token/step semantics; retain one lifecycle owner instead of splitting state to meet line counts.
-  - id: conversation-telemetry-existing-state-machine-lint
-    rule: disable-count
-    paths:
-      - packages/shared/src/conversation-telemetry/conversationTelemetryEngine.ts
-      - packages/shared/src/conversation-telemetry/messageTelemetry.ts
-    reason: Preserve the two original file-length annotations while relocating the existing implementation.
-  - id: host-service-telemetry-existing-file
-    rule: unmanaged-new-file
-    paths: [packages/desktop/src/host/hostServiceResourceTelemetry.ts]
-    reason: Existing main-branch registration point gains a Host-only event and capability gate; adopting the whole Host runtime is outside this telemetry change.
+
+
+
   - id: browser-device-presets-export-unmanaged-new-files
     rule: unmanaged-new-file
     paths:
@@ -2464,7 +2451,6 @@ exceptions:
   - id: ui-more-locales-existing-edit
     rule: unmanaged-new-file
     paths:
-      - packages/desktop/src/host/hostSessionCreateTelemetry.ts
       - packages/services/src/marketing-touch/marketingTouch.ts
       - packages/services/src/marketing-touch/marketingTouchService.ts
       - packages/shared/src/marketingTouch.ts
@@ -2544,16 +2530,12 @@ exceptions:
       - packages/shared/src/processResourceRoles.ts
       - packages/shared/src/onboardingRecord.ts
       - packages/shared/src/processResourceTelemetry.ts
-      - packages/ui/src/lib/promptTemplateTelemetry.ts
-      - packages/ui/src/lib/sessionCreateTelemetry.ts
-      - packages/ui/src/lib/sessionOpenArmsTelemetry.ts
       - packages/ui/src/lib/userActionTelemetry.ts
       - packages/ui/src/v4/conversationTransportDelayE2E.ts
-      - packages/ui/src/v4/telemetry/useSessionOpenArmsTelemetry.ts
       - packages/desktop/src/main/databaseStartupRelay.ts
       - apps/zcode-cli/packages/adapters/src/mcp/telemetry.ts
       - apps/zcode-cli/packages/adapters/src/mcp/resource-telemetry.ts
-    reason: "Task 4 telemetry cull (62616bb6) — files that commit created or rewrote: inert no-op shims standing in for deleted telemetry modules, plus non-telemetry pieces split out of, or left inside, the files the cull deleted or slimmed (resource-manager roles, onboarding record, database-startup relay, E2E transport seam, MCP process tracking). They sit in areas upstream leaves unmanaged (shared, ui, desktop, zcode-cli); registering each as a managed module would impose module artifacts on trivial shims. The shims are FORK-marked for removal together with their call sites in a later pass."
+    reason: "Task 4 telemetry cull (62616bb6) residue still present after upstream v4.2.0 merge: processResourceTelemetry.ts is the slimmed cross-process resource contract itself (not a reporting module); adapters mcp/telemetry.ts and mcp/resource-telemetry.ts are live MCP process/resource observation code that the cull only re-typed for the retained event contract; userActionTelemetry.ts is a pure passthrough wrapper around product actions; processResourceRoles.ts, onboardingRecord.ts, databaseStartupRelay.ts and conversationTransportDelayE2E.ts are non-telemetry pieces split out of or left beside culled modules. They sit in areas upstream leaves unmanaged; registering each as a managed module would impose module artifacts on trivial wrappers. They emit no network telemetry (verified by the fork grep gates)."
   - id: task7-openrouter-catalog
     rule: unmanaged-new-file
     paths:

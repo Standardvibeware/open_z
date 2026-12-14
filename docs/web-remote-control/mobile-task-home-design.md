@@ -1,5 +1,8 @@
 # 手机端远程控制任务首页改造方案
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > **状态：已废弃（2026-10 合并 staging 时确认）。** 虚拟项目重构后，手机 home 与桌面共用 `ProjectSidebar`
 > （见 `docs/superpowers/specs/2026-09-09-virtual-project-design.md` §6.0.3 与偏差记录 D64），
 > 本文描述的手机专属任务首页、桌面→手机任务快照及相关代码均已删除。下文仅作历史背景，不作为实现依据。

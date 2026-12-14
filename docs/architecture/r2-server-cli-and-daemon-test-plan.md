@@ -1,5 +1,8 @@
 # R2 Server CLI 与 daemon 生命周期测试计划
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 本文是 `r2-server-cli-and-daemon.md` 的可执行测试补充，覆盖 R2-CLI-01—R2-CLI-14 以及 P0/P1 发布链路。测试把业务状态留在 Server Core，把 Supervisor 限制在生命周期快照和控制面；不会为了统计运行任务在 Supervisor 中复制 Task/Session registry。
 
 ## 测试边界

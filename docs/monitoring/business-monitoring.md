@@ -1,5 +1,8 @@
 # 业务质量监控
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > **2026-09-11 当前补充（Todo129）**：V4 ConversationTelemetrySupervisor 已消费真实请求 fact 并上报 step/completion。Provider 重构后的官方身份仅在事件字段构造处恢复旧统计 ID；个人/Team 共用旧 Coding Plan 桶，Start 独立，闲时两家共用旧闲时桶。UUID 与未知身份不推断，模型名编码、usage、归因、去重及历史数据不变。详细映射与验收见 [Todo129](../working-memory/provider-refactor/steps/todo-129-impact-and-cases.md)。下方关于“V4 尚未接回”的描述只代表历史状态。
 
 > **状态**：指标设计/历史口径。V4 `SessionPane` + projection 主链路尚未接回本文所述的

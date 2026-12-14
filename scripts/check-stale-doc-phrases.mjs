@@ -7,7 +7,12 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SCAN_ROOTS = ["docs", "apps/zcode-cli/docs"];
-const EXCLUDED_PREFIXES = ["docs/plans/", "docs/v4-refactor/"];
+const EXCLUDED_PREFIXES = [
+  "docs/plans/",
+  "docs/v4-refactor/",
+  "docs/superpowers/plans/2026-11-22-open-z-fork.md",
+  "docs/superpowers/specs/2026-11-22-open-z-fork-design.md",
+];
 
 const STALE_PHRASES = [
   {
@@ -28,6 +33,32 @@ const STALE_PHRASES = [
   },
 ];
 
+// FORK(open_z): docs that still describe removed upstream surfaces/telemetry APIs are
+// marked with this notice; new or unmarked current docs must not reference them.
+const CULLED_SURFACE_MARKER = "FORK(open_z) culled-surface notice";
+const CULLED_SURFACE_PHRASES = [
+  {
+    pattern: /packages\/(?:web|server|web-share|zcode-server-cli)\b/,
+    rule: "these upstream packages were culled from the fork; mark historical docs with the fork notice",
+  },
+  {
+    pattern: /@zcode\/(?:web|server|web-share|zcode-server-cli)\b/,
+    rule: "these upstream packages were culled from the fork",
+  },
+  {
+    pattern: /\bpnpm dev:web\b|\bpnpm build:zcode\b/,
+    rule: "web dev and aggregate build:zcode scripts do not exist in this fork",
+  },
+  {
+    pattern: /reportArmsCustomEvent|syncTelemetryContext|reportRendererHeapSample|RemoteWorkspaceConnectTrigger|ZCODE_TELEMETRY_DEVICE_MID/,
+    rule: "telemetry runtime and ARMS reporting were removed from this fork",
+  },
+  {
+    pattern: /scripts\/audit-telemetry-fields\.mjs|e2e:telemetry:fields/,
+    rule: "telemetry audit tooling was removed from this fork",
+  },
+];
+
 async function listMarkdownFiles(dir) {
   const entries = await readdir(join(REPO_ROOT, dir), { withFileTypes: true });
   const nested = await Promise.all(
@@ -44,10 +75,17 @@ async function listMarkdownFiles(dir) {
 const files = (await Promise.all(SCAN_ROOTS.map(listMarkdownFiles))).flat();
 const findings = [];
 for (const file of files) {
-  const lines = (await readFile(join(REPO_ROOT, file), "utf8")).split("\n");
+  const raw = await readFile(join(REPO_ROOT, file), "utf8");
+  const historicalCulledSurfaceDoc = raw.includes(CULLED_SURFACE_MARKER);
+  const lines = raw.split("\n");
   lines.forEach((line, index) => {
     for (const { pattern, rule } of STALE_PHRASES) {
       if (pattern.test(line)) findings.push(`${file}:${index + 1}: ${line.trim()}\n  -> ${rule}`);
+    }
+    if (!historicalCulledSurfaceDoc) {
+      for (const { pattern, rule } of CULLED_SURFACE_PHRASES) {
+        if (pattern.test(line)) findings.push(`${file}:${index + 1}: ${line.trim()}\n  -> ${rule}`);
+      }
     }
   });
 }

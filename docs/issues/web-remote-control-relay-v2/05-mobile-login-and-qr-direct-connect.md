@@ -1,5 +1,8 @@
 # 05 — 手机端登录后凭二维码直连桌面
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 **What to build:** 手机打开 `/remote/v4?app_version&sid&mid&name`：未登录先进入登录页，OAuth 回调直接回到 `/remote/v4`（页面识别 `code`+`state`），登录态写入同源 localStorage 后回跳原 URL；已登录时申请 `role=terminal` token、连接 `/api/v1/remote/ws2`、`auth_init(sid)`，配对后进入现有 bootstrap → workspace bridge → `rpc-frame` 链路，聊天体验与升级前一致。账号不匹配显示"该设备不属于当前账号"并可切换账号；登录态失效回登录页并在登录后回到原位置；`KICKED` 有界重试。手机端此后只有 V2 实现，`/web-remote` 旧入口移除。
 
 **Blocked by:** 02（真机联调另需 03 已可用）

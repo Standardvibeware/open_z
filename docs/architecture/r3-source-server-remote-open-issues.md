@@ -1,5 +1,8 @@
 # R3 Source Server 远程主链问题台账
 
+<!-- FORK(open_z) culled-surface notice -->
+> **FORK(open_z) 状态说明**：本分支删除了 `packages/web`、`packages/server`、`packages/web-share`、`packages/zcode-server-cli`、remote-control 入口以及遥测/ARMS 上报栈。下文涉及这些包、命令、脚本、API 或测试的内容属于上游历史设计/证据记录，不代表当前源码或构建结果；当前分支功能与修改见 FORK.md。
+
 > **2026-09-07 更新**：合并 Provider 重构 M2（路线 A）后，R3 早期的 Provider「一键同步」、模型设置页设备选择器、`provider-sync` channel、`source-settings` scope 中的 `model-provider` 注册以及旧 `modelProviderService` 已全部删除，改为「设置页绑定本地 + Provider Provisioning 自动单向下发」。本文中涉及这些能力的条目随之作废，不逐条改写：R3-ISSUE-010 的修复记录里「模型设置先注册 `source-settings` attachment … `model-provider.*` 调用成功」属于已删除路径的历史证据；R3-ISSUE-012 引用的 `packages/services/src/model-provider/modelProviderService.ts` 与 `apiKeyCredentialKey` 逻辑已不存在，Personal Provider Config 按 Provider 重构 M2 以明文 Personal Config 持久化，该 issue 的「规格与实现冲突」以 [docs/remote/provider-provisioning.md](../remote/provider-provisioning.md) 与 [../archive/remote-r3/r3-provider-refactor-merge.md](../archive/remote-r3/r3-provider-refactor-merge.md) 为新基线重新评估。其余非 Provider 条目不受影响。
 
 ## 文档状态
