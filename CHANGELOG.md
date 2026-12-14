@@ -1,5 +1,10 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — README aligned with base ZCode presentation
+
+- Replaced the custom open_z SVG banner and shields.io badges with the upstream ZCode centered logo header (`public/logo/icons/1024x1024.png`), plain metadata line, compact navigation, and language switch; removed `docs/assets/readme-banner.svg`.
+- Kept the fork-specific provider catalog, component map, configuration/packaging, verification, and documentation sections in both `README.md` and `README.zh-CN.md`.
+
 ## 2026-12-14 — repository moved to Standardvibeware account
 
 - Created private repository `Standardvibeware/open_z` and switched `origin` from the mistakenly created `altpersona/open_z` remote.

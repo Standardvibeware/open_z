@@ -1,19 +1,17 @@
-<p align="center">
-  <img src="docs/assets/readme-banner.svg" alt="open_z：面向桌面和终端的 ZCode 分支" width="100%" />
-</p>
+# open_z
 
 <p align="center">
-  <a href="https://github.com/zai-org/ZCode"><img src="https://img.shields.io/badge/based_on-ZCode%204.2.0-0ea5e9?style=flat-square" alt="基于 ZCode 4.2.0" /></a>
-  <img src="https://img.shields.io/badge/node-24.14.0-3c873a?style=flat-square" alt="Node 24.14.0" />
-  <img src="https://img.shields.io/badge/pnpm-10.33.2-f69220?style=flat-square" alt="pnpm 10.33.2" />
-  <a href="#provider-catalog"><img src="https://img.shields.io/badge/providers-52%20templates-0f172a?style=flat-square" alt="52 个 Provider 模板" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-111827?style=flat-square" alt="Apache-2.0 许可证" /></a>
+  <img src="public/logo/icons/1024x1024.png" alt="ZCode" width="128" height="128" />
 </p>
-
+<p align="center">
+  <a href="https://github.com/zai-org/ZCode">ZCode</a> 的私有分支，面向桌面与终端。
+</p>
+<p align="center">
+  ZCode 4.2.0 · Node 24.14.0 · pnpm 10.33.2 · 52 个 Provider 模板 · Apache-2.0
+</p>
 <p align="center">
   <a href="#quick-start">快速开始</a> · <a href="#provider-catalog">Provider 目录</a> · <a href="#repository-map">仓库结构</a> · <a href="#build-and-verify">构建与验证</a> · <a href="FORK.md">分支说明</a>
 </p>
-
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
