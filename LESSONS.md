@@ -16,7 +16,7 @@ Prevent: When hiding a removed subsystem behind a shim, implement the full inter
 Symptom: Fresh CLI/desktop active cache updated to upstream revision 52 containing excluded vendor template entries and only one OpenRouter template, silently undoing fork config changes.
 Root cause: CLI/desktop still wired `zcodeBuiltinRemote`/`EndpointScopedZCodeBuiltinSource.fetchRelease`, and source selection preferred higher Active revision over bundled config.
 Fix: Disabled remote built-in refresh in CLI + desktop; added `bundledAuthoritative`/`zcodeBuiltinBundledAuthoritative` so bundled release wins and overwrites Active cache.
-Prevent: After any upstream sync, verify fresh scratch-home active `zcode-builtin.json` revision/content (expected rev 55, no excluded vendor template, 3 OpenRouter templates, Google and common provider templates present).
+Prevent: After any upstream sync, verify fresh scratch-home active `zcode-builtin.json` revision/content (expected rev 56, no excluded vendor template, 3 OpenRouter templates, Google and common provider templates present).
 
 ## [2026-12-14] Partial-clone fetch broke upstream merge
 Symptom: `git merge upstream/main` failed `fatal: remote error: upload-pack: not our ref ...` / `could not fetch ... from promisor remote`; worktree left with 132 deleted files.

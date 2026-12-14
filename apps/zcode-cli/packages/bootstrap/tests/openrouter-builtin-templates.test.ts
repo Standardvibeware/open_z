@@ -1,5 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import {
+  parseZCodeBuiltinModelConfigRules,
+  parseZCodeBuiltinProviderConfigRules,
+} from "@zcode/provider";
 
 interface BuiltinTemplate {
   templateId: string;
@@ -132,8 +136,8 @@ describe("OpenRouter builtin templates", () => {
   });
 
   it("keeps the formal and test releases equivalent apart from test-only site rules", () => {
-    expect(formal.revision).toBe(55);
-    expect(testConfig.revision).toBe(55);
+    expect(formal.revision).toBe(56);
+    expect(testConfig.revision).toBe(56);
 
     expect(JSON.stringify(testConfig.config.providerConfigRules)).toBe(
       JSON.stringify(formal.config.providerConfigRules),
@@ -167,6 +171,7 @@ const COMMON_PROVIDERS = [
   ["deepinfra", "https://api.deepinfra.com/v1/openai", 7, 3],
   ["huggingface", "https://router.huggingface.co/v1", 7, 3],
   ["ollama-cloud", "https://ollama.com/v1", 8, 3],
+  ["ollama-local", "http://127.0.0.1:11434/v1", 0, 0],
   ["nvidia", "https://integrate.api.nvidia.com/v1", 8, 4],
   ["novita-ai", "https://api.novita.ai/openai", 8, 4],
   ["vercel", "https://ai-gateway.vercel.sh/v1", 8, 5],
@@ -183,6 +188,29 @@ describe("common builtin provider templates", () => {
         });
         expect(entry.config.access.type).toBe("api-key");
       }
+    }
+  });
+
+  it("provides a preconfigured local Ollama template with no built-in models", () => {
+    for (const config of [formal, testConfig]) {
+      const entry = template(config, "ollama-local");
+      expect(entry.config.api).toEqual({
+        type: "openai-chat-completions",
+        baseUrl: "http://127.0.0.1:11434/v1",
+      });
+      expect(entry.config.access).toEqual({ type: "api-key" });
+      expect(entry.config.builtinModelIds).toEqual([]);
+    }
+  });
+
+  it("validates against the bundled provider and model schema", () => {
+    for (const config of [formal, testConfig]) {
+      expect(() =>
+        parseZCodeBuiltinProviderConfigRules(config.config.providerConfigRules),
+      ).not.toThrow();
+      expect(() =>
+        parseZCodeBuiltinModelConfigRules(config.config.modelConfigRules),
+      ).not.toThrow();
     }
   });
 

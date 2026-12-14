@@ -1,5 +1,10 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — local Ollama provider template (provider config rev 56)
+
+- Added the `ollama-local` template (`Ollama (Local)`) at `http://127.0.0.1:11434/v1` with an empty built-in model list, so users add their locally pulled Ollama model tags in provider settings or edit the base URL for a remote Ollama server. The provider schema requires a nonblank API key; enter the conventional placeholder `ollama` when creating the provider (template config cannot carry an API key).
+- Bumped bundled provider config to revision 56 (52 templates); extended the bootstrap provider-template test to cover the local template, schema validation of both built-in configs, and formal/test parity.
+
 ## 2026-12-14 — common provider templates (provider config rev 55)
 
 - Added thirteen API-key provider templates to `config/provider/zcode-builtin.json` and `.test.json` (revision 54 → 55, 39 → 51 templates, 571 template model rules): Groq, Mistral, Together AI, Fireworks AI, Cerebras, Perplexity, Cohere, DeepInfra, Hugging Face, Ollama Cloud, NVIDIA NIM, Novita AI, and Vercel AI Gateway. All use `openai-chat-completions` with verified base URLs, curated models.dev membership/metadata (85 explicit rules), conservative reasoning maps, and disabled native JSON Schema output.

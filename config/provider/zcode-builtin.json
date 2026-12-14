@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 55,
+  "revision": 56,
   "config": {
     "providerConfigRules": {
       "templateRules": [
@@ -1068,6 +1068,23 @@
               "deepseek-v4-pro",
               "kimi-k3"
             ]
+          }
+        },
+        {
+          "templateId": "ollama-local",
+          "templateNameMap": {
+            "zh-CN": "Ollama (Local)",
+            "en-US": "Ollama (Local)"
+          },
+          "config": {
+            "access": {
+              "type": "api-key"
+            },
+            "api": {
+              "type": "openai-chat-completions",
+              "baseUrl": "http://127.0.0.1:11434/v1"
+            },
+            "builtinModelIds": []
           }
         },
         {
