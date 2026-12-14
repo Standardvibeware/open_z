@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — repository moved to Standardvibeware account
+
+- Created private repository `Standardvibeware/open_z` and switched `origin` from the mistakenly created `altpersona/open_z` remote.
+- Updated clone URL and repository references in READMEs, DEV_NOTES, design/plan docs to the Standardvibeware URL.
+- Configured a repo-local credential helper selecting the stored Standardvibeware GitHub credential (global `gh` auth remains `altpersona`).
+
 ## 2026-12-14 — README refresh
 
 - Made `README.md` the English primary GitHub README with a custom `docs/assets/readme-banner.svg` hero, technology/provider badges, accurate fork positioning, provider catalog (revision 56, 52 templates), Mermaid component map, repository map, configuration/packaging commands, verification gates, and documentation index.

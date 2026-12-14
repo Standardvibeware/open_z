@@ -4,7 +4,7 @@ _Last updated: 2026-12-14_
 
 ## What this project is
 
-Private GitHub fork `altpersona/open_z` of [zai-org/ZCode](https://github.com/zai-org/ZCode), synced to upstream **v4.2.0** (root `4.2.0`, CLI `0.18.4`). Desktop (`packages/desktop`) + CLI (`apps/zcode-cli`) only. `main` includes the v4.2.0 merge + cleanup pass; always verify remote with `git status -sb` / `git log` before assuming a hash. Modification charter/sync policy: `FORK.md`. Detailed SDD ledger: `.superpowers/sdd/2026-11-22-open-z-fork/progress.md` (gitignored, source of truth for history). Plan: `docs/superpowers/plans/2026-11-22-open-z-fork.md`.
+Private GitHub fork `Standardvibeware/open_z` of [zai-org/ZCode](https://github.com/zai-org/ZCode), synced to upstream **v4.2.0** (root `4.2.0`, CLI `0.18.4`). Desktop (`packages/desktop`) + CLI (`apps/zcode-cli`) only. `main` includes the v4.2.0 merge + cleanup pass; always verify remote with `git status -sb` / `git log` before assuming a hash. Modification charter/sync policy: `FORK.md`. Detailed SDD ledger: `.superpowers/sdd/2026-11-22-open-z-fork/progress.md` (gitignored, source of truth for history). Plan: `docs/superpowers/plans/2026-11-22-open-z-fork.md`.
 
 ## Decisions that still hold (and why)
 
@@ -51,6 +51,7 @@ Private GitHub fork `altpersona/open_z` of [zai-org/ZCode](https://github.com/za
 - Turbo binary absent; composite `tsc -b packages/desktop` broken; use package-level builds.
 - Do not fetch upstream with `--filter=blob:none` (partial clone promisor breaks merge); use full fetch/refetch; see LESSONS.
 - Commit trailer: `Co-Authored-By: Claude Code <noreply@anthropic.com>`. `rm` is aliased `-i` (use `/bin/rm -f`). Environment hook blocks literal vendor naming in some shell commands/messages; avoid naming excluded vendor in commands.
+- GitHub remote: `origin` is `https://github.com/Standardvibeware/open_z.git`. Global `gh` auth is `altpersona`, while the stored GitHub credential for `Standardvibeware` is under username `x-access-token` in `~/.git-credentials`; this clone uses a repo-local `credential.https://github.com.helper` (`.git/git-credential-open-z.mjs`, untracked) to select that credential. A fresh clone must authenticate as `Standardvibeware`.
 - `packages/stream-animate` kept (referenced by bootstrap/architecture policy); `packages/share-ui` deleted.
 - `pnpm fmt:check` fails at upstream baseline (not a gate).
 - Auto-memory: `~/.claude/projects/-mnt-data-projects-open-z/memory/` (`project_open_z_fork.md`, `feedback_full_autonomy.md`, `feedback_deepseek_model_only.md`).

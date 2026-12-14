@@ -35,7 +35,7 @@ open_z is a private fork of [ZCode](https://github.com/zai-org/ZCode), synced to
 Install Git, Node.js 24.14.0, and pnpm 10.33.2. Run commands from the repository root.
 
 ```bash
-git clone https://github.com/altpersona/open_z.git
+git clone https://github.com/Standardvibeware/open_z.git
 cd open_z
 pnpm bootstrap
 ```

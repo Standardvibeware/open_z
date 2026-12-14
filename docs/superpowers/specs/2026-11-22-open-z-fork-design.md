@@ -20,7 +20,7 @@ Why: the stock app phones home to Alibaba ARMS/cloudauth (Beijing/Shanghai), car
 - `pnpm bootstrap` → `pnpm dev:desktop` and `pnpm build:zcode` work on Machine B (Node 24, pnpm 10).
 - Zero outbound telemetry: no ARMS, no OTLP export, no device fingerprinting, no OSS snapshot upload code paths.
 - OpenRouter usable as the default provider: full curated catalog + live model list + all three API types ZCode already speaks where OpenRouter exposes them.
-- Private GitHub repo `altpersona/open_z`, remote push works via existing `gh` auth.
+- Private GitHub repo `Standardvibeware/open_z`, remote push works via existing `gh` auth.
 - Issue monitor: periodic scan of `zai-org/feedback` → applicability filter → auto-spawned fix session for issues that still apply to this fork.
 
 ## Non-goals / anti-goals
@@ -76,7 +76,7 @@ Keep binary patches + `/etc/hosts` block; no source fork.
 | Issue tracker to watch | `zai-org/feedback` (not `zai-org/ZCode` — issues disabled there) |
 | Issue filter | English or easily translatable; reproduces on 3.18.x source; touches code paths we kept (desktop/CLI/provider/telemetry-adjacent); skip billing/account/chat.z.ai-only |
 | Fix sessions | Spawned automatically by a local monitor (systemd timer + script), one session per accepted issue, work lands on a branch in the fork |
-| GitHub | Private repo `altpersona/open_z`; `gh` already authed as `altpersona` |
+| GitHub | Private repo `Standardvibeware/open_z`; stored credential authenticates as `Standardvibeware` |
 | Repo location | `/mnt/data/projects/open_z` (this directory) |
 | Name | `open_z` (folder name; GitHub name can match) |
 
@@ -84,7 +84,7 @@ Keep binary patches + `/etc/hosts` block; no source fork.
 
 ### 1. Repo bootstrap
 
-1. `gh repo create altpersona/open_z --private --source . --push` after initial import, or create empty and push.
+1. `gh repo create Standardvibeware/open_z --private --source . --push` after initial import, or create empty and push.
 2. Clone/fork `zai-org/ZCode` into this directory (git remote `upstream` for pulling tags; `origin` = private repo).
 3. First commit on `main`: import upstream v3.18.2, then a `fork-baseline` tag.
 4. Keep `LICENSE` (Apache-2.0) and add a short `FORK.md`: what was removed, what was added, how to rebuild.
@@ -182,7 +182,7 @@ systemd --user timer (or system timer)
 
 ### 7. Private GitHub + maintenance
 
-- `origin`: `git@github.com:altpersona/open_z.git` or HTTPS via `gh` credential helper (already configured).
+- `origin`: `https://github.com/Standardvibeware/open_z.git` via the stored Standardvibeware credential.
 - Push protected-ish workflow: work on branches; `main` is the buildable fork.
 - Version: track upstream tags in `upstream`; document rebase/merge policy in `FORK.md` (prefer merge of upstream tags, resolve conflicts once per release).
 - Changelog: keep a terse `CHANGELOG.md` entry per fork release (what was culled/added).
@@ -202,4 +202,4 @@ systemd --user timer (or system timer)
 3. `pnpm build:zcode` tarball installs; TUI starts; OpenRouter key + one model completes a turn.
 4. Grep gates: no `deviceMid` writers, no `armsRum`, no `OTEL_EXPORTER` runtime usage.
 5. Monitor dry-run: script lists ≥1 plausible English bug from feedback and correctly rejects billing/account issues.
-6. `gh repo view altpersona/open_z` is private; push from this clone succeeds.
+6. `gh repo view Standardvibeware/open_z` is private; push from this clone succeeds.

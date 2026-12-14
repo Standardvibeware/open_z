@@ -37,7 +37,7 @@ open_z 是 [ZCode](https://github.com/zai-org/ZCode) 的私有分支，当前同
 准备 Git、Node.js 24.14.0 和 pnpm 10.33.2。以下命令均在仓库根目录执行。
 
 ```bash
-git clone https://github.com/altpersona/open_z.git
+git clone https://github.com/Standardvibeware/open_z.git
 cd open_z
 pnpm bootstrap
 ```

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Fork zai-org/ZCode into a private `altpersona/open_z` repo with web/server culled, telemetry deleted, OpenRouter as a first-class provider, and an auto-monitor that spawns fix sessions for upstream feedback issues that still apply.
+**Goal:** Fork zai-org/ZCode into a private `Standardvibeware/open_z` repo with web/server culled, telemetry deleted, OpenRouter as a first-class provider, and an auto-monitor that spawns fix sessions for upstream feedback issues that still apply.
 
 **Architecture:** Monorepo fork of ZCode v3.18.2. Keep desktop (`packages/desktop`) + CLI (`apps/zcode-cli`) + shared packages; delete web/server/web-share/zcode-server-cli. Gut ARMS/OTLP/deviceMid telemetry outright. Expand OpenRouter from a 70-model anthropic-messages template into a fuller provider with live catalog sync. Monitor `zai-org/feedback` on a systemd timer; human-gated auto-fix sessions land on branches.
 
@@ -16,7 +16,7 @@
 - pnpm `10.33.2` via corepack (`packageManager` field)
 - All work in `/mnt/data/projects/open_z` (HDD btrfs — avoid heavy I/O on `/`)
 - Apache-2.0: keep LICENSE; note modifications in FORK.md
-- GitHub: private repo `altpersona/open_z`, gh authed as `altpersona`
+- GitHub: private repo `Standardvibeware/open_z`, GitHub credential stored for `Standardvibeware`
 - Telemetry: DELETE code paths; no kill-switch flags left behind
 - Monitor defaults to dry-run; `AUTO_FIX=1` required to spawn sessions
 - Do not block `dashscope*.aliyuncs.com` or z.ai hosts (existing /etc/hosts block stays as belt-and-suspenders)
@@ -37,7 +37,7 @@
 **Files:**
 - Create: `.git` (via clone), `upstream` remote, `origin` remote
 - Create: `FORK.md` (skeleton — filled in Task 11)
-- Test: `git remote -v`, `gh repo view altpersona/open_z`
+- Test: `git remote -v`, `gh repo view Standardvibeware/open_z`
 
 **Interfaces:**
 - Produces: git repo at `/mnt/data/projects/open_z` with `origin` = private GitHub, `upstream` = zai-org/ZCode, tag `fork-baseline` on imported v3.18.2
@@ -58,11 +58,11 @@ cd open_z
 - [ ] **Step 2: Create private GitHub repo and set origin**
 
 ```bash
-gh repo create altpersona/open_z --private --source . --remote origin --push false
+gh repo create Standardvibeware/open_z --private --source . --remote origin --push false
 git remote -v   # expect origin + upstream
 ```
 
-If `gh repo create --source` conflicts with existing remotes, create empty then add: `gh repo create altpersona/open_z --private` and `git remote add origin https://github.com/altpersona/open_z.git`.
+If `gh repo create --source` conflicts with existing remotes, create empty then add: `gh repo create Standardvibeware/open_z --private` and `git remote add origin https://github.com/Standardvibeware/open_z.git`.
 
 - [ ] **Step 3: Tag baseline and write FORK.md skeleton**
 
@@ -77,7 +77,7 @@ Write `FORK.md` with: upstream repo + tag, Apache-2.0 notice, "this is a private
 ```bash
 git remote -v
 git tag -l fork-baseline
-gh repo view altpersona/open_z --json visibility -q .visibility   # expect "PRIVATE"
+gh repo view Standardvibeware/open_z --json visibility -q .visibility   # expect "PRIVATE"
 ```
 
 - [ ] **Step 5: Commit FORK.md**
@@ -666,7 +666,7 @@ Lists candidates; `AUTO_FIX` still 0; state file created.
 
 ```bash
 git push -u origin main
-gh repo view altpersona/open_z --json visibility -q .visibility  # PRIVATE
+gh repo view Standardvibeware/open_z --json visibility -q .visibility  # PRIVATE
 ```
 
 - [ ] **Step 6: Desktop boot smoke** (if Task 3 Step 8 not still valid) — `timeout 90 pnpm dev:desktop`, no Aliyun connects.
