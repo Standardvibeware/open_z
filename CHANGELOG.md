@@ -1,5 +1,10 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — README refresh
+
+- Made `README.md` the English primary GitHub README with a custom `docs/assets/readme-banner.svg` hero, technology/provider badges, accurate fork positioning, provider catalog (revision 56, 52 templates), Mermaid component map, repository map, configuration/packaging commands, verification gates, and documentation index.
+- Moved the Chinese README to `README.zh-CN.md`, removed the redundant `README.en.md`, and updated the `NOTICE.md` link and `DEV_NOTES.md` docs note.
+
 ## 2026-12-14 — local Ollama provider template (provider config rev 56)
 
 - Added the `ollama-local` template (`Ollama (Local)`) at `http://127.0.0.1:11434/v1` with an empty built-in model list, so users add their locally pulled Ollama model tags in provider settings or edit the base URL for a remote Ollama server. The provider schema requires a nonblank API key; enter the conventional placeholder `ollama` when creating the provider (template config cannot carry an API key).

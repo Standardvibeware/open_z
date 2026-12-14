@@ -1,85 +1,57 @@
-# ZCode
-
-<div align="center">
-  <img src="public/logo/icons/1024x1024.png" alt="ZCode" width="128" height="128" />
-</div>
 <p align="center">
-  <a href="https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=47ag983c-8fcb-4d6d-814b-5395193a712c&amp;qr_code=true">飞书社群</a> ·
-  <a href="https://discord.gg/z9aBcQXZQ3">Discord</a>
-</p>
-<p align="center">
-  简体中文 | <a href="README.en.md">English</a>
+  <img src="docs/assets/readme-banner.svg" alt="open_z: ZCode fork for desktop and terminal" width="100%" />
 </p>
 
-ZCode 是 AI 编程工作台，提供桌面应用、浏览器界面和终端 Agent。本仓库包含客户端、后端服务、共享 UI，以及 Agent CLI 与运行时源码。
+<p align="center">
+  <a href="https://github.com/zai-org/ZCode"><img src="https://img.shields.io/badge/based_on-ZCode%204.2.0-0ea5e9?style=flat-square" alt="Based on ZCode 4.2.0" /></a>
+  <img src="https://img.shields.io/badge/node-24.14.0-3c873a?style=flat-square" alt="Node 24.14.0" />
+  <img src="https://img.shields.io/badge/pnpm-10.33.2-f69220?style=flat-square" alt="pnpm 10.33.2" />
+  <a href="#provider-catalog"><img src="https://img.shields.io/badge/providers-52%20templates-0f172a?style=flat-square" alt="52 provider templates" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-111827?style=flat-square" alt="Apache-2.0 license" /></a>
+</p>
 
-> **open_z fork 说明：** 本分支只保留桌面应用（`packages/desktop`）与终端 CLI（`apps/zcode-cli`）。Web 客户端、HTTP/WebSocket 服务端、web-share 与远程控制入口已移除；下文中的 Web / 服务端章节属于上游文档，不适用于本分支。修改记录见 [FORK.md](FORK.md)。
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="#provider-catalog">Providers</a> · <a href="#repository-map">Repository map</a> · <a href="#build-and-verify">Build and verify</a> · <a href="FORK.md">Fork notes</a>
+</p>
 
-## 更新
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-- **2026-12-07**：更新至 ZCode v4.2.0 版本。
-- 2026-12-07：更新至 ZCode v4.1.2 版本。
-- 2026-11-23：更新至 ZCode v4.0.0 版本。
-- 2026-11-12：更新至 ZCode v3.18.2 版本。
-- 2026-11-12：更新至 ZCode v3.18.1 版本。
-- 2026-11-11：更新至 ZCode v3.18.0 版本。
-- 2026-11-03：更新至 ZCode v3.17.2 版本。
-- 2026-10-30：更新至 ZCode v3.17.1 版本。
-- 2026-10-29：更新至 ZCode v3.17.0 版本。
-- 2026-10-19：更新至 ZCode v3.16.2 版本。
-- 2026-10-16：更新至 ZCode v3.16.1 版本。
-- 2026-10-16：更新至 ZCode v3.15.4 版本。
-- 2026-10-10：更新至 ZCode v3.15.1 版本。
-- 2026-9-23：更新至 ZCode v3.14.3 版本。
+open_z is a private fork of [ZCode](https://github.com/zai-org/ZCode), synced to v4.2.0. It keeps two surfaces: the Electron desktop workspace and the terminal Agent CLI/TUI. The browser client, HTTP/WebSocket server, web-share package, remote-control entry points, and upstream telemetry reporting are removed. The agent runtime, provider layer, plugins, and tools remain.
 
-## 初始化
+## What changed
 
-准备 Git、Node.js **24.14.0** 和 pnpm **10.33.2**，版本以 [mise.toml](mise.toml) 为准。以下开发和打包命令均在仓库根目录执行。
+| Area | open_z |
+| --- | --- |
+| Surfaces | `packages/desktop` for Electron main, host, renderer, and packaging. `apps/zcode-cli` for the Agent CLI, TUI, runtime, and tools. |
+| Telemetry | Exporters and telemetry-only modules are deleted instead of hidden behind a flag. Retained compatibility shells are listed in [FORK.md](FORK.md) and send no data. |
+| Providers | The bundled catalog is authoritative and remote CDN refresh is disabled. Revision 56 ships 52 templates, including OpenRouter in three protocols, 13 common cloud providers, and local Ollama. |
+| Upstream | ZCode v4.2.0 (CLI 0.18.4), last synced 2026-12-07. Fork decisions and the sync procedure live in [FORK.md](FORK.md). |
+| Toolchain | Node.js 24.14.0 and pnpm 10.33.2, pinned in [mise.toml](mise.toml). Desktop packaging targets macOS, Windows, and Linux. |
+
+## Quick start
+
+Install Git, Node.js 24.14.0, and pnpm 10.33.2. Run commands from the repository root.
 
 ```bash
+git clone https://github.com/altpersona/open_z.git
+cd open_z
 pnpm bootstrap
 ```
 
-`pnpm bootstrap` 安装 workspace 依赖、准备桌面本地运行资源，再执行 `build:bootstrap`。
+`pnpm bootstrap` installs workspace dependencies, prepares local desktop runtime assets, and builds the workspace. Remote asset preparation stays separate; run `pnpm bootstrap:with-remote` when working with remote workspaces.
 
-Agent CLI 与运行时源码位于 [apps/zcode-cli/](apps/zcode-cli/)，作为普通目录随本仓库一起克隆，无需单独拉取或初始化 Git submodule。
-
-根据需要选择其他初始化或构建入口：
-
-| 命令                           | 用途                                                              |
-| ------------------------------ | ----------------------------------------------------------------- |
-| `pnpm install`                 | 安装依赖                                                          |
-| `pnpm prepare:desktop-runtime` | 准备桌面运行资源，默认包含远程资源准备                            |
-| `pnpm prepare:remote-assets`   | 单独准备远程运行资源                                              |
-| `pnpm bootstrap:with-remote`   | 初始化依赖、本地与远程资源，并串行构建相关包；跳过桌面应用 bundle |
-| `pnpm build`                   | 递归执行各 workspace 包的构建脚本，包括包内的资源准备步骤         |
-
-默认 `bootstrap` 跳过远程资源准备，适合本地桌面开发。使用远程工作区或验证远程发行资源时，再运行对应准备命令。
-
-## 开发与运行
-
-### 桌面版
+### Desktop app
 
 ```bash
 pnpm dev:desktop
-
-# 使用测试环境
 pnpm dev:desktop:test
 ```
 
-`pnpm dev:desktop` 默认等同于 `pnpm dev:desktop:prod`，使用生产服务配置。启动脚本会准备本地运行资源、构建桌面 Agent，再启动 Electron 和源码监听。
+`pnpm dev:desktop` uses production service configuration, prepares local runtime assets, builds the desktop Agent, and starts Electron with source watchers. Use `dev:desktop:test` for the test environment. Set `ZCODE_DATA_BASE_DIR` to keep development data in a separate directory.
 
-需要独立开发数据目录时，可设置 `ZCODE_DATA_BASE_DIR`。例如在 macOS / Linux 中：
-
-```bash
-ZCODE_DATA_BASE_DIR="$HOME/.zcode-dev-home" pnpm dev:desktop:test
-```
-
-### 远程功能（SSH/WSL）
-
-先执行 `pnpm bootstrap:with-remote` 准备远程资源（mock-cdn），再 `pnpm dev:desktop`；连接远程项目时资源选择「本地下载后上传」。开发态资源取自本地 `packages/desktop/mock-cdn` 和本地构建产物，经 SFTP 上传到远程，不访问 CDN。
-
-### CLI 源码开发
+### CLI
 
 ```bash
 node scripts/build-desktop-agent-cli.mjs
@@ -87,52 +59,72 @@ pnpm --filter @zcode/cli build
 node apps/zcode-cli/packages/cli/dist/zcode.cjs --help
 ```
 
-CLI 的模型配置、非交互调用、工具与扩展、批量评测和轨迹记录见 [CLI 使用指南](apps/zcode-cli/docs/usage/README.md)。
+The CLI source lives in [apps/zcode-cli](apps/zcode-cli/) as a normal directory in this repository. No submodule checkout is needed. For model configuration, non-interactive runs, tools, extensions, and trajectory capture, see the [CLI usage guide](apps/zcode-cli/docs/usage/README.md).
 
-### UI Plugin 开发
+## Provider catalog
 
-参见 [UI Plugin：能力、API 与调试](UI_PLUGIN.md)，从 Excalidraw 的画布协作示例开始，了解插件安装更新、页面 API 和宿主联调入口。
+The bundled config in [config/provider/zcode-builtin.json](config/provider/zcode-builtin.json) is revision 56. Model metadata, context limits, input formats, and tool support come from the bundled models.dev snapshot.
 
-**向 `zcode-plugins` 提交插件 PR 时，必须在 PR 模板中声明是否为 UI Plugin，并填写插件名称。** 判断标准见[提交 PR 时声明插件类型](UI_PLUGIN.md#提交-pr-时声明插件类型)。
+| Group | Templates | Notes |
+| --- | --- | --- |
+| OpenRouter | `openrouter`, `openrouter-responses`, `openrouter-chat` | Shared 71-model list across Messages, Responses, and Chat Completions. Live catalog sync and default-provider preference are enabled. |
+| Common cloud APIs | `groq`, `mistral`, `togetherai`, `fireworks-ai`, `cerebras`, `perplexity`, `cohere`, `deepinfra`, `huggingface`, `ollama-cloud`, `nvidia`, `novita-ai`, `vercel` | API-key authentication over OpenAI-compatible endpoints, with curated model lists and explicit template rules. |
+| Local models | `ollama-local` | Targets `http://127.0.0.1:11434/v1`. Add your pulled model tags in provider settings; enter `ollama` as the placeholder API key because the schema requires a nonblank key. |
+| Upstream providers | Z.ai/BigModel, Moonshot/Kimi, MiniMax, DeepSeek, Qwen/Alibaba, Xiaomi, Tencent TokenHub, Volcengine, StepFun, SiliconFlow, OpenAI, Anthropic, Google, OpenCode Go/Zen | Retained from upstream v4.2.0 with excluded-vendor entries stripped. |
 
-## 配置
+Perplexity members are marked without tool calling. Reasoning options use conservative single-state mappings and send no extra provider parameters; native JSON Schema output stays disabled unless verified for that provider. Azure OpenAI, Amazon Bedrock, Google Vertex, and other local servers such as LM Studio remain custom-provider configurations because they need deployment names, cloud credentials, or user-managed model lists. See [FORK.md](FORK.md) and [config/README.md](config/README.md) for details.
 
-根目录 [.env.example](.env.example) 提供服务地址与构建配置示例，可按需复制到 `.env`，本地覆盖放入 `.env.local`。Desktop 的开发环境通过 `dev:desktop:test` / `dev:desktop:prod` 选择。
+## How the pieces connect
 
-| 配置                                 | 用途                                             |
-| ------------------------------------ | ------------------------------------------------ |
-| `ZCODE_DATA_BASE_DIR`                | 应用数据基目录，数据写入其下的 `.zcode/`         |
-| `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE` | 本地 Provider 配置文件路径；未设置时使用内置配置 |
-| `ZCODE_DIST_BASE_URL`                | 命令行安装脚本使用的下载根地址                   |
+```mermaid
+flowchart LR
+  desktop["Desktop app"] --> host["Window-scoped Local Host"]
+  host --> runtime["Agent runtime"]
+  cli["Terminal CLI / TUI"] --> runtime
+  runtime --> providers["Provider layer"]
+  bundled[("Bundled provider config<br/>revision 56")] --> providers
+  providers --> endpoints["Model APIs<br/>local Ollama"]
+```
 
-运行时变量可在启动命令的环境中显式设置。随客户端发布的默认配置见 [config/README.md](config/README.md)。
+## Repository map
 
-## 打包
+| Path | Responsibility |
+| --- | --- |
+| `packages/desktop` | Electron main, host, renderer, and desktop packaging |
+| `packages/ui` | Shared React components, hooks, and Zustand state |
+| `packages/services` | Business services and persistence |
+| `packages/shared`, `packages/rpc`, `packages/client` | Shared protocols and types, RPC framework, Agent client SDK |
+| `packages/provider`, `packages/provider-node` | Provider configuration, resolution, and Node implementations |
+| `apps/zcode-cli` | Agent CLI, TUI, runtime, and tools |
+| `scripts`, `config`, `third-party` | Build scripts, bundled provider config, and third-party notice material |
 
-第三方声明生成、发行校验流程及声明在发行物中的位置见 [third-party/README.md](third-party/README.md)。
+## Configuration
 
-### 桌面版
+The root [.env.example](.env.example) lists service URLs and build settings; copy it to `.env` and keep local overrides in `.env.local`. Choose the desktop environment with `dev:desktop:test` or `dev:desktop:prod`.
+
+| Setting | Purpose |
+| --- | --- |
+| `ZCODE_DATA_BASE_DIR` | Application data base directory; data lives under its `.zcode/` child |
+| `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE` | Path to a local provider config; falls back to the bundled config when unset |
+| `ZCODE_DIST_BASE_URL` | Download root used by the CLI distribution installer |
+
+See [config/README.md](config/README.md) for the default provider configuration shipped with the client.
+
+## Packaging
+
+### Desktop
 
 ```bash
 pnpm bundle:desktop
-
-# 指定目标平台与 CPU 架构
 pnpm bundle:desktop -- --os win --arch x64
-
 pnpm bundle:desktop -- --help
 ```
 
-默认目标为 macOS arm64，默认输出目录为 `packages/desktop/dist/`。`--os` 支持 `mac`、`win`、`linux`，`--arch` 支持 `x64`、`arm64`；实际打包与签名需要目标平台对应的工具和配置。
+The default target is macOS arm64 and the default output directory is `packages/desktop/dist/`. `--os` accepts `mac`, `win`, or `linux`; `--arch` accepts `x64` or `arm64`. Building installers and signing them require the tools and configuration for the target platform.
 
-安装：双击打开产物 DMG，将 ZCode 拖入"应用程序"。本地构建未签名，首次打开若被 macOS 拦截，执行：
+### ZCode CLI
 
-```bash
-sudo xattr -rd com.apple.quarantine /Applications/ZCode.app
-```
-
-### ZCode 命令行版
-
-本分支只提供终端的 Agent CLI/TUI，不再包含 Web 模式（`--web` 及 Web 服务端已随 cull 移除）。构建并查看帮助：
+This fork ships the terminal Agent CLI/TUI only; Web mode was removed. Build and inspect the help output:
 
 ```bash
 node scripts/build-desktop-agent-cli.mjs
@@ -140,20 +132,51 @@ pnpm --filter @zcode/cli build
 node apps/zcode-cli/packages/cli/dist/zcode.cjs --help
 ```
 
-`pnpm release:cli:dry` 只查询下一个版本号，不会生成 tarball。运行需要 Node.js，版本以 `mise.toml` 为准。完整发行打包脚本未包含在本分支的改造范围内。
+`pnpm release:cli:dry` only prints the next version; it does not produce a tarball. Running the CLI requires Node.js, using the version in `mise.toml`. The upstream aggregate distribution packaging script is not part of this fork. See [third-party/README.md](third-party/README.md) for notice generation and distribution checks.
 
-## 仓库结构
+## Build and verify
 
-| 目录                                                 | 职责                                       |
-| ---------------------------------------------------- | ------------------------------------------ |
-| `packages/desktop`                                   | Electron Main、Host、Renderer 与桌面打包   |
-| `packages/ui`                                        | 共享 React 组件、hooks 与 Zustand 状态     |
-| `packages/services`                                  | 业务服务与持久化                           |
-| `packages/shared`、`packages/rpc`、`packages/client` | 共享协议和类型、RPC 框架、Agent 客户端 SDK |
-| `packages/provider`、`packages/provider-node`        | Provider 公共能力与 Node 实现              |
-| `apps/zcode-cli`                                     | Agent CLI、TUI、运行时与工具               |
-| `scripts`、`config`、`third-party`                   | 构建维护脚本、内置配置与第三方声明材料     |
+```bash
+pnpm typecheck
+pnpm lint
+pnpm verify:desktop
+pnpm verify:pre-push
+```
 
-## 项目声明
+`pnpm verify:desktop` builds the production desktop app and runs an isolated boot/renderer check. `pnpm verify:pre-push` runs typecheck, lint, stale-doc and database schema checks, architecture checks, the desktop build and boot check, and affected engineering tests. CLI package tests run through their package Vitest entries; bootstrap provider template tests live in [apps/zcode-cli/packages/bootstrap/tests/openrouter-builtin-templates.test.ts](apps/zcode-cli/packages/bootstrap/tests/openrouter-builtin-templates.test.ts).
 
-功能与优惠范围、维护规则、执行与数据风险，以及许可和第三方版权说明，详见 [NOTICE.md](NOTICE.md)。
+## Docs
+
+| Document | What it covers |
+| --- | --- |
+| [FORK.md](FORK.md) | Fork charter, culled surfaces, provider policy, telemetry decisions, upstream sync procedure |
+| [CHANGELOG.md](CHANGELOG.md) | Fork changes and upstream sync milestones |
+| [DEV_NOTES.md](DEV_NOTES.md) | Current state, verification commands, environment gotchas |
+| [CLI usage guide](apps/zcode-cli/docs/usage/README.md) | Model config, non-interactive runs, tools, extensions, evaluation, trajectories |
+| [config/README.md](config/README.md) | Bundled provider configuration |
+| [UI_PLUGIN.md](UI_PLUGIN.md) / [UI_PLUGIN.en.md](UI_PLUGIN.en.md) | UI plugin API and development workflow |
+| [NOTICE.md](NOTICE.md) | Feature scope, execution and data risks, licensing, third-party notices |
+
+<details>
+<summary>Upstream sync history</summary>
+
+- 2026-12-07: ZCode v4.2.0
+- 2026-12-07: ZCode v4.1.2
+- 2026-11-23: ZCode v4.0.0
+- 2026-11-12: ZCode v3.18.2
+- 2026-11-12: ZCode v3.18.1
+- 2026-11-11: ZCode v3.18.0
+- 2026-11-03: ZCode v3.17.2
+- 2026-10-30: ZCode v3.17.1
+- 2026-10-29: ZCode v3.17.0
+- 2026-10-19: ZCode v3.16.2
+- 2026-10-16: ZCode v3.16.1
+- 2026-10-16: ZCode v3.15.4
+- 2026-10-10: ZCode v3.15.1
+- 2026-09-23: ZCode v3.14.3
+
+</details>
+
+<p align="center">
+  Based on <a href="https://github.com/zai-org/ZCode">ZCode</a> v4.2.0 · <a href="LICENSE">Apache-2.0</a> · <a href="FORK.md">Fork notes</a>
+</p>
