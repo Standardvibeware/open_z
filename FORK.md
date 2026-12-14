@@ -4,6 +4,7 @@ This is a private fork of [zai-org/ZCode](https://github.com/zai-org/ZCode).
 
 - **Upstream:** https://github.com/zai-org/ZCode
 - **Baseline tag:** `fork-baseline` (upstream `v3.18.2`)
+- **Upstream sync:** merged upstream `v4.2.0` (`82a618d4`, 2026-12-14) on top of v3.18.2; root version `4.2.0`, CLI `0.18.4`
 - **License:** Apache-2.0 — see [LICENSE](LICENSE). This fork retains upstream's Apache-2.0 license and attribution. Modifications to the upstream codebase are recorded below.
 
 **This is a private fork; modifications are listed below.**
@@ -14,15 +15,15 @@ Removed `packages/web`, `packages/server`, `packages/web-share`, `packages/zcode
 
 ## Telemetry
 
-ARMS, OTLP export, deviceMid fingerprinting, OSS snapshot upload, and the associated funnels were deleted outright, not gated. The remaining references are inert shims (marked `FORK(open_z)`) and dead protocol types, queued for the cleanup pass. Verified gates: zero non-loopback connections from Electron, no Aliyun hosts in source, grep gates return zero runtime hits. The stock AppImage's `/etc/hosts` block remains as belt-and-suspenders for the unmodified binary.
+ARMS, OTLP export, deviceMid fingerprinting, OSS snapshot upload, and the associated funnels were deleted outright, not gated. The v4.2.0 merge re-applied the cull: upstream conversation-telemetry services/modules, ARMS/OTLP wiring, and telemetry-only tests were dropped again, and UI callers use the no-op telemetry shims. Verified gates: zero non-loopback connections from Electron, no Aliyun hosts in source, grep gates return zero runtime hits. The stock AppImage's `/etc/hosts` block remains as belt-and-suspenders for the unmodified binary.
 
 ## OpenRouter
 
-- Templates: `openrouter` (Anthropic Messages, base `https://openrouter.ai/api`, retained ID for saved instances), plus `openrouter-responses` (`openai-responses`, base `https://openrouter.ai/api/v1`) and `openrouter-chat` (`openai-chat-completions`, same base), in the documented Responses → Messages → Chat order. All three share the same curated 66-model list; model IDs are byte-identical to OpenRouter's catalog.
+- Templates: `openrouter` (Anthropic Messages, base `https://openrouter.ai/api`, retained ID for saved instances), plus `openrouter-responses` (`openai-responses`, base `https://openrouter.ai/api/v1`) and `openrouter-chat` (`openai-chat-completions`, same base), in the documented Responses → Messages → Chat order. All three share the same curated 71-model list (updated from upstream v4.2.0, including MiniMax-M4 and Gemini 4 additions); model IDs are byte-identical to OpenRouter's catalog.
 - Attribution headers (`X-OpenRouter-Title`, `X-OpenRouter-Categories`) are preserved on all traffic.
 - Live catalog sync: `packages/provider-node/src/openrouter-model-catalog.ts` fetches `https://openrouter.ai/api/v1/models` without auth, caches it under the provider runtime directory with a 24-hour TTL, and merges new IDs into the in-memory template membership (never into `zcode-builtin.json`). Live-only members are disabled by default.
 - Default provider: a fresh draft recommends the first model of a visible OpenRouter provider with a non-empty API key; nothing is written back to personal config and an existing selection is untouched.
-- Vendor posture: the fork removes the `xai` provider template and all `x-ai/…` curated members, per the standing no-xAI rule. Upstream sync will conflict on `config/provider/zcode-builtin.json`; resolve in favor of the fork's edits.
+- Vendor posture: the fork removes the excluded provider template and all excluded-vendor curated members/rules from every provider template (including OpenCode Go/Zen entries), per the standing no-xAI rule. Provider config revision is `54`, built by merging upstream v4.2.0's revision `53` catalog and then re-applying the fork's vendor filter and OpenRouter sibling templates; upstream sync will conflict on `config/provider/zcode-builtin.json`, resolve in favor of the fork's edits.
 - Built-in provider config refresh: remote CDN release downloads are disabled and the bundled `config/provider/zcode-builtin.json` is authoritative (old Active caches are overwritten from it). Upstream's CDN revision re-adds xAI entries and lacks the fork's OpenRouter templates, so refreshing it would undo this fork's provider changes.
 
 ## Plugins
