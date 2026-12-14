@@ -1,8 +1,10 @@
+import { isOpenRouterBaseUrl } from "@zcode/shared/openrouter-attribution";
 import {
   validateModelSelectionOptions,
   type ModelSelection,
   type ProviderRegistryView,
 } from "./registry.js";
+import type { Provider } from "./resolver.js";
 
 export type InitialModelSelectionResolution =
   | {
@@ -25,6 +27,13 @@ interface ModelSelectionCompletionView {
   }[];
 }
 
+function hasConfiguredOpenRouterKey(provider: Provider): boolean {
+  if (provider.config.visibility === "hidden") return false;
+  const access = provider.config.access;
+  if (access.type !== "api-key" || !access.apiKey?.trim()) return false;
+  return isOpenRouterBaseUrl(provider.config.api.baseUrl);
+}
+
 export function resolveInitialModelSelection(input: {
   readonly configuredDefault?: ModelSelection;
   readonly registry: ProviderRegistryView;
@@ -40,8 +49,13 @@ export function resolveInitialModelSelection(input: {
     }
   }
 
-  // 仅用于全新草稿的 Host 初始推荐；历史未绑定状态不能进入这个初始化分支。
-  for (const provider of input.registry.providers) {
+  // FORK(open_z)：存在可用 OpenRouter Key 时，全新草稿优先推荐 OpenRouter。
+  // 仅影响 Host 的初始推荐，不写入 Personal 默认值，也不改写已有选择。
+  const preferred = input.registry.providers.find(hasConfiguredOpenRouterKey);
+  const orderedProviders = preferred
+    ? [preferred, ...input.registry.providers.filter((provider) => provider !== preferred)]
+    : input.registry.providers;
+  for (const provider of orderedProviders) {
     if (provider.config.visibility === "hidden") continue;
     for (const model of provider.models) {
       const selection = completeNewModelSelection(input.registry, {

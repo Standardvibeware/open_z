@@ -2253,4 +2253,5 @@ exceptions:
     paths:
       - packages/provider-node/src/openrouter-model-catalog.ts
       - packages/provider-node/tests/openrouter-model-catalog.test.ts
-    reason: "Task 7 OpenRouter catalog — provider-node is an unmanaged upstream area. The new module is an I/O adapter (public /v1/models fetch, atomic cache, snapshot augmentation) and the test is package-level regression coverage; no new cross-module boundary is registered."
+      - packages/provider/tests/model-selection-config.test.ts
+    reason: "Tasks 7–8 OpenRouter catalog — provider-node and provider are unmanaged upstream areas. The new module is an I/O adapter (public /v1/models fetch, atomic cache, snapshot augmentation); both tests are package-level regression coverage; no new cross-module boundary is registered."
