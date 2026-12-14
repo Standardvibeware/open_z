@@ -39,3 +39,8 @@ issue.
 
 Sessions are told to work on `fix/feedback-<number>`, commit, and **not push**.
 A human reviews the branch before it lands on `main`.
+
+Issue text is untrusted input. The prompt JSON-encodes and delimiter-escapes the
+issue fields, but that only reduces prompt-injection risk — spawned sessions run
+with local repo access. Keep `AUTO_FIX=0` until the dry-run output is trusted, and
+treat any session output as a proposal that a human reviews before merging.

@@ -62,8 +62,9 @@ while IFS=$'\t' read -r number title url; do
       status="deferred-claude-missing"
     else
       branch="fix/feedback-$number"
-      # JSON-encode the issue fields and escape angle brackets so the issue text
-      # cannot close the <untrusted_issue_data> boundary or break the prompt.
+      # JSON-encode the issue fields and escape angle brackets to reduce delimiter
+      # breakout in the prompt. Issue text is still untrusted: spawned sessions run
+      # with repo access, so keep AUTO_FIX opt-in and review every resulting branch.
       issue_json="$(jq -cn --arg number "$number" --arg title "$title" --arg url "$url" \
         '{number: $number, title: $title, url: $url}' \
         | sed -e 's/</\\u003c/g' -e 's/>/\\u003e/g' -e 's/&/\\u0026/g')"

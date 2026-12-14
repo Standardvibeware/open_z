@@ -23,6 +23,7 @@ ARMS, OTLP export, deviceMid fingerprinting, OSS snapshot upload, and the associ
 - Live catalog sync: `packages/provider-node/src/openrouter-model-catalog.ts` fetches `https://openrouter.ai/api/v1/models` without auth, caches it under the provider runtime directory with a 24-hour TTL, and merges new IDs into the in-memory template membership (never into `zcode-builtin.json`). Live-only members are disabled by default.
 - Default provider: a fresh draft recommends the first model of a visible OpenRouter provider with a non-empty API key; nothing is written back to personal config and an existing selection is untouched.
 - Vendor posture: the fork removes the `xai` provider template and all `x-ai/…` curated members, per the standing no-xAI rule. Upstream sync will conflict on `config/provider/zcode-builtin.json`; resolve in favor of the fork's edits.
+- Built-in provider config refresh: remote CDN release downloads are disabled and the bundled `config/provider/zcode-builtin.json` is authoritative (old Active caches are overwritten from it). Upstream's CDN revision re-adds xAI entries and lacks the fork's OpenRouter templates, so refreshing it would undo this fork's provider changes.
 
 ## Plugins
 
