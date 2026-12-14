@@ -13,6 +13,8 @@
 
 ZCode is an AI coding workspace with desktop, browser, and terminal interfaces. This repository contains the clients, backend services, shared UI, and Agent CLI and runtime source code.
 
+> **open_z fork note:** This fork keeps only the desktop app (`packages/desktop`) and terminal CLI (`apps/zcode-cli`). The web client, HTTP/WebSocket server, web-share, and remote-control surfaces were removed; Web/server sections below are upstream documentation and do not apply to this fork. See [FORK.md](FORK.md) for modifications.
+
 ## Updates
 
 - **2026-11-12**: Updated to ZCode v3.18.2.
@@ -214,9 +216,6 @@ Open `http://127.0.0.1:3030` to validate the complete flow, with one backend ser
 | Directory                                            | Responsibility                                                                          |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `packages/desktop`                                   | Electron Main, Host, Renderer, and desktop packaging                                    |
-| `packages/web`                                       | Web client                                                                              |
-| `packages/server`                                    | HTTP / WebSocket services and remote connections                                        |
-| `packages/zcode-server-cli`                          | Standalone server startup and process management                                        |
 | `packages/ui`                                        | Shared React components, hooks, and Zustand state                                       |
 | `packages/services`                                  | Business services and persistence                                                       |
 | `packages/shared`, `packages/rpc`, `packages/client` | Shared protocols and types, RPC framework, and Agent client SDK                         |

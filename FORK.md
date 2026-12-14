@@ -10,7 +10,7 @@ This is a private fork of [zai-org/ZCode](https://github.com/zai-org/ZCode).
 
 ## Culled
 
-Removed `packages/web`, `packages/server`, `packages/web-share`, `packages/zcode-server-cli`, and the remote-control entry points. Desktop (`packages/desktop`) and the CLI (`apps/zcode-cli`) are the only surfaces that remain. Remote workspace support (SSH/WSL) is retained through vendored copies of the needed server helpers under `packages/desktop/src/{host,main}/fork/`. The README still describes the removed web/server commands; those sections are stale and pending the documentation sweep.
+Removed `packages/web`, `packages/server`, `packages/web-share`, `packages/zcode-server-cli`, and the remote-control entry points. Desktop (`packages/desktop`) and the CLI (`apps/zcode-cli`) are the only surfaces that remain. Remote workspace support (SSH/WSL) is retained through vendored copies of the needed server helpers under `packages/desktop/src/{host,main}/fork/`. Both READMEs carry a fork banner marking the remaining upstream web/server sections as not applicable; the wider documentation sweep is tracked in the cleanup checklist.
 
 ## Telemetry
 
@@ -103,8 +103,8 @@ Desktop changes are verified by four gates, in order of increasing cost:
 
 1. `pnpm typecheck` and `pnpm lint`.
 2. Production desktop build: `pnpm --filter @zcode/desktop build:no-runtime-assets` (about 2 minutes).
-3. Isolated dev boot plus the renderer-load check: `tools` under `.superpowers/sdd/2026-11-22-open-z-fork/tools/dev-boot-isolated.sh` and `renderer-load-check.mjs` (about 2 minutes).
-4. The wdio e2e smoke spec on Xvfb. After a reboot, copy the chromedriver binary from the downloaded version directory into the exact-version path the launcher expects.
+3. Isolated dev boot plus the renderer-load check: `tools/dev-boot-isolated.sh` and `tools/renderer-load-check.mjs` (about 2 minutes).
+4. The wdio e2e smoke spec on Xvfb: `cd packages/desktop && xvfb-run -a -s "-screen 0 1600x1000x24" pnpm test:e2e:serial -- --spec test/e2e/infrastructure/smoke/smoke.test.ts`. After a reboot, copy the downloaded chromedriver into the exact-version path: `mkdir -p /tmp/chromedriver/linux-152.0.7977.130/chromedriver-linux64 && cp /tmp/chromedriver/linux-152.0.7977.82/chromedriver-linux64/chromedriver /tmp/chromedriver/linux-152.0.7977.130/chromedriver-linux64/chromedriver`. Retry once on a `toBeDisplayed` timeout.
 
 Telemetry grep gates (zero non-comment hits for runtime identifiers), the CLI build (`pnpm --filter @zcode/cli build`), and the OpenRouter end-to-end turn are additional gates for the full verification task.
 

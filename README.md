@@ -13,6 +13,8 @@
 
 ZCode 是 AI 编程工作台，提供桌面应用、浏览器界面和终端 Agent。本仓库包含客户端、后端服务、共享 UI，以及 Agent CLI 与运行时源码。
 
+> **open_z fork 说明：** 本分支只保留桌面应用（`packages/desktop`）与终端 CLI（`apps/zcode-cli`）。Web 客户端、HTTP/WebSocket 服务端、web-share 与远程控制入口已移除；下文中的 Web / 服务端章节属于上游文档，不适用于本分支。修改记录见 [FORK.md](FORK.md)。
+
 ## 更新
 
 - **2026-11-12**：更新至 ZCode v3.18.2 版本。
@@ -224,9 +226,6 @@ node dist/zcode/debug/zcode/bin/zcode.mjs --web \
 | 目录                                                 | 职责                                       |
 | ---------------------------------------------------- | ------------------------------------------ |
 | `packages/desktop`                                   | Electron Main、Host、Renderer 与桌面打包   |
-| `packages/web`                                       | Web 客户端                                 |
-| `packages/server`                                    | HTTP / WebSocket 服务与远程连接            |
-| `packages/zcode-server-cli`                          | 独立 Server 启动与进程管理                 |
 | `packages/ui`                                        | 共享 React 组件、hooks 与 Zustand 状态     |
 | `packages/services`                                  | 业务服务与持久化                           |
 | `packages/shared`、`packages/rpc`、`packages/client` | 共享协议和类型、RPC 框架、Agent 客户端 SDK |
