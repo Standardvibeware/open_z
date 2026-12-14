@@ -2248,3 +2248,9 @@ exceptions:
       - apps/zcode-cli/packages/adapters/src/mcp/telemetry.ts
       - apps/zcode-cli/packages/adapters/src/mcp/resource-telemetry.ts
     reason: "Task 4 telemetry cull (62616bb6) — files that commit created or rewrote: inert no-op shims standing in for deleted telemetry modules, plus non-telemetry pieces split out of, or left inside, the files the cull deleted or slimmed (resource-manager roles, onboarding record, database-startup relay, E2E transport seam, MCP process tracking). They sit in areas upstream leaves unmanaged (shared, ui, desktop, zcode-cli); registering each as a managed module would impose module artifacts on trivial shims. The shims are FORK-marked for removal together with their call sites in a later pass."
+  - id: task7-openrouter-catalog
+    rule: unmanaged-new-file
+    paths:
+      - packages/provider-node/src/openrouter-model-catalog.ts
+      - packages/provider-node/tests/openrouter-model-catalog.test.ts
+    reason: "Task 7 OpenRouter catalog — provider-node is an unmanaged upstream area. The new module is an I/O adapter (public /v1/models fetch, atomic cache, snapshot augmentation) and the test is package-level regression coverage; no new cross-module boundary is registered."

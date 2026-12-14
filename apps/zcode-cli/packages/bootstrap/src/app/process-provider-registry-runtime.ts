@@ -15,6 +15,7 @@ import {
   NodeModelSelectionConfigRepository,
   NodeProviderRegistryRuntime,
   resolveNodeProviderRuntimePaths,
+  resolveOpenRouterCatalogCachePath,
   downloadZCodeBuiltinRelease,
   resolveZCodeBuiltinClientPlatform,
   ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE_ENV,
@@ -61,6 +62,9 @@ export async function startProcessProviderRegistryRuntime(
     : undefined;
   const runtime = new NodeProviderRegistryRuntime({
     ...paths,
+    openRouterCatalogCacheFilePath: resolveOpenRouterCatalogCachePath(
+      dirname(paths.personalFilePath),
+    ),
     ...(bundledFile
       ? {
           zcodeBuiltinFilePath: bundledFile,

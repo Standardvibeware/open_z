@@ -2,6 +2,7 @@ import { join } from "node:path";
 import {
   NodeProviderConfigRuntime,
   PERSONAL_PROVIDER_CONFIG_FILE_NAME,
+  resolveOpenRouterCatalogCachePath,
   type PersonalProviderConfigRecoveryEvent,
   type NodeProviderConfigRuntimeOptions,
 } from "@zcode/provider-node";
@@ -21,6 +22,7 @@ export interface ProviderConfigRuntimeOptions {
   readonly personalPollingIntervalMs?: number | false;
   readonly readLegacyProviders?: () => Promise<readonly ModelProviderConfig[]>;
   readonly watch?: boolean;
+  readonly openRouterCatalogCacheFilePath?: string;
 }
 
 /**
@@ -44,6 +46,9 @@ export class ProviderConfigRuntime {
         options.personalFilePath ?? join(getAppConfigDir(), PERSONAL_PROVIDER_CONFIG_FILE_NAME),
       personalPollingIntervalMs: options.personalPollingIntervalMs,
       watch: options.watch,
+      openRouterCatalogCacheFilePath:
+        options.openRouterCatalogCacheFilePath ??
+        resolveOpenRouterCatalogCachePath(getAppConfigDir()),
       ...(options.readLegacyProviders
         ? {
             importLegacy: async () =>

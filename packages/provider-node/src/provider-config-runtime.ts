@@ -17,6 +17,7 @@ import {
   NodePersonalProviderConfigRepository,
   type PersonalProviderConfigRecoveryEvent,
 } from "./personal-provider-config-repository.js";
+import { OpenRouterCatalogAugmentingSource } from "./openrouter-model-catalog.js";
 
 export interface NodeProviderConfigRuntimeOptions {
   readonly zcodeBuiltinFilePath: string;
@@ -35,6 +36,10 @@ export interface NodeProviderConfigRuntimeOptions {
     zcodeBuiltin: ProviderConfigLayerSnapshot,
   ) => Promise<ProviderConfigLayerUpdate | null>;
   readonly watch?: boolean;
+  /** FORK(open_z)：提供路径即在 Built-in 读取边界并入 OpenRouter 实时目录缓存。 */
+  readonly openRouterCatalogCacheFilePath?: string;
+  readonly openRouterCatalogFetch?: typeof globalThis.fetch;
+  readonly onOpenRouterCatalogRefreshError?: (error: unknown) => void;
 }
 
 /** 组装一个 Node.js 进程内共享的 ZCode Built-in/Personal Config 运行边界。 */
@@ -83,8 +88,19 @@ export class NodeProviderConfigRuntime {
           }
         : {}),
     });
+    const builtinConfigSource = options.openRouterCatalogCacheFilePath
+      ? new OpenRouterCatalogAugmentingSource(this.#zcodeBuiltinSource, {
+          cacheFilePath: options.openRouterCatalogCacheFilePath,
+          ...(options.openRouterCatalogFetch
+            ? { fetch: options.openRouterCatalogFetch }
+            : {}),
+          ...(options.onOpenRouterCatalogRefreshError
+            ? { onRefreshError: options.onOpenRouterCatalogRefreshError }
+            : {}),
+        })
+      : this.#zcodeBuiltinSource;
     this.configService = new ProviderConfigService({
-      zcodeBuiltinSource: this.#zcodeBuiltinSource,
+      zcodeBuiltinSource: builtinConfigSource,
       personalRepository: this.#personalRepository,
     });
   }

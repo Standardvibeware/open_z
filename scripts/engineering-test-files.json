@@ -156,6 +156,7 @@
   "packages/desktop/test/windowsInstallerNshSmoke.test.ts",
   "packages/desktop/test/windowsInstallerPreserveFiles.test.ts",
   "packages/plugin-api/test/version.test.ts",
+  "packages/provider-node/tests/openrouter-model-catalog.test.ts",
   "packages/desktop/test/credential-keyring-assets.test.ts",
   "packages/desktop/test/stdioTapCredentialRedaction.test.ts"
 ]
