@@ -8,6 +8,7 @@ export interface ConversationPromptTelemetrySeed {
   extraDetail?: Record<string, unknown>;
   sendClickId?: string;
   queueConfirmed?: boolean;
+  localTtft?: unknown;
 }
 
 export type ConversationSendAckSettlement =
@@ -19,6 +20,48 @@ export function resolveSendAckSettlement(
   _ack: unknown,
 ): ConversationSendAckSettlement | null {
   return null;
+}
+
+export function resolveConversationRewindTarget(
+  _window: unknown,
+  _rowId: unknown,
+): { targetMessageId?: string } {
+  return {};
+}
+
+export function buildConversationRewindTelemetryEvent(_input: unknown): {
+  elementName: string;
+  eventRegion: string;
+  eventType: string;
+  eventExtraDetail: Record<string, string>;
+} {
+  return { elementName: "conversation_rewind", eventRegion: "app", eventType: "ck", eventExtraDetail: {} };
+}
+
+export function buildPermissionPromptResultTelemetryEvent(_input: unknown): {
+  elementName: string;
+  eventRegion: string;
+  eventType: string;
+  eventExtraDetail: Record<string, string>;
+} {
+  return {
+    elementName: "permission_prompt_result",
+    eventRegion: "app",
+    eventType: "result",
+    eventExtraDetail: {},
+  };
+}
+
+export function createPermissionPromptShownClock(): {
+  markShown(interactionId: string, shownAt: number): void;
+  claimReport(interactionId: string, ackStatus: string): { report: boolean; shownAt: number };
+} {
+  return {
+    markShown(_interactionId: string, _shownAt: number) {},
+    claimReport(_interactionId: string, _ackStatus: string) {
+      return { report: false, shownAt: 0 };
+    },
+  };
 }
 
 export class ConversationTelemetrySupervisor {
@@ -40,6 +83,9 @@ export class ConversationTelemetrySupervisor {
   recordComposerFocus(..._args: unknown[]): void {}
   recordComposerFocusClick(..._args: unknown[]): void {}
   reportVisibleChatError(..._args: unknown[]): void {}
+  noteInterruptIntent(..._args: unknown[]): () => void {
+    return () => {};
+  }
   attachForeground(..._args: unknown[]): void {}
   dispose(): void {}
 }

@@ -33,6 +33,7 @@ export function createDesktopPlatform(options: {
     createLocalMediaPreviewUrl: buildLocalMediaPreviewUrl,
     isLocalDevelopmentRuntime: options.isLocalDevelopmentRuntime,
     selectDirectory: () => window.zcode.selectDirectory(),
+    updateDataBaseDir: (dataBaseDir) => window.zcode.updateDataBaseDir(dataBaseDir),
     selectDirectories: () => window.zcode.selectDirectories(),
     selectFile: () => window.zcode.selectFile(),
     selectFiles: () => window.zcode.selectFiles?.() ?? Promise.resolve([]),
@@ -155,6 +156,7 @@ export function createDesktopPlatform(options: {
       return window.zcode.onOpenWorkspace?.(handler) ?? (() => {});
     },
     onOpenWorkspacePath: (handler) => window.zcode.onOpenWorkspacePath?.(handler) ?? (() => {}),
+    onOpenAttachmentPaths: (handler) => window.zcode.onOpenAttachmentPaths?.(handler) ?? (() => {}),
     onOpenFeedbackDialog: (handler) => window.zcode.onOpenFeedbackDialog?.(handler) ?? (() => {}),
     onOpenTicketsPanel: (handler) => window.zcode.onOpenTicketsPanel?.(handler) ?? (() => {}),
     onWindowFullscreenChanged: (handler) => window.zcode.onWindowFullscreenChanged(handler),
@@ -194,6 +196,11 @@ export function createDesktopPlatform(options: {
     getZCodeStdioTapDevState: () =>
       window.zcode.getZCodeStdioTapDevState?.() ??
       Promise.resolve({ enabled: false, visible: false, logDir: "", statePath: "" }),
+    executePreinstalledToolsCommand: (command) =>
+      window.zcode.executePreinstalledToolsCommand!(command),
+    getPreinstalledToolsState: () => window.zcode.getPreinstalledToolsState!(),
+    onPreinstalledToolsState: (callback) =>
+      window.zcode.onPreinstalledToolsState?.(callback) ?? (() => {}),
     onSettingsChanged: (callback) => window.zcode.onSettingsChanged?.(callback) ?? (() => {}),
     onApplicationLocaleChanged: (callback) =>
       window.zcode.onApplicationLocaleChanged?.(callback) ?? (() => {}),
@@ -212,9 +219,12 @@ export function createDesktopPlatform(options: {
       window.zcode.openInEditor(editorId, path, editorOptions),
     executeDesktopCommand: (command) => window.zcode.executeDesktopCommand(command),
     setApplicationLocale: (locale) => window.zcode.setApplicationLocale(locale),
+    setReplyLanguage: (language) => window.zcode.setReplyLanguage(language),
     getSystemLocale: () =>
       window.zcode.getSystemLocale?.() ??
       Promise.resolve(resolveLocaleFromLanguageTag(navigator.language)),
+    getSystemLanguageTag: () =>
+      window.zcode.getSystemLanguageTag?.() ?? Promise.resolve(navigator.language || null),
     setTitleBarTheme: (theme) => window.zcode.setTitleBarTheme(theme),
   };
 }

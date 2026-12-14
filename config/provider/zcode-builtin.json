@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 45,
+  "revision": 54,
   "config": {
     "providerConfigRules": {
       "templateRules": [
@@ -19,7 +19,11 @@
               "type": "anthropic-messages",
               "baseUrl": "https://api.z.ai/api/anthropic"
             },
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "logo": {
               "type": "builtin",
               "key": "zai"
@@ -42,6 +46,7 @@
               "baseUrl": "https://api.z.ai/api/paas/v4"
             },
             "builtinModelIds": [
+              "GLM-5.4",
               "GLM-5.3",
               "GLM-5.3-Flash",
               "glm-5.3-flashx",
@@ -89,7 +94,11 @@
               "type": "anthropic-messages",
               "baseUrl": "https://open.bigmodel.cn/api/anthropic"
             },
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "logo": {
               "type": "builtin",
               "key": "bigmodel"
@@ -112,6 +121,7 @@
               "baseUrl": "https://open.bigmodel.cn/api/paas/v4"
             },
             "builtinModelIds": [
+              "GLM-5.4",
               "GLM-5.3",
               "GLM-5.3-Flash",
               "GLM-5V-Turbo",
@@ -248,6 +258,7 @@
               "baseUrl": "https://api.minimaxi.com/anthropic"
             },
             "builtinModelIds": [
+              "MiniMax-M4",
               "MiniMax-M3.1-Flash",
               "MiniMax-M3",
               "MiniMax-M2.7",
@@ -276,7 +287,11 @@
               "type": "anthropic-messages",
               "baseUrl": "https://api.minimax.cn/anthropic"
             },
-            "builtinModelIds": ["MiniMax-M3.1-Flash", "MiniMax-M3.1-Flash-Preview"],
+            "builtinModelIds": [
+              "MiniMax-M4",
+              "MiniMax-M3.1-Flash",
+              "MiniMax-M3.1-Flash-Preview"
+            ],
             "logo": {
               "type": "builtin",
               "key": "minimax"
@@ -298,7 +313,10 @@
               "type": "anthropic-messages",
               "baseUrl": "https://api.deepseek.com/anthropic"
             },
-            "builtinModelIds": ["deepseek-flash", "deepseek-v4-pro"],
+            "builtinModelIds": [
+              "deepseek-flash",
+              "deepseek-v4-pro"
+            ],
             "logo": {
               "type": "builtin",
               "key": "deepseek"
@@ -393,7 +411,9 @@
               "type": "openai-chat-completions",
               "baseUrl": "https://coding.dashscope.aliyuncs.com/v1"
             },
-            "builtinModelIds": ["qwen3.7-plus"],
+            "builtinModelIds": [
+              "qwen3.7-plus"
+            ],
             "logo": {
               "type": "builtin",
               "key": "alibaba-model-studio"
@@ -415,7 +435,10 @@
               "type": "openai-chat-completions",
               "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
             },
-            "builtinModelIds": ["qwen3.8-max", "qwen3.8-flash"],
+            "builtinModelIds": [
+              "qwen3.8-max",
+              "qwen3.8-flash"
+            ],
             "logo": {
               "type": "builtin",
               "key": "alibaba-model-studio"
@@ -437,7 +460,12 @@
               "type": "anthropic-messages",
               "baseUrl": "https://api.xiaomimimo.com/anthropic"
             },
-            "builtinModelIds": ["mimo-v2.6-pro", "mimo-v2.6-flash", "mimo-v2.5-pro", "mimo-v2.5"],
+            "builtinModelIds": [
+              "mimo-v2.6-pro",
+              "mimo-v2.6-flash",
+              "mimo-v2.5-pro",
+              "mimo-v2.5"
+            ],
             "logo": {
               "type": "builtin",
               "key": "xiaomi-mimo"
@@ -459,7 +487,10 @@
               "type": "anthropic-messages",
               "baseUrl": "https://token-plan-cn.xiaomimimo.com/anthropic"
             },
-            "builtinModelIds": ["mimo-v2.6-pro", "mimo-v2.6-flash"],
+            "builtinModelIds": [
+              "mimo-v2.6-pro",
+              "mimo-v2.6-flash"
+            ],
             "logo": {
               "type": "builtin",
               "key": "xiaomi-mimo"
@@ -481,7 +512,23 @@
               "type": "openai-chat-completions",
               "baseUrl": "https://tokenhub.tencentmaas.com/v1"
             },
-            "builtinModelIds": ["hy3", "hy4-preview"],
+            "builtinModelIds": [
+              "hy3",
+              "minimax-m4",
+              "minimax-m3.1-flash",
+              "glm-5.4",
+              "glm-5.3",
+              "glm-5.3-flash",
+              "glm-5.3-flashx",
+              "kimi-k3.1-pro",
+              "kimi-k3.1-pro-highspeed",
+              "kimi-k3",
+              "deepseek-v4.1-flash",
+              "deepseek-v4-pro",
+              "mimo-v2.6-pro",
+              "mimo-v2.6-flash",
+              "step-5"
+            ],
             "logo": {
               "type": "builtin",
               "key": "tencent-cloud"
@@ -503,7 +550,22 @@
               "type": "openai-chat-completions",
               "baseUrl": "https://tokenhub-intl.tencentmaas.com/v1"
             },
-            "builtinModelIds": ["hy3", "hy4-preview"],
+            "builtinModelIds": [
+              "hy3",
+              "minimax-m3.1-flash",
+              "glm-5.4",
+              "glm-5.3",
+              "glm-5.3-flash",
+              "glm-5.3-flashx",
+              "kimi-k3.1-pro",
+              "kimi-k3.1-pro-highspeed",
+              "kimi-k3",
+              "deepseek-v4.1-flash",
+              "deepseek-v4-pro",
+              "mimo-v2.6-pro",
+              "mimo-v2.6-flash",
+              "step-5-preview"
+            ],
             "logo": {
               "type": "builtin",
               "key": "tencent-cloud"
@@ -552,7 +614,10 @@
               "type": "anthropic-messages",
               "baseUrl": "https://ark.cn-beijing.volces.com/api/coding"
             },
-            "builtinModelIds": ["doubao-seed-2.1-pro", "doubao-seed-2.1-lite"],
+            "builtinModelIds": [
+              "doubao-seed-2.1-pro",
+              "doubao-seed-2.1-lite"
+            ],
             "logo": {
               "type": "builtin",
               "key": "volcengine"
@@ -574,7 +639,10 @@
               "type": "anthropic-messages",
               "baseUrl": "https://ark.cn-beijing.volces.com/api/plan"
             },
-            "builtinModelIds": ["doubao-seed-2.1-pro", "doubao-seed-2.1-lite"],
+            "builtinModelIds": [
+              "doubao-seed-2.1-pro",
+              "doubao-seed-2.1-lite"
+            ],
             "logo": {
               "type": "builtin",
               "key": "volcengine"
@@ -596,7 +664,10 @@
               "type": "anthropic-messages",
               "baseUrl": "https://api.stepfun.com"
             },
-            "builtinModelIds": ["step-5-preview", "step-3.7-flash"],
+            "builtinModelIds": [
+              "step-5-preview",
+              "step-3.7-flash"
+            ],
             "logo": {
               "type": "builtin",
               "key": "stepfun"
@@ -618,7 +689,10 @@
               "type": "anthropic-messages",
               "baseUrl": "https://api.stepfun.com/step_plan"
             },
-            "builtinModelIds": ["step-5-preview", "step-3.7-flash"],
+            "builtinModelIds": [
+              "step-5-preview",
+              "step-3.7-flash"
+            ],
             "logo": {
               "type": "builtin",
               "key": "stepfun"
@@ -693,6 +767,33 @@
           }
         },
         {
+          "templateId": "google",
+          "templateNameMap": {
+            "zh-CN": "Google Gemini",
+            "en-US": "Google Gemini"
+          },
+          "config": {
+            "access": {
+              "type": "api-key",
+              "apiKeyManagementUrl": "https://aistudio.google.com/apikey"
+            },
+            "api": {
+              "type": "google-interactions",
+              "baseUrl": "https://generativelanguage.googleapis.com/v1beta"
+            },
+            "builtinModelIds": [
+              "gemini-4-carbon",
+              "gemini-4-neon",
+              "gemini-4-hydrogen",
+              "gemini-4-argon"
+            ],
+            "logo": {
+              "type": "builtin",
+              "key": "google"
+            }
+          }
+        },
+        {
           "templateId": "siliconflow-cn",
           "templateNameMap": {
             "zh-CN": "硅基流动 API（中国）",
@@ -734,6 +835,7 @@
               "baseUrl": "https://openrouter.ai/api/v1"
             },
             "builtinModelIds": [
+              "minimax/minimax-m4",
               "minimax/minimax-m3.1-flash",
               "moonshotai/kimi-k3.1-pro",
               "anthropic/claude-fable-5.1",
@@ -799,7 +901,11 @@
               "qwen/qwen3-vl-flash",
               "minimax/minimax-m2.7",
               "minimax/minimax-m2.5",
-              "xiaomi/mimo-v2.5"
+              "xiaomi/mimo-v2.5",
+              "google/gemini-4-carbon",
+              "google/gemini-4-neon",
+              "google/gemini-4-hydrogen",
+              "google/gemini-4-argon"
             ],
             "logo": {
               "type": "builtin",
@@ -823,6 +929,7 @@
               "baseUrl": "https://openrouter.ai/api"
             },
             "builtinModelIds": [
+              "minimax/minimax-m4",
               "minimax/minimax-m3.1-flash",
               "moonshotai/kimi-k3.1-pro",
               "anthropic/claude-fable-5.1",
@@ -888,7 +995,11 @@
               "qwen/qwen3-vl-flash",
               "minimax/minimax-m2.7",
               "minimax/minimax-m2.5",
-              "xiaomi/mimo-v2.5"
+              "xiaomi/mimo-v2.5",
+              "google/gemini-4-carbon",
+              "google/gemini-4-neon",
+              "google/gemini-4-hydrogen",
+              "google/gemini-4-argon"
             ],
             "logo": {
               "type": "builtin",
@@ -912,6 +1023,7 @@
               "baseUrl": "https://openrouter.ai/api/v1"
             },
             "builtinModelIds": [
+              "minimax/minimax-m4",
               "minimax/minimax-m3.1-flash",
               "moonshotai/kimi-k3.1-pro",
               "anthropic/claude-fable-5.1",
@@ -977,7 +1089,11 @@
               "qwen/qwen3-vl-flash",
               "minimax/minimax-m2.7",
               "minimax/minimax-m2.5",
-              "xiaomi/mimo-v2.5"
+              "xiaomi/mimo-v2.5",
+              "google/gemini-4-carbon",
+              "google/gemini-4-neon",
+              "google/gemini-4-hydrogen",
+              "google/gemini-4-argon"
             ],
             "logo": {
               "type": "builtin",
@@ -1000,7 +1116,10 @@
               "type": "openai-responses",
               "baseUrl": "https://opencode.ai/zen/go/v1"
             },
-            "builtinModelIds": ["gpt-6-luna", "grok-4.7", "gpt-5.6-luna", "grok-4.6"],
+            "builtinModelIds": [
+              "gpt-6-luna",
+              "gpt-5.6-luna"
+            ],
             "logo": {
               "type": "builtin",
               "key": "opencode"
@@ -1023,6 +1142,8 @@
               "baseUrl": "https://opencode.ai/zen/go/v1"
             },
             "builtinModelIds": [
+              "minimax-m4",
+              "minimax-m3.1-flash",
               "minimax-m3",
               "qwen3.8-max",
               "qwen3.8-flash",
@@ -1082,6 +1203,30 @@
           }
         },
         {
+          "templateId": "opencode-go-google",
+          "templateNameMap": {
+            "zh-CN": "OpenCode Go (Google)",
+            "en-US": "OpenCode Go (Google)"
+          },
+          "config": {
+            "access": {
+              "type": "api-key",
+              "apiKeyManagementUrl": "https://opencode.ai/auth"
+            },
+            "api": {
+              "type": "google-generative-ai",
+              "baseUrl": "https://opencode.ai/inference/go/google/v1beta"
+            },
+            "builtinModelIds": [
+              "gemini-4-argon"
+            ],
+            "logo": {
+              "type": "builtin",
+              "key": "opencode"
+            }
+          }
+        },
+        {
           "templateId": "opencode-zen-responses",
           "templateNameMap": {
             "zh-CN": "OpenCode Zen (Responses)",
@@ -1100,7 +1245,6 @@
               "gpt-6-astra",
               "gpt-6.1-sol",
               "gpt-6-luna",
-              "grok-4.7",
               "gpt-5.6-sol",
               "gpt-5.6-terra",
               "gpt-5.6-luna",
@@ -1199,6 +1343,33 @@
               "key": "opencode"
             }
           }
+        },
+        {
+          "templateId": "opencode-zen-google",
+          "templateNameMap": {
+            "zh-CN": "OpenCode Zen (Google)",
+            "en-US": "OpenCode Zen (Google)"
+          },
+          "config": {
+            "access": {
+              "type": "api-key",
+              "apiKeyManagementUrl": "https://opencode.ai/auth"
+            },
+            "api": {
+              "type": "google-generative-ai",
+              "baseUrl": "https://opencode.ai/inference/google/v1beta"
+            },
+            "builtinModelIds": [
+              "gemini-4-carbon",
+              "gemini-4-neon",
+              "gemini-4-hydrogen",
+              "gemini-4-argon"
+            ],
+            "logo": {
+              "type": "builtin",
+              "key": "opencode"
+            }
+          }
         }
       ],
       "providerRules": [
@@ -1207,7 +1378,11 @@
           "providerName": "Z.AI Individual Coding Plan",
           "config": {
             "group": "zai-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "access": {
               "type": "zhipu-account",
               "mode": "individual-coding-plan",
@@ -1228,7 +1403,11 @@
           "providerName": "Z.AI Team Coding Plan",
           "config": {
             "group": "zai-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "access": {
               "type": "zhipu-account",
               "mode": "team-coding-plan",
@@ -1249,7 +1428,12 @@
           "providerName": "Start Plan",
           "config": {
             "group": "zai-family",
-            "builtinModelIds": ["GLM-5.3-Flash", "GLM-5.2", "GLM-5-Turbo"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3-Flash",
+              "GLM-5.2",
+              "GLM-5-Turbo"
+            ],
             "access": {
               "type": "zhipu-account",
               "mode": "start-plan",
@@ -1270,7 +1454,11 @@
           "providerName": "BigModel Individual Coding Plan",
           "config": {
             "group": "bigmodel-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "access": {
               "type": "zhipu-account",
               "mode": "individual-coding-plan",
@@ -1291,7 +1479,11 @@
           "providerName": "BigModel Team Coding Plan",
           "config": {
             "group": "bigmodel-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "access": {
               "type": "zhipu-account",
               "mode": "team-coding-plan",
@@ -1312,7 +1504,12 @@
           "providerName": "Start Plan",
           "config": {
             "group": "bigmodel-family",
-            "builtinModelIds": ["GLM-5.3-Flash", "GLM-5.2", "GLM-5-Turbo"],
+            "builtinModelIds": [
+              "GLM-5.4",
+              "GLM-5.3-Flash",
+              "GLM-5.2",
+              "GLM-5-Turbo"
+            ],
             "access": {
               "type": "zhipu-account",
               "mode": "start-plan",
@@ -1333,7 +1530,10 @@
           "providerName": "Z.AI Idle plan",
           "config": {
             "group": "zai-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "visibility": "hidden",
             "access": {
               "type": "zhipu-account",
@@ -1355,7 +1555,10 @@
           "providerName": "BigModel Idle plan",
           "config": {
             "group": "bigmodel-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "visibility": "hidden",
             "access": {
               "type": "zhipu-account",
@@ -1377,7 +1580,10 @@
           "providerName": "Z.AI Highspeed card",
           "config": {
             "group": "zai-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "visibility": "hidden",
             "access": {
               "type": "zhipu-account",
@@ -1399,7 +1605,10 @@
           "providerName": "BigModel Highspeed card",
           "config": {
             "group": "bigmodel-family",
-            "builtinModelIds": ["GLM-5.3", "GLM-5.3-Flash"],
+            "builtinModelIds": [
+              "GLM-5.3",
+              "GLM-5.3-Flash"
+            ],
             "visibility": "hidden",
             "access": {
               "type": "zhipu-account",
@@ -1447,25 +1656,57 @@
                 "max": 128000
               },
               "reasoningLevel": {
-                "values": ["disabled", "enabled"],
+                "values": [
+                  "disabled",
+                  "enabled"
+                ],
                 "map": "{}"
               }
             }
           }
         },
         {
-          "modelMatch": ".*glm-5.*",
+          "modelMatch": "(?:.*/)?glm[^/]*",
+          "config": {
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsPdf": true
+              }
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ]
+              },
+              "maxOutputTokens": {
+                "max": 128000
+              }
+            }
+          }
+        },
+        {
+          "modelMatch": "(?:.*/)?glm-5(?:-[0-9]{6,8})?",
           "config": {
             "properties": {
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 64000
@@ -1480,12 +1721,17 @@
               "contextWindow": 1000000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "high", "max"]
+                "values": [
+                  "disabled",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 128000
@@ -1500,12 +1746,16 @@
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 64000
@@ -1520,12 +1770,17 @@
               "contextWindow": 1000000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"]
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 128000
@@ -1546,18 +1801,38 @@
           }
         },
         {
+          "modelMatch": ".*glm-5\\.3",
+          "config": {
+            "properties": {
+              "contextWindow": 500000
+            }
+          }
+        },
+        {
+          "modelMatch": ".*glm-5\\.4.*",
+          "config": {
+            "properties": {
+              "contextWindow": 500000
+            }
+          }
+        },
+        {
           "modelMatch": ".*glm-5\\.1.*",
           "config": {
             "properties": {
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 64000
@@ -1572,12 +1847,16 @@
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 64000
@@ -1592,12 +1871,16 @@
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": true
+                "supportsVideo": true,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -1612,12 +1895,16 @@
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -1632,12 +1919,16 @@
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -1652,12 +1943,16 @@
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -1672,12 +1967,16 @@
               "contextWindow": 200000,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -1692,12 +1991,16 @@
               "contextWindow": 131072,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 98304
@@ -1712,12 +2015,16 @@
               "contextWindow": 131072,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 98304
@@ -1732,7 +2039,8 @@
               "contextWindow": 131072,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
@@ -1749,7 +2057,8 @@
               "contextWindow": 131072,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
@@ -1766,7 +2075,8 @@
               "contextWindow": 131072,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
@@ -1783,12 +2093,19 @@
               "contextWindow": 65536,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "maxOutputTokens": {
                 "max": 32768
+              },
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               }
             }
           }
@@ -1800,7 +2117,8 @@
               "contextWindow": 65536,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
@@ -1817,12 +2135,19 @@
               "contextWindow": 131072,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "maxOutputTokens": {
                 "max": 16384
+              },
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               }
             }
           }
@@ -1834,12 +2159,19 @@
               "contextWindow": 131072,
               "inputFormat": {
                 "supportsImage": false,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "maxOutputTokens": {
                 "max": 16384
+              },
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               }
             }
           }
@@ -1851,12 +2183,19 @@
               "contextWindow": 16384,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": false
+                "supportsVideo": false,
+                "supportsPdf": false
               }
             },
             "optionSpecs": {
               "maxOutputTokens": {
                 "max": 1024
+              },
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               }
             }
           }
@@ -1927,7 +2266,14 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh", "max"]
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ]
               }
             }
           }
@@ -1947,7 +2293,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh"]
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
               }
             }
           }
@@ -1967,7 +2318,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"]
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ]
               }
             }
           }
@@ -1987,7 +2344,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh"]
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
               }
             }
           }
@@ -2007,7 +2370,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["medium", "high", "xhigh"]
+                "values": [
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
               }
             }
           }
@@ -2027,7 +2394,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh"]
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
               }
             }
           }
@@ -2047,7 +2420,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh"]
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
               }
             }
           }
@@ -2066,7 +2445,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"]
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ]
               }
             }
           }
@@ -2105,57 +2490,56 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"]
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ]
               }
             }
           }
         },
         {
-          "modelMatch": ".*grok-4\\.6.*",
+          "modelMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon).*",
           "config": {
             "properties": {
-              "contextWindow": 500000,
+              "contextWindow": 1048576,
               "inputFormat": {
                 "supportsImage": true,
-                "supportsVideo": false,
-                "supportsAudio": false,
-                "supportsPdf": false
+                "supportsVideo": true,
+                "supportsAudio": true,
+                "supportsPdf": true
               },
               "supportsJsonSchemaOutput": true
             },
             "optionSpecs": {
+              "maxOutputTokens": {
+                "max": 65536
+              },
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh"]
+                "values": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
               }
             }
           }
         },
         {
-          "modelMatch": ".*grok-build-0\\.1.*",
+          "modelMatch": ".*gemini-4-(?:neon|hydrogen).*",
           "config": {
-            "properties": {
-              "contextWindow": 256000,
-              "inputFormat": {
-                "supportsImage": true,
-                "supportsVideo": false,
-                "supportsAudio": false,
-                "supportsPdf": false
-              },
-              "supportsJsonSchemaOutput": true
-            }
-          }
-        },
-        {
-          "modelMatch": ".*grok-4\\.3.*",
-          "config": {
-            "properties": {
-              "inputFormat": {
-                "supportsImage": true,
-                "supportsVideo": false,
-                "supportsAudio": false,
-                "supportsPdf": false
-              },
-              "supportsJsonSchemaOutput": true
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
+              }
             }
           }
         },
@@ -2171,7 +2555,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"]
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2191,7 +2579,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"]
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2211,7 +2603,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"]
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2231,7 +2627,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"]
+                "values": [
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 98304
@@ -2251,7 +2649,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 98304
@@ -2271,7 +2672,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 98304
@@ -2528,7 +2932,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "low", "high", "max"]
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 384000
@@ -2548,7 +2957,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "low", "high", "max"]
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 384000
@@ -2568,7 +2982,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "low", "high", "max"]
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 384000
@@ -2588,7 +3007,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "low", "high", "max"]
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 384000
@@ -2608,7 +3032,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "xhigh"]
+                "values": [
+                  "low",
+                  "medium",
+                  "xhigh"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2628,7 +3056,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -2648,7 +3079,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -2684,7 +3118,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 32768
@@ -2703,7 +3140,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 32768
@@ -2724,7 +3164,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 32768
@@ -2744,7 +3187,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2764,7 +3210,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2784,7 +3233,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2804,7 +3256,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -2824,7 +3279,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -2857,7 +3315,15 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+                "values": [
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ]
               },
               "maxOutputTokens": {
                 "max": 16384
@@ -2878,7 +3344,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2898,7 +3367,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2918,7 +3390,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -2971,7 +3446,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -3033,12 +3511,44 @@
           }
         },
         {
+          "modelMatch": ".*",
+          "apiTypeMatch": "google-interactions",
+          "config": {
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{}"
+              },
+              "maxOutputTokens": {
+                "map": "{'generation_config': {'max_output_tokens': maxOutputTokens}}"
+              }
+            }
+          }
+        },
+        {
+          "modelMatch": ".*",
+          "apiTypeMatch": "google-generative-ai",
+          "config": {
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{}"
+              },
+              "maxOutputTokens": {
+                "map": "{'generationConfig': {'maxOutputTokens': maxOutputTokens}}"
+              }
+            }
+          }
+        },
+        {
           "modelMatch": ".*(?:ox-alpha|glm-x-preview-f|x-preview-f-free).*",
           "apiTypeMatch": "anthropic-messages",
           "config": {
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               }
             }
@@ -3050,7 +3560,11 @@
           "config": {
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               }
             }
@@ -3058,6 +3572,17 @@
         },
         {
           "modelMatch": ".*glm-5.*",
+          "apiTypeMatch": "anthropic-messages",
+          "config": {
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"thinking\": {\n    \"type\": \"enabled\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              }
+            }
+          }
+        },
+        {
+          "modelMatch": "(?:.*/)?glm-5(?:-[0-9]{6,8})?",
           "apiTypeMatch": "anthropic-messages",
           "config": {
             "optionSpecs": {
@@ -3233,12 +3758,23 @@
           }
         },
         {
-          "modelMatch": ".*grok-4\\.6.*",
-          "apiTypeMatch": "openai-responses",
+          "modelMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon).*",
+          "apiTypeMatch": "google-interactions",
           "config": {
             "optionSpecs": {
               "reasoningLevel": {
-                "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+                "map": "{\n  \"generation_config\": {\n    \"thinking_level\": reasoningLevel,\n    \"thinking_summaries\": \"auto\"\n  }\n}"
+              }
+            }
+          }
+        },
+        {
+          "modelMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon).*",
+          "apiTypeMatch": "google-generative-ai",
+          "config": {
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"generationConfig\": {\n    \"thinkingConfig\": {\n      \"thinkingLevel\": reasoningLevel\n    }\n  }\n}"
               }
             }
           }
@@ -3814,7 +4350,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -3830,7 +4370,7 @@
           "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
           "config": {
             "properties": {
-              "contextWindow": 1000000,
+              "contextWindow": 500000,
               "inputFormat": {
                 "supportsText": true,
                 "supportsImage": false,
@@ -3843,7 +4383,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -3872,7 +4416,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["high", "max"],
+                "values": [
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -3901,7 +4448,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{}"
               },
               "maxOutputTokens": {
@@ -3930,7 +4479,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["max"],
+                "values": [
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -3959,7 +4510,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{}"
               },
               "maxOutputTokens": {
@@ -3988,7 +4541,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{}"
               },
               "maxOutputTokens": {
@@ -4017,7 +4572,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -4046,7 +4605,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["high", "max"],
+                "values": [
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -4075,7 +4637,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -4104,7 +4670,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -4133,7 +4703,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{}"
               },
               "maxOutputTokens": {
@@ -4162,7 +4734,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{}"
               },
               "maxOutputTokens": {
@@ -4191,7 +4765,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "high"],
+                "values": [
+                  "none",
+                  "high"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -4220,7 +4797,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "high"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -4249,7 +4830,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"],
+                "values": [
+                  "disabled",
+                  "enabled"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" ? \"disabled\" : \"adaptive\"\n  }\n}"
               },
               "maxOutputTokens": {
@@ -4277,7 +4861,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{}"
               },
               "maxOutputTokens": {
@@ -4305,7 +4891,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{}"
               },
               "maxOutputTokens": {
@@ -4333,7 +4921,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "xhigh"]
+                "values": [
+                  "low",
+                  "medium",
+                  "xhigh"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -4360,7 +4952,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "xhigh"]
+                "values": [
+                  "low",
+                  "medium",
+                  "xhigh"
+                ]
               },
               "maxOutputTokens": {
                 "max": 131072
@@ -4387,7 +4983,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -4414,7 +5013,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -4441,7 +5043,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"]
+                "values": [
+                  "disabled",
+                  "enabled"
+                ]
               },
               "maxOutputTokens": {
                 "max": 65536
@@ -4468,39 +5073,18 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
                 "max": 128000
-              }
-            }
-          }
-        },
-        {
-          "modelMatch": "grok-4\\.6",
-          "apiTypeMatch": "openai-responses",
-          "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
-          "config": {
-            "properties": {
-              "contextWindow": 500000,
-              "inputFormat": {
-                "supportsText": true,
-                "supportsImage": true,
-                "supportsVideo": false,
-                "supportsPdf": false,
-                "supportsAudio": false
-              },
-              "supportsJsonSchemaOutput": true,
-              "supportsNativeWebSearch": false
-            },
-            "optionSpecs": {
-              "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh"],
-                "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
-              },
-              "maxOutputTokens": {
-                "max": 500000
               }
             }
           }
@@ -4781,6 +5365,18 @@
           "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?"
         },
         {
+          "modelMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon)(?:[.\\-:/\\[].*)?",
+          "apiTypeMatch": "anthropic-messages",
+          "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+          "config": {
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              }
+            }
+          }
+        },
+        {
           "modelMatch": ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
           "apiTypeMatch": ".*",
           "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
@@ -4866,7 +5462,13 @@
           "config": {
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["minimal", "low", "medium", "high", "xhigh"]
+                "values": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
               }
             }
           }
@@ -5000,9 +5602,81 @@
         },
         {
           "templateId": "opencode-go-messages",
+          "modelId": "minimax-m4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 262144,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "opencode-go-messages",
+          "modelId": "minimax-m3.1-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 524288,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "opencode-go-messages",
           "modelId": "minimax-m3",
           "config": {
-            "enabled": true
+            "enabled": false
           }
         },
         {
@@ -5062,10 +5736,10 @@
           }
         },
         {
-          "templateId": "opencode-go-responses",
-          "modelId": "grok-4.6",
+          "templateId": "zai-api",
+          "modelId": "GLM-5.4",
           "config": {
-            "enabled": false
+            "enabled": true
           }
         },
         {
@@ -5073,6 +5747,13 @@
           "templateId": "zai-api",
           "config": {
             "enabled": false
+          }
+        },
+        {
+          "templateId": "bigmodel-api",
+          "modelId": "GLM-5.4",
+          "config": {
+            "enabled": true
           }
         },
         {
@@ -5163,7 +5844,7 @@
           "modelId": "MiniMax-M3",
           "templateId": "minimax",
           "config": {
-            "enabled": true
+            "enabled": false
           }
         },
         {
@@ -5520,7 +6201,7 @@
           "templateId": "openrouter",
           "modelId": "minimax/minimax-m3",
           "config": {
-            "enabled": true
+            "enabled": false
           }
         },
         {
@@ -6028,6 +6709,13 @@
           }
         },
         {
+          "templateId": "zai-standard-api",
+          "modelId": "GLM-5.4",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
           "modelId": "GLM-5.3",
           "templateId": "zai-standard-api",
           "config": {
@@ -6193,6 +6881,13 @@
           "templateId": "zai-standard-api",
           "config": {
             "enabled": false
+          }
+        },
+        {
+          "templateId": "bigmodel-standard-api",
+          "modelId": "GLM-5.4",
+          "config": {
+            "enabled": true
           }
         },
         {
@@ -6581,7 +7276,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6605,7 +7306,14 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6630,7 +7338,14 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6684,7 +7399,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6728,7 +7449,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6752,7 +7479,14 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -6799,7 +7533,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6883,7 +7623,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6907,30 +7653,14 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh", "max"],
-                "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
-              },
-              "maxOutputTokens": {
-                "map": "{\"max_output_tokens\": maxOutputTokens}"
-              }
-            }
-          }
-        },
-        {
-          "templateId": "opencode-zen-responses",
-          "modelId": "grok-4.7",
-          "config": {
-            "enabled": true,
-            "properties": {
-              "contextWindow": 500000,
-              "inputFormat": {
-                "supportsImage": true
-              },
-              "supportsJsonSchemaOutput": true
-            },
-            "optionSpecs": {
-              "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -6977,7 +7707,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7013,30 +7749,14 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high", "xhigh", "max"],
-                "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
-              },
-              "maxOutputTokens": {
-                "map": "{\"max_output_tokens\": maxOutputTokens}"
-              }
-            }
-          }
-        },
-        {
-          "templateId": "opencode-go-responses",
-          "modelId": "grok-4.7",
-          "config": {
-            "enabled": true,
-            "properties": {
-              "contextWindow": 500000,
-              "inputFormat": {
-                "supportsImage": true
-              },
-              "supportsJsonSchemaOutput": true
-            },
-            "optionSpecs": {
-              "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7059,7 +7779,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7102,7 +7828,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "high"],
+                "values": [
+                  "none",
+                  "high"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7113,15 +7842,473 @@
         },
         {
           "templateId": "tencent-tokenhub-cn",
-          "modelId": "hy4-preview",
+          "modelId": "minimax-m4",
           "config": {
             "enabled": true,
             "properties": {
-              "contextWindow": 1024000
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "high"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel, \"reasoning_split\": true}"
+              },
+              "maxOutputTokens": {
+                "max": 262144,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "minimax-m3.1-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel, \"reasoning_split\": true}"
+              },
+              "maxOutputTokens": {
+                "max": 524288,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "glm-5.4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "glm-5.3",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": false,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "glm-5.3-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "glm-5.3-flashx",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "kimi-k3.1-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "kimi-k3.1-pro-highspeed",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "kimi-k3",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "deepseek-v4.1-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "reasoningLevel == \"disabled\" ? {\"thinking\": {\"type\": \"disabled\"}} : {\"thinking\": {\"type\": \"enabled\"}, \"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 384000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "deepseek-v4-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": false,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "reasoningLevel == \"disabled\" ? {\"thinking\": {\"type\": \"disabled\"}} : {\"thinking\": {\"type\": \"enabled\"}, \"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 384000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "mimo-v2.6-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ],
+                "map": "{\"thinking\": {\"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"}}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "mimo-v2.6-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ],
+                "map": "{\"thinking\": {\"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"}}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-cn",
+          "modelId": "step-5",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7141,7 +8328,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "high"],
+                "values": [
+                  "none",
+                  "high"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7152,15 +8342,437 @@
         },
         {
           "templateId": "tencent-tokenhub-intl",
-          "modelId": "hy4-preview",
+          "modelId": "minimax-m3.1-flash",
           "config": {
             "enabled": true,
             "properties": {
-              "contextWindow": 1024000
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "high"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel, \"reasoning_split\": true}"
+              },
+              "maxOutputTokens": {
+                "max": 524288,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "glm-5.4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "glm-5.3",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": false,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "glm-5.3-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "glm-5.3-flashx",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 128000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "kimi-k3.1-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "kimi-k3.1-pro-highspeed",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "kimi-k3",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": false,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "deepseek-v4.1-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "reasoningLevel == \"disabled\" ? {\"thinking\": {\"type\": \"disabled\"}} : {\"thinking\": {\"type\": \"enabled\"}, \"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 384000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "deepseek-v4-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": false,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "reasoningLevel == \"disabled\" ? {\"thinking\": {\"type\": \"disabled\"}} : {\"thinking\": {\"type\": \"enabled\"}, \"reasoning_effort\": reasoningLevel}"
+              },
+              "maxOutputTokens": {
+                "max": 384000,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "mimo-v2.6-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ],
+                "map": "{\"thinking\": {\"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"}}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "mimo-v2.6-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "disabled",
+                  "enabled"
+                ],
+                "map": "{\"thinking\": {\"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"}}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "tencent-tokenhub-intl",
+          "modelId": "step-5-preview",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7190,7 +8802,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7220,7 +8837,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7250,7 +8872,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7280,7 +8907,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7310,7 +8942,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7340,7 +8977,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7370,7 +9012,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7400,7 +9047,12 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["none", "low", "medium", "high"],
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
               },
               "maxOutputTokens": {
@@ -7430,7 +9082,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7460,7 +9116,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7490,7 +9150,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7520,7 +9184,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7536,7 +9204,7 @@
           "config": {
             "enabled": true,
             "properties": {
-              "contextWindow": 1048576,
+              "contextWindow": 500000,
               "inputFormat": {
                 "supportsText": true,
                 "supportsImage": false,
@@ -7550,7 +9218,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{\"enable_thinking\": true}"
               },
               "maxOutputTokens": {
@@ -7580,7 +9250,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "high", "max"],
+                "values": [
+                  "disabled",
+                  "high",
+                  "max"
+                ],
                 "map": "reasoningLevel == \"disabled\" ? {\"enable_thinking\": false} : {\"enable_thinking\": true, \"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7610,7 +9284,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{\"enable_thinking\": true}"
               },
               "maxOutputTokens": {
@@ -7640,7 +9316,10 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["disabled", "enabled"],
+                "values": [
+                  "disabled",
+                  "enabled"
+                ],
                 "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
               },
               "maxOutputTokens": {
@@ -7670,7 +9349,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "xhigh"],
+                "values": [
+                  "low",
+                  "medium",
+                  "xhigh"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7700,7 +9383,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "xhigh"],
+                "values": [
+                  "low",
+                  "medium",
+                  "xhigh"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7730,7 +9417,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7760,7 +9451,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7790,7 +9485,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7820,7 +9519,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"enabled\"\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7850,7 +9551,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7880,7 +9585,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7910,7 +9619,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -7940,7 +9653,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["enabled"],
+                "values": [
+                  "enabled"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"enabled\"\n  }\n}"
               },
               "maxOutputTokens": {
@@ -7970,7 +9685,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -8000,7 +9721,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -8030,7 +9755,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -8060,7 +9789,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -8090,7 +9823,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -8120,7 +9857,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -8150,7 +9891,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
@@ -8180,7 +9925,11 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "high", "max"],
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -8210,11 +9959,49 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["max"],
+                "values": [
+                  "max"
+                ],
                 "map": "{\"reasoning_effort\": reasoningLevel}"
               },
               "maxOutputTokens": {
                 "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "minimax",
+          "modelId": "MiniMax-M4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 262144,
                 "map": "{\"max_tokens\": maxOutputTokens}"
               }
             }
@@ -8240,11 +10027,53 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
                 "max": 524288,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "minimax-m-plan-cn",
+          "modelId": "MiniMax-M4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": false,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 262144,
                 "map": "{\"max_tokens\": maxOutputTokens}"
               }
             }
@@ -8270,11 +10099,53 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
                 "max": 524288,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter",
+          "modelId": "minimax/minimax-m4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": true,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 262144,
                 "map": "{\"max_tokens\": maxOutputTokens}"
               }
             }
@@ -8300,7 +10171,13 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["low", "medium", "high", "xhigh", "max"],
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
                 "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
               },
               "maxOutputTokens": {
@@ -8314,7 +10191,7 @@
           "templateId": "opencode-go-chat",
           "modelId": "minimax-m3.1-flash",
           "config": {
-            "enabled": true,
+            "enabled": false,
             "properties": {
               "contextWindow": 1000000,
               "inputFormat": {
@@ -8330,7 +10207,9 @@
             },
             "optionSpecs": {
               "reasoningLevel": {
-                "values": ["max"],
+                "values": [
+                  "max"
+                ],
                 "map": "{\n  \"reasoning_effort\": reasoningLevel\n}"
               },
               "maxOutputTokens": {
@@ -8341,155 +10220,36 @@
           }
         },
         {
-          "templateId": "openrouter-responses",
-          "modelId": "minimax/minimax-m3.1-flash",
+          "templateId": "openrouter",
+          "modelId": "google/gemini-4-carbon",
           "config": {
-            "enabled": true
+            "enabled": false
           }
         },
         {
-          "templateId": "openrouter-responses",
-          "modelId": "moonshotai/kimi-k3.1-pro",
+          "templateId": "openrouter",
+          "modelId": "google/gemini-4-neon",
           "config": {
-            "enabled": true
+            "enabled": false
           }
         },
         {
-          "templateId": "openrouter-responses",
-          "modelId": "anthropic/claude-fable-5.1",
+          "templateId": "openrouter",
+          "modelId": "google/gemini-4-hydrogen",
           "config": {
-            "enabled": true
+            "enabled": false
           }
         },
         {
-          "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-6-astra",
+          "templateId": "openrouter",
+          "modelId": "google/gemini-4-argon",
           "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "deepseek/deepseek-v4-pro",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "moonshotai/kimi-k3",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "z-ai/glm-5.3",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "qwen/qwen3.8-max",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "minimax/minimax-m3",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-6.1-sol",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-6-luna",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "anthropic/claude-opus-5.5",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "anthropic/claude-sonnet-5.5",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "anthropic/claude-haiku-5.5",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "z-ai/glm-5.3-flashx",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "xiaomi/mimo-v2.6-pro",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "xiaomi/mimo-v2.6-flash",
-          "config": {
-            "enabled": true
+            "enabled": false
           }
         },
         {
           "templateId": "openrouter-responses",
           "modelId": "openai/gpt-5.6-sol",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "anthropic/claude-opus-5",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "xiaomi/mimo-v2.5-pro",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "deepseek/deepseek-v4.1-flash",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "qwen/qwen3.8-max-0902",
           "config": {
             "enabled": false
           }
@@ -8510,42 +10270,14 @@
         },
         {
           "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-5.6",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-5.4",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-5.4-pro",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-5.4-mini",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "openai/gpt-5.4-nano",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
           "modelId": "openai/gpt-5.3-codex",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "anthropic/claude-opus-5",
           "config": {
             "enabled": false
           }
@@ -8560,6 +10292,97 @@
         {
           "templateId": "openrouter-responses",
           "modelId": "anthropic/claude-haiku-4.5",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "deepseek/deepseek-v4-pro",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "deepseek/deepseek-v4-flash",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "moonshotai/kimi-k3",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "moonshotai/kimi-k2.7-code",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "z-ai/glm-5.3",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "z-ai/glm-5.3-flash",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "z-ai/glm-5.2",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "qwen/qwen3.8-max",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "qwen/qwen3.8-flash",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "minimax/minimax-m3",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "xiaomi/mimo-v2.5-pro",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "xiaomi/mimo-v2.5",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "openai/gpt-5.6",
           "config": {
             "enabled": false
           }
@@ -8608,20 +10431,6 @@
         },
         {
           "templateId": "openrouter-responses",
-          "modelId": "deepseek/deepseek-v4-flash",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "moonshotai/kimi-k2.7-code",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
           "modelId": "moonshotai/kimi-k2.6",
           "config": {
             "enabled": false
@@ -8630,20 +10439,6 @@
         {
           "templateId": "openrouter-responses",
           "modelId": "moonshotai/kimi-k2.5",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "z-ai/glm-5.3-flash",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
-          "modelId": "z-ai/glm-5.2",
           "config": {
             "enabled": false
           }
@@ -8720,13 +10515,6 @@
         },
         {
           "templateId": "openrouter-responses",
-          "modelId": "qwen/qwen3.8-flash",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-responses",
           "modelId": "qwen/qwen3.7-max",
           "config": {
             "enabled": false
@@ -8797,161 +10585,371 @@
         },
         {
           "templateId": "openrouter-responses",
-          "modelId": "xiaomi/mimo-v2.5",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "minimax/minimax-m3.1-flash",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "moonshotai/kimi-k3.1-pro",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "anthropic/claude-fable-5.1",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
           "modelId": "openai/gpt-6-astra",
           "config": {
             "enabled": true
           }
         },
         {
-          "templateId": "openrouter-chat",
-          "modelId": "deepseek/deepseek-v4-pro",
+          "templateId": "openrouter-responses",
+          "modelId": "anthropic/claude-fable-5.1",
           "config": {
             "enabled": true
           }
         },
         {
-          "templateId": "openrouter-chat",
-          "modelId": "moonshotai/kimi-k3",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "z-ai/glm-5.3",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "qwen/qwen3.8-max",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "minimax/minimax-m3",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-6.1-sol",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-6-luna",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "anthropic/claude-opus-5.5",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "anthropic/claude-sonnet-5.5",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "anthropic/claude-haiku-5.5",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "z-ai/glm-5.3-flashx",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "xiaomi/mimo-v2.6-pro",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "xiaomi/mimo-v2.6-flash",
-          "config": {
-            "enabled": true
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-5.6-sol",
+          "templateId": "openrouter-responses",
+          "modelId": "openai/gpt-5.4",
           "config": {
             "enabled": false
           }
         },
         {
-          "templateId": "openrouter-chat",
-          "modelId": "anthropic/claude-opus-5",
+          "templateId": "openrouter-responses",
+          "modelId": "openai/gpt-5.4-pro",
           "config": {
             "enabled": false
           }
         },
         {
-          "templateId": "openrouter-chat",
-          "modelId": "xiaomi/mimo-v2.5-pro",
+          "templateId": "openrouter-responses",
+          "modelId": "openai/gpt-5.4-mini",
           "config": {
             "enabled": false
           }
         },
         {
-          "templateId": "openrouter-chat",
+          "templateId": "openrouter-responses",
+          "modelId": "openai/gpt-5.4-nano",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
           "modelId": "deepseek/deepseek-v4.1-flash",
           "config": {
             "enabled": false
           }
         },
         {
-          "templateId": "openrouter-chat",
+          "templateId": "openrouter-responses",
           "modelId": "qwen/qwen3.8-max-0902",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "openai/gpt-6.1-sol",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1050000,
+              "inputFormat": {
+                "supportsImage": true,
+                "supportsPdf": true
+              },
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "openai/gpt-6-luna",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1050000,
+              "inputFormat": {
+                "supportsImage": true,
+                "supportsPdf": true
+              },
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "anthropic/claude-opus-5.5",
+          "config": {
+            "enabled": true,
+            "optionSpecs": {
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "anthropic/claude-sonnet-5.5",
+          "config": {
+            "enabled": true,
+            "optionSpecs": {
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "anthropic/claude-haiku-5.5",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "inputFormat": {
+                "supportsImage": true,
+                "supportsPdf": true
+              },
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "z-ai/glm-5.3-flashx",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "inputFormat": {
+                "supportsPdf": false
+              }
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "xiaomi/mimo-v2.6-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "xiaomi/mimo-v2.6-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "moonshotai/kimi-k3.1-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": true,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 943718,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "minimax/minimax-m4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": true,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 262144,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "minimax/minimax-m3.1-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": true,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 524288,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "google/gemini-4-carbon",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "google/gemini-4-neon",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "google/gemini-4-hydrogen",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-responses",
+          "modelId": "google/gemini-4-argon",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-5.6-sol",
           "config": {
             "enabled": false
           }
@@ -8972,42 +10970,14 @@
         },
         {
           "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-5.6",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-5.4",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-5.4-pro",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-5.4-mini",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "openai/gpt-5.4-nano",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
           "modelId": "openai/gpt-5.3-codex",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "anthropic/claude-opus-5",
           "config": {
             "enabled": false
           }
@@ -9022,6 +10992,97 @@
         {
           "templateId": "openrouter-chat",
           "modelId": "anthropic/claude-haiku-4.5",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "deepseek/deepseek-v4-pro",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "deepseek/deepseek-v4-flash",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "moonshotai/kimi-k3",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "moonshotai/kimi-k2.7-code",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "z-ai/glm-5.3",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "z-ai/glm-5.3-flash",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "z-ai/glm-5.2",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "qwen/qwen3.8-max",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "qwen/qwen3.8-flash",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "minimax/minimax-m3",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "xiaomi/mimo-v2.5-pro",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "xiaomi/mimo-v2.5",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-5.6",
           "config": {
             "enabled": false
           }
@@ -9070,20 +11131,6 @@
         },
         {
           "templateId": "openrouter-chat",
-          "modelId": "deepseek/deepseek-v4-flash",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "moonshotai/kimi-k2.7-code",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
           "modelId": "moonshotai/kimi-k2.6",
           "config": {
             "enabled": false
@@ -9092,20 +11139,6 @@
         {
           "templateId": "openrouter-chat",
           "modelId": "moonshotai/kimi-k2.5",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "z-ai/glm-5.3-flash",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
-          "modelId": "z-ai/glm-5.2",
           "config": {
             "enabled": false
           }
@@ -9182,13 +11215,6 @@
         },
         {
           "templateId": "openrouter-chat",
-          "modelId": "qwen/qwen3.8-flash",
-          "config": {
-            "enabled": false
-          }
-        },
-        {
-          "templateId": "openrouter-chat",
           "modelId": "qwen/qwen3.7-max",
           "config": {
             "enabled": false
@@ -9259,7 +11285,364 @@
         },
         {
           "templateId": "openrouter-chat",
-          "modelId": "xiaomi/mimo-v2.5",
+          "modelId": "openai/gpt-6-astra",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "anthropic/claude-fable-5.1",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-5.4",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-5.4-pro",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-5.4-mini",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-5.4-nano",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "deepseek/deepseek-v4.1-flash",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "qwen/qwen3.8-max-0902",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-6.1-sol",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1050000,
+              "inputFormat": {
+                "supportsImage": true,
+                "supportsPdf": true
+              },
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "openai/gpt-6-luna",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1050000,
+              "inputFormat": {
+                "supportsImage": true,
+                "supportsPdf": true
+              },
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "anthropic/claude-opus-5.5",
+          "config": {
+            "enabled": true,
+            "optionSpecs": {
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "anthropic/claude-sonnet-5.5",
+          "config": {
+            "enabled": true,
+            "optionSpecs": {
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "anthropic/claude-haiku-5.5",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "inputFormat": {
+                "supportsImage": true,
+                "supportsPdf": true
+              },
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "z-ai/glm-5.3-flashx",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "inputFormat": {
+                "supportsPdf": false
+              }
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 131072,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "xiaomi/mimo-v2.6-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "xiaomi/mimo-v2.6-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "supportsJsonSchemaOutput": true
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "moonshotai/kimi-k3.1-pro",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": true,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 943718,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "minimax/minimax-m4",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1000000,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": true,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 262144,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "minimax/minimax-m3.1-flash",
+          "config": {
+            "enabled": true,
+            "properties": {
+              "contextWindow": 1048576,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": true,
+                "supportsAudio": false,
+                "supportsPdf": false
+              },
+              "supportsToolCall": true,
+              "supportsJsonSchemaOutput": true,
+              "supportsNativeWebSearch": false
+            },
+            "optionSpecs": {
+              "reasoningLevel": {
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+              },
+              "maxOutputTokens": {
+                "max": 524288,
+                "map": "{\"max_tokens\": maxOutputTokens}"
+              }
+            }
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "google/gemini-4-carbon",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "google/gemini-4-neon",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "google/gemini-4-hydrogen",
+          "config": {
+            "enabled": false
+          }
+        },
+        {
+          "templateId": "openrouter-chat",
+          "modelId": "google/gemini-4-argon",
           "config": {
             "enabled": false
           }
@@ -9268,6 +11651,13 @@
       "builtinProviderModelRules": [
         {
           "providerId": "account:zai-individual-coding-plan",
+          "modelId": "GLM-5.4",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "providerId": "account:zai-individual-coding-plan",
           "modelId": "GLM-5.3",
           "config": {
             "enabled": true
@@ -9290,6 +11680,13 @@
         {
           "providerId": "account:zai-individual-coding-plan",
           "modelId": "GLM-5-Turbo",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "providerId": "account:zai-team-coding-plan",
+          "modelId": "GLM-5.4",
           "config": {
             "enabled": true
           }
@@ -9324,6 +11721,13 @@
         },
         {
           "providerId": "account:zai-start-plan",
+          "modelId": "GLM-5.4",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "providerId": "account:zai-start-plan",
           "modelId": "GLM-5.3-Flash",
           "config": {
             "enabled": true
@@ -9339,6 +11743,13 @@
         {
           "providerId": "account:zai-start-plan",
           "modelId": "GLM-5-Turbo",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "providerId": "account:bigmodel-individual-coding-plan",
+          "modelId": "GLM-5.4",
           "config": {
             "enabled": true
           }
@@ -9373,6 +11784,13 @@
         },
         {
           "providerId": "account:bigmodel-team-coding-plan",
+          "modelId": "GLM-5.4",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "providerId": "account:bigmodel-team-coding-plan",
           "modelId": "GLM-5.3",
           "config": {
             "enabled": true
@@ -9395,6 +11813,13 @@
         {
           "providerId": "account:bigmodel-team-coding-plan",
           "modelId": "GLM-5-Turbo",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "providerId": "account:bigmodel-start-plan",
+          "modelId": "GLM-5.4",
           "config": {
             "enabled": true
           }
