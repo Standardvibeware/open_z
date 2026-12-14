@@ -23,6 +23,8 @@ export interface NodeProviderConfigRuntimeOptions {
   readonly zcodeBuiltinFilePath: string;
   readonly zcodeBuiltinActiveFilePath?: string;
   readonly zcodeBuiltinRemote?: Omit<ZCodeBuiltinRemoteSynchronizerOptions, "source">;
+  /** FORK(open_z)：Bundled 为权威来源，禁止缓存/远端旧版本覆盖分支内的 Provider 配置。 */
+  readonly zcodeBuiltinBundledAuthoritative?: boolean;
   readonly zcodeBuiltinEnvironment?: Omit<
     EndpointScopedZCodeBuiltinSourceOptions,
     "bundledFilePath"
@@ -62,11 +64,17 @@ export class NodeProviderConfigRuntime {
       ? new EndpointScopedZCodeBuiltinSource({
           bundledFilePath: options.zcodeBuiltinFilePath,
           ...options.zcodeBuiltinEnvironment,
+          ...(options.zcodeBuiltinBundledAuthoritative !== undefined
+            ? { bundledAuthoritative: options.zcodeBuiltinBundledAuthoritative }
+            : {}),
         })
       : new NodeZCodeBuiltinProviderConfigSource({
           bundledFilePath: options.zcodeBuiltinFilePath,
           activeFilePath: options.zcodeBuiltinActiveFilePath,
           watch: options.watch,
+          ...(options.zcodeBuiltinBundledAuthoritative !== undefined
+            ? { bundledAuthoritative: options.zcodeBuiltinBundledAuthoritative }
+            : {}),
         });
     this.#remoteSynchronizer =
       options.zcodeBuiltinRemote &&
@@ -130,7 +138,8 @@ export class NodeProviderConfigRuntime {
       // Managed Worker 无下载配置也无恢复 owner，不建立周期任务。
       if (
         this.#remoteSynchronizer ||
-        this.#zcodeBuiltinSource instanceof EndpointScopedZCodeBuiltinSource ||
+        (this.#zcodeBuiltinSource instanceof EndpointScopedZCodeBuiltinSource &&
+          this.#zcodeBuiltinSource.remoteRefreshEnabled) ||
         this.#checkListeners.size > 0
       ) {
         this.#checkTimer = setInterval(() => {

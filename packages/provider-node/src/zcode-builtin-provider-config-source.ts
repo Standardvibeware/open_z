@@ -15,6 +15,8 @@ export interface NodeZCodeBuiltinProviderConfigSourceOptions {
   readonly bundledFilePath: string;
   readonly activeFilePath?: string;
   readonly watch?: boolean;
+  /** FORK(open_z)：以 Bundled 为唯一权威来源，忽略并覆写 Active 缓存中的旧远端版本。 */
+  readonly bundledAuthoritative?: boolean;
 }
 
 export type ApplyZCodeBuiltinReleaseResult = "updated" | "unchanged" | "stale";
@@ -25,6 +27,7 @@ export class NodeZCodeBuiltinProviderConfigSource implements ProviderSource<Prov
   readonly #activeFilePath: string;
   readonly #sourceKey: string;
   readonly #watchEnabled: boolean;
+  readonly #bundledAuthoritative: boolean;
   readonly #listeners = new Set<(reason: string) => void>();
   #watcher: FSWatcher | null = null;
   #observedSignature: string | null = null;
@@ -40,6 +43,7 @@ export class NodeZCodeBuiltinProviderConfigSource implements ProviderSource<Prov
     // Active 路径已含规范化 Endpoint 隔离范围；Worker 收到同一路径，不另拼账号事实。
     this.#sourceKey = createHash("sha256").update(resolve(this.#activeFilePath)).digest("hex");
     this.#watchEnabled = options.watch !== false;
+    this.#bundledAuthoritative = options.bundledAuthoritative === true;
   }
 
   get activeFilePath(): string {
@@ -103,7 +107,7 @@ export class NodeZCodeBuiltinProviderConfigSource implements ProviderSource<Prov
   async #readAndMaterializeLocked(): Promise<ZCodeBuiltinRelease> {
     const [bundled, active] = await Promise.all([
       readBundledReleaseCandidate(this.#bundledFilePath),
-      this.#activeFilePath === this.#bundledFilePath
+      this.#activeFilePath === this.#bundledFilePath || this.#bundledAuthoritative
         ? Promise.resolve(null)
         : readReleaseCandidate(this.#activeFilePath),
     ]);

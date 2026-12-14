@@ -16,9 +16,11 @@ export interface EndpointScopedZCodeBuiltinSourceOptions {
   readonly platform: string;
   readonly appVersion: string;
   readonly resolveEndpointOrigin: () => string | Promise<string>;
-  readonly fetchRelease: ZCodeBuiltinRemoteSynchronizerOptions["fetchRelease"];
+  /** FORK(open_z)：省略时不启动远端 Built-in 刷新，Bundled 保持唯一权威。 */
+  readonly fetchRelease?: ZCodeBuiltinRemoteSynchronizerOptions["fetchRelease"];
   readonly onRefreshResult?: ZCodeBuiltinRemoteSynchronizerOptions["onRefreshResult"];
   readonly watch?: boolean;
+  readonly bundledAuthoritative?: boolean;
 }
 
 /**
@@ -46,8 +48,12 @@ export class EndpointScopedZCodeBuiltinSource implements ProviderSource<Provider
     return () => this.#listeners.delete(listener);
   }
 
+  get remoteRefreshEnabled(): boolean {
+    return this.#options.fetchRelease !== undefined;
+  }
+
   async refresh(options?: { readonly force?: boolean }): Promise<ZCodeBuiltinRefreshResult> {
-    return (await this.#ensureCurrent()).synchronizer.refresh(options);
+    return (await this.#ensureCurrent()).refresh(options);
   }
 
   /** 返回当前 Environment Endpoint 对应、已完成物化的 Active Config 路径。 */
@@ -89,22 +95,28 @@ export class EndpointScopedZCodeBuiltinSource implements ProviderSource<Provider
       bundledFilePath: this.#options.bundledFilePath,
       activeFilePath: paths.activeFilePath,
       watch: this.#options.watch,
+      ...(this.#options.bundledAuthoritative !== undefined
+        ? { bundledAuthoritative: this.#options.bundledAuthoritative }
+        : {}),
     });
     const sourceDispose = source.onDidChange((reason) => this.#emit(reason));
-    const synchronizer = new ZCodeBuiltinRemoteSynchronizer({
-      source,
-      controlFilePath: paths.controlFilePath,
-      resolveEndpointKey: async () =>
-        normalizeZCodeBuiltinEndpointOrigin(await this.#options.resolveEndpointOrigin()),
-      fetchRelease: this.#options.fetchRelease,
-      onRefreshResult: this.#options.onRefreshResult,
-    });
+    const fetchRelease = this.#options.fetchRelease;
+    const synchronizer = fetchRelease
+      ? new ZCodeBuiltinRemoteSynchronizer({
+          source,
+          controlFilePath: paths.controlFilePath,
+          resolveEndpointKey: async () =>
+            normalizeZCodeBuiltinEndpointOrigin(await this.#options.resolveEndpointOrigin()),
+          fetchRelease,
+          onRefreshResult: this.#options.onRefreshResult,
+        })
+      : undefined;
     try {
       await source.read();
       this.#assertNotDisposed();
     } catch (error) {
       sourceDispose();
-      synchronizer.dispose();
+      synchronizer?.dispose();
       source.dispose();
       throw error;
     }
@@ -136,13 +148,17 @@ class CurrentEndpointSource {
   constructor(
     readonly activeFilePath: string,
     readonly source: NodeZCodeBuiltinProviderConfigSource,
-    readonly synchronizer: ZCodeBuiltinRemoteSynchronizer,
+    readonly synchronizer: ZCodeBuiltinRemoteSynchronizer | undefined,
     readonly sourceDispose: () => void,
   ) {}
 
+  refresh(options?: { readonly force?: boolean }): Promise<ZCodeBuiltinRefreshResult> {
+    return this.synchronizer?.refresh(options) ?? Promise.resolve("skipped");
+  }
+
   dispose(): void {
     this.sourceDispose();
-    this.synchronizer.dispose();
+    this.synchronizer?.dispose();
     this.source.dispose();
   }
 }

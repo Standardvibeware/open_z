@@ -87,6 +87,8 @@ export async function prepareCliProviderRuntimeEnv(
     bundledFilePath: zcodeBuiltinFilePath,
     activeFilePath: cachePaths.activeFilePath,
     watch: false,
+    // FORK(open_z)：Bundled 的 Provider 配置（无 xAI、含 OpenRouter 模板）必须覆盖远端旧缓存。
+    bundledAuthoritative: true,
   });
   // 入口只准备资源和路径；下载由 Prompt/TUI 长生命周期 Runtime 持有并取消。
   try {
