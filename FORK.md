@@ -8,19 +8,21 @@ This is a private fork of [zai-org/ZCode](https://github.com/zai-org/ZCode).
 
 **This is a private fork; modifications are listed below.**
 
-Sections to be filled in by later tasks:
-
 ## Culled
 
-(remove surfaces: web, server, web-share, remote-control, zcode-server-cli)
+Removed `packages/web`, `packages/server`, `packages/web-share`, `packages/zcode-server-cli`, and the remote-control entry points. Desktop (`packages/desktop`) and the CLI (`apps/zcode-cli`) are the only surfaces that remain. Remote workspace support (SSH/WSL) is retained through vendored copies of the needed server helpers under `packages/desktop/src/{host,main}/fork/`. The README still describes the removed web/server commands; those sections are stale and pending the documentation sweep.
 
 ## Telemetry
 
-(deleted telemetry modules and call sites)
+ARMS, OTLP export, deviceMid fingerprinting, OSS snapshot upload, and the associated funnels were deleted outright, not gated. The remaining references are inert shims (marked `FORK(open_z)`) and dead protocol types, queued for the cleanup pass. Verified gates: zero non-loopback connections from Electron, no Aliyun hosts in source, grep gates return zero runtime hits. The stock AppImage's `/etc/hosts` block remains as belt-and-suspenders for the unmodified binary.
 
 ## OpenRouter
 
-(expanded OpenRouter provider: API types, live catalog sync, default-provider behavior)
+- Templates: `openrouter` (Anthropic Messages, base `https://openrouter.ai/api`, retained ID for saved instances), plus `openrouter-responses` (`openai-responses`, base `https://openrouter.ai/api/v1`) and `openrouter-chat` (`openai-chat-completions`, same base), in the documented Responses → Messages → Chat order. All three share the same curated 66-model list; model IDs are byte-identical to OpenRouter's catalog.
+- Attribution headers (`X-OpenRouter-Title`, `X-OpenRouter-Categories`) are preserved on all traffic.
+- Live catalog sync: `packages/provider-node/src/openrouter-model-catalog.ts` fetches `https://openrouter.ai/api/v1/models` without auth, caches it under the provider runtime directory with a 24-hour TTL, and merges new IDs into the in-memory template membership (never into `zcode-builtin.json`). Live-only members are disabled by default.
+- Default provider: a fresh draft recommends the first model of a visible OpenRouter provider with a non-empty API key; nothing is written back to personal config and an existing selection is untouched.
+- Vendor posture: the fork removes the `xai` provider template and all `x-ai/…` curated members, per the standing no-xAI rule. Upstream sync will conflict on `config/provider/zcode-builtin.json`; resolve in favor of the fork's edits.
 
 ## Plugins
 
@@ -92,4 +94,33 @@ The live source is `https://cdn-zcode.z.ai/zcode/official-plugin/marketplace.jso
 
 ## Monitor
 
-(issue monitor design and defaults)
+The monitor lives in `tools/issue-monitor` and is installed at `~/monitors/zcode-feedback` via `tools/issue-monitor/systemd/install-systemd.sh`. It queries `zai-org/feedback` and applies a hard filter (English title, kept surface, no billing/account/plan/telegram/mobile/marketing noise, recent only). `AUTO_FIX=0` by default; it lists candidates and spawns nothing. Flip `AUTO_FIX=1` only after trusting the dry-run. State is `~/.local/state/open_z-feedback-seen.json`. The timer runs every 12 hours with `Persistent=true`.
+
+## Verification gates
+
+Desktop changes are verified by four gates, in order of increasing cost:
+
+1. `pnpm typecheck` and `pnpm lint`.
+2. Production desktop build: `pnpm --filter @zcode/desktop build:no-runtime-assets` (about 2 minutes).
+3. Isolated dev boot plus the renderer-load check: `tools` under `.superpowers/sdd/2026-11-22-open-z-fork/tools/dev-boot-isolated.sh` and `renderer-load-check.mjs` (about 2 minutes).
+4. The wdio e2e smoke spec on Xvfb. After a reboot, copy the chromedriver binary from the downloaded version directory into the exact-version path the launcher expects.
+
+Telemetry grep gates (zero non-comment hits for runtime identifiers), the CLI build (`pnpm --filter @zcode/cli build`), and the OpenRouter end-to-end turn are additional gates for the full verification task.
+
+## Upstream sync
+
+```bash
+cd /mnt/data/projects/open_z
+git fetch upstream --tags
+git merge upstream/main   # or a specific upstream tag
+# resolve conflicts in: package.json, culled paths (prefer our deletion),
+# telemetry files (prefer our deletion), provider config (careful merge)
+pnpm typecheck && pnpm lint
+# re-run the telemetry grep gates and the monitor filter test
+```
+
+Prefer merging upstream tags over rebasing so the fork's deletion decisions are recorded as explicit conflict resolutions.
+
+## License
+
+Apache-2.0, retained from upstream. Modifications are listed in this file. `LICENSE` and `NOTICE.md` remain unchanged.

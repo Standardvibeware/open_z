@@ -26,5 +26,6 @@ def is_bug:
 | select((.title // "") | has_han | not)
 | select(recent($maxAgeDays))
 | select((((.title // "") + " " + (.body // ""))) | kept_surface)
+| .title = ((.title // "") | gsub("[\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]"; ""))
 | [.number, (.title // ""), (.html_url // "")]
 | @tsv
