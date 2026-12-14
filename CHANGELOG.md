@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — common provider templates (provider config rev 55)
+
+- Added thirteen API-key provider templates to `config/provider/zcode-builtin.json` and `.test.json` (revision 54 → 55, 39 → 51 templates, 571 template model rules): Groq, Mistral, Together AI, Fireworks AI, Cerebras, Perplexity, Cohere, DeepInfra, Hugging Face, Ollama Cloud, NVIDIA NIM, Novita AI, and Vercel AI Gateway. All use `openai-chat-completions` with verified base URLs, curated models.dev membership/metadata (85 explicit rules), conservative reasoning maps, and disabled native JSON Schema output.
+- Extended `apps/zcode-cli/packages/bootstrap/tests/openrouter-builtin-templates.test.ts` to verify common provider endpoints, member counts, enabled counts, explicit rules, and formal/test parity at revision 55. Updated `FORK.md`, `DEV_NOTES.md`, `LESSONS.md`, and added a fork note to `docs/builtin-provider-maintenance/current-state.md`.
+- Azure OpenAI, Amazon Bedrock, Google Vertex and local Ollama/LM Studio remain custom-provider configurations because they need deployment names or non-API-key cloud credentials.
+
 ## 2026-12-14 — cleanup pass + E2E telemetry pruning
 
 - Deleted orphan `packages/share-ui` (1,783 files / 17 MB) and refreshed generated indexes: `pnpm-lock.yaml` (`pnpm install`), `dependency-graph.mmd` (`pnpm dep:graph`), `third-party/inventory.json` entry.

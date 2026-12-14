@@ -132,8 +132,8 @@ describe("OpenRouter builtin templates", () => {
   });
 
   it("keeps the formal and test releases equivalent apart from test-only site rules", () => {
-    expect(formal.revision).toBe(54);
-    expect(testConfig.revision).toBe(54);
+    expect(formal.revision).toBe(55);
+    expect(testConfig.revision).toBe(55);
 
     expect(JSON.stringify(testConfig.config.providerConfigRules)).toBe(
       JSON.stringify(formal.config.providerConfigRules),
@@ -153,5 +153,54 @@ describe("OpenRouter builtin templates", () => {
     expect(testModelRules.providerSiteRules).toHaveLength(
       modelRules.providerSiteRules.length + 12,
     );
+  });
+});
+
+const COMMON_PROVIDERS = [
+  ["groq", "https://api.groq.com/openai/v1", 6, 4],
+  ["mistral", "https://api.mistral.ai/v1", 7, 4],
+  ["togetherai", "https://api.together.xyz/v1", 8, 4],
+  ["fireworks-ai", "https://api.fireworks.ai/inference/v1", 7, 3],
+  ["cerebras", "https://api.cerebras.ai/v1", 2, 2],
+  ["perplexity", "https://api.perplexity.ai", 4, 2],
+  ["cohere", "https://api.cohere.com/compatibility/v1", 5, 3],
+  ["deepinfra", "https://api.deepinfra.com/v1/openai", 7, 3],
+  ["huggingface", "https://router.huggingface.co/v1", 7, 3],
+  ["ollama-cloud", "https://ollama.com/v1", 8, 3],
+  ["nvidia", "https://integrate.api.nvidia.com/v1", 8, 4],
+  ["novita-ai", "https://api.novita.ai/openai", 8, 4],
+  ["vercel", "https://ai-gateway.vercel.sh/v1", 8, 5],
+] as const;
+
+describe("common builtin provider templates", () => {
+  it("exposes each common provider as an OpenAI-compatible option", () => {
+    for (const config of [formal, testConfig]) {
+      for (const [templateId, baseUrl] of COMMON_PROVIDERS) {
+        const entry = template(config, templateId);
+        expect(entry.config.api).toEqual({
+          type: "openai-chat-completions",
+          baseUrl,
+        });
+        expect(entry.config.access.type).toBe("api-key");
+      }
+    }
+  });
+
+  it("declares one explicit rule per member with the expected enabled count", () => {
+    for (const [templateId, , memberCount, enabledCount] of COMMON_PROVIDERS) {
+      const members = template(formal, templateId).config.builtinModelIds;
+      expect(members).toHaveLength(memberCount);
+      expect(template(testConfig, templateId).config.builtinModelIds).toEqual(members);
+
+      const rules = rulesFor(formal, templateId);
+      expect(rules).toHaveLength(memberCount);
+      expect(rulesFor(testConfig, templateId)).toEqual(rules);
+      const declared = new Map(rules.map((rule) => [rule.modelId, rule.config.enabled]));
+      expect(declared.size).toBe(memberCount);
+      for (const modelId of members) {
+        expect(typeof declared.get(modelId)).toBe("boolean");
+      }
+      expect(rules.filter((rule) => rule.config.enabled === true)).toHaveLength(enabledCount);
+    }
   });
 });
