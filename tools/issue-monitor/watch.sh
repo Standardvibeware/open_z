@@ -12,6 +12,7 @@ STATE_FILE="${STATE_FILE:-$STATE_HOME/open_z-feedback-seen.json}"
 LOG_FILE="${LOG_FILE:-$STATE_HOME/open_z-feedback.log}"
 FEEDBACK_REPO="${FEEDBACK_REPO:-zai-org/feedback}"
 WATCH_FIXTURE="${WATCH_FIXTURE:-}"
+MAX_AGE_DAYS="${MAX_AGE_DAYS:-14}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 mkdir -p "$(dirname "$STATE_FILE")"
@@ -33,6 +34,7 @@ if [[ -n "$WATCH_FIXTURE" ]]; then
         title: .value,
         html_url: "",
         body: "",
+        updated_at: (now | todateiso8601),
         labels: [{name: "type: Bug"}]
       })
   ' <"$WATCH_FIXTURE" >"$issues_json"
@@ -41,7 +43,7 @@ else
   gh api --paginate "repos/$FEEDBACK_REPO/issues?state=open&per_page=100" >"$issues_json"
 fi
 
-jq -r -f "$SCRIPT_DIR/filter.jq" "$issues_json" >"$candidates"
+jq -r --argjson maxAgeDays "$MAX_AGE_DAYS" -f "$SCRIPT_DIR/filter.jq" "$issues_json" >"$candidates"
 
 spawned=0
 while IFS=$'\t' read -r number title url; do

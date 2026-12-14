@@ -21,6 +21,7 @@ Environment:
 | `REPO_DIR` | `/mnt/data/projects/open_z` | working directory for spawned sessions |
 | `STATE_FILE` | `$XDG_STATE_HOME/open_z-feedback-seen.json` | seen-issue state |
 | `LOG_FILE` | `$XDG_STATE_HOME/open_z-feedback.log` | spawn prompt/output log |
+| `MAX_AGE_DAYS` | `14` | only issues updated within this many days |
 | `WATCH_FIXTURE` | unset | read titles from a file instead of GitHub (test mode) |
 | `FEEDBACK_REPO` | `zai-org/feedback` | owner/repo to query |
 
