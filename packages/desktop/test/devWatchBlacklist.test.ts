@@ -18,7 +18,6 @@ const generatedWatchBlacklist = [
 const workspaceWatchRoots = [
   "src",
   "../services/src",
-  "../server/src",
   "../shared/src",
   "../rpc/src",
   "../client/src",

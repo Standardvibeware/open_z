@@ -1,18 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { delimiter, dirname } from "node:path";
+import { delimiter, dirname, join, resolve } from "node:path";
 
 import { withPinnedNodePath } from "../../../scripts/mise-toolchain-env.mjs";
 
 describe("mise toolchain child environment", () => {
   it("puts the launcher Node directory first without duplicating it", () => {
-    const nodeDirectory = dirname(process.execPath);
-    const originalPath = ["/opt/homebrew/bin", nodeDirectory, "/usr/bin", nodeDirectory].join(
-      delimiter,
-    );
+    const nodeDirectory = resolve("fake-node-bin");
+    const nodeExecutablePath = join(nodeDirectory, "node");
+    const homebrewBin = resolve("homebrew-bin");
+    const usrBin = resolve("usr-bin");
+    const originalPath = [homebrewBin, nodeDirectory, usrBin, nodeDirectory].join(delimiter);
 
-    const result = withPinnedNodePath({ PATH: originalPath, KEEP_ME: "yes" }, process.execPath);
+    const result = withPinnedNodePath({ PATH: originalPath, KEEP_ME: "yes" }, nodeExecutablePath);
 
-    expect(result.PATH?.split(delimiter)).toEqual([nodeDirectory, "/opt/homebrew/bin", "/usr/bin"]);
+    expect(result.PATH?.split(delimiter)).toEqual([nodeDirectory, homebrewBin, usrBin]);
     expect(result.KEEP_ME).toBe("yes");
   });
 

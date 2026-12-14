@@ -62,6 +62,13 @@ const GENERATED_MARKDOWN_DOCS = {
   nextDecisionReview:
     "docs/testing/conversation-session-next-decision-review.md",
 };
+// FORK(open_z)：随遥测删除的 BG/TM 两条 spec 不再存在；保留缩写映射用于历史行引用，
+// 但不计入「有测试声明的 spec」，也不报告文件缺失。
+const FORK_RETIRED_AUTOMATION_SPECS = new Set([
+  "packages/desktop/test/e2e/conversation-session/background/conversation-session-background.test.ts",
+  "packages/desktop/test/e2e/conversation-session/presentation/conversation-session-agent-step-message-scope.test.ts",
+]);
+
 const MAIN_AUTOMATION_SPEC_PATH_PREFIXES = [
   "packages/desktop/test/e2e/",
   // 修复原因：App 单测退役后不能继续接纳已删 UI 文件；正文退役说明不会移除机器索引。
@@ -2156,6 +2163,7 @@ async function main() {
   const specFilesWithoutTests = [];
   const specFilesWithSkipOrOnly = [];
   for (const spec of automationSpecs.values()) {
+    if (FORK_RETIRED_AUTOMATION_SPECS.has(spec.path)) continue;
     const absolutePath = resolve(REPO_ROOT, spec.path);
     if (!(await fileExists(spec.path))) {
       missingSpecFiles.push(spec.path);
@@ -2635,7 +2643,10 @@ async function main() {
       referencedSpecFilesWithTests:
         automationSpecs.size -
         missingSpecFiles.length -
-        specFilesWithoutTests.length,
+        specFilesWithoutTests.length -
+        [...automationSpecs.values()].filter((spec) =>
+          FORK_RETIRED_AUTOMATION_SPECS.has(spec.path),
+        ).length,
       undefined: getCount(coverageStatusCounts, "undefined"),
     },
     environment: {

@@ -2078,6 +2078,8 @@ case 语义见 catalog `OP` 组（`docs/off-peak-task/spec.md` 为产品真源�
 
 ## 当前统计
 
+> FORK(open_z)：BG/TM 两条 spec 随遥测栈删除，矩阵行保留历史引用但不再计入「有测试声明的 spec」。
+
 | 范围                                | 数量 |
 | ----------------------------------- | ---: |
 | Catalog A-J 总 case                 |  195 |
@@ -2089,7 +2091,7 @@ case 语义见 catalog `OP` 组（`docs/off-peak-task/spec.md` 为产品真源�
 | missing accepted case               |   65 |
 | 自动化缩写                          |  127 |
 | 被引用自动化缩写                    |   83 |
-| 有测试声明的 spec                   |  127 |
+| 有测试声明的 spec                   |  125 |
 | 含 skip/only 的 spec                |    0 |
 | 关键剪枝规则 K                      |   11 |
 | PV4 核心协议 accepted case          |   24 |
