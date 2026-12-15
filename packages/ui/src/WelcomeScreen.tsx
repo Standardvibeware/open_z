@@ -5,12 +5,13 @@
  * 通过 useOAuth hook 驱动 OAuth 流程。
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { LoaderCircle, TriangleAlertIcon } from "lucide-react";
+import { LoaderCircle, TriangleAlertIcon, X } from "lucide-react";
 import {
   type OAuthProviderMeta,
   BIGMODEL_PROVIDER_ID,
   ZAI_PROVIDER_ID,
   ZAI_CN_PROVIDER_ID,
+  toZhOrEnLocale,
 } from "@zcode/shared";
 import {
   TID_LOGIN_REGION_SWITCH,
@@ -758,4 +759,137 @@ export function resolveLoginRetryProvider({
   providers: OAuthProviderMeta[];
 }): OAuthProviderMeta["id"] | null {
   return pendingProvider ?? lastAttemptProvider ?? providers[0]?.id ?? null;
+}
+
+const STARTUP_SPLASH_MESSAGES = {
+  "zh-CN": {
+    title: "Open Z Code",
+    tagline: "桌面端 Agent 工作台",
+    configureTitle: "开始前先配置模型",
+    configureBody: "无需登录。打开设置 → 模型 Provider 即可添加 API Key、OpenRouter 或本地 Ollama。",
+    changesTitle: "近期变化",
+    changes: [
+      "应用更名为 Open Z Code，启动后直接进入主界面。",
+      "新增 OpenRouter 三种协议入口、13 个常见云 Provider 与本地 Ollama。",
+      "移除 Web/服务端入口和上游遥测上报。",
+    ],
+    openSettings: "打开设置",
+    continue: "继续",
+  },
+  "en-US": {
+    title: "Open Z Code",
+    tagline: "Desktop agent workspace",
+    configureTitle: "Configure a model provider first",
+    configureBody:
+      "No account needed. Open Settings → Model Provider to add an API key, OpenRouter, or local Ollama.",
+    changesTitle: "Recent changes",
+    changes: [
+      "Renamed to Open Z Code and starts directly in the workspace.",
+      "Added OpenRouter (three protocols), 13 common cloud providers, and local Ollama.",
+      "Removed web/server surfaces and upstream telemetry reporting.",
+    ],
+    openSettings: "Open Settings",
+    continue: "Continue",
+  },
+} as const;
+
+export function StartupSplash({
+  onClose,
+  onOpenSettings,
+}: {
+  onClose: () => void;
+  onOpenSettings: () => void;
+}) {
+  const { locale } = useZCodeIntl();
+  const messages = STARTUP_SPLASH_MESSAGES[toZhOrEnLocale(locale)];
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  return (
+    <main className="relative h-full min-h-dvh overflow-hidden bg-background text-foreground">
+      <ThemeHeroVisual className="absolute inset-0" />
+      <div className="pointer-events-none absolute left-0 top-0 right-0 z-10 flex h-12 items-center [app-region:drag] platform-windows-desktop:right-[134px] platform-linux-desktop:right-[134px]" />
+      <DesktopOverlayWindowControls />
+      <div className="relative z-10 flex h-dvh flex-col items-center overflow-y-auto px-4 pb-6 pt-14 sm:px-6">
+        <div className="flex w-full flex-1 shrink-0 items-center justify-center py-6">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="startup-splash-title"
+            className="relative flex w-full max-w-md shrink-0 flex-col gap-6 rounded-2xl bg-background p-8 text-ui-base/relaxed text-foreground shadow-md sm:p-10"
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={messages.continue}
+              className="absolute right-4 top-4 rounded-md p-1.5 text-foreground-subtle transition-colors hover:bg-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+
+            <header className="flex flex-col items-center gap-3 text-center">
+              <div
+                className="relative flex size-16 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,#000000_0%,#151718_100%)] text-[#ffffff] shadow-lg/20 before:pointer-events-none before:absolute before:inset-0 before:rounded-2xl before:border before:border-[rgba(255,255,255,0.1)]"
+                aria-hidden="true"
+              >
+                <ZCodeAboutLogo className="h-auto w-10" />
+              </div>
+              <div className="space-y-1">
+                <h1 id="startup-splash-title" className="text-ui-xl font-semibold tracking-tight">
+                  {messages.title}
+                </h1>
+                <p className="text-ui-base/relaxed text-foreground-subtle">{messages.tagline}</p>
+              </div>
+            </header>
+
+            <section className="space-y-1.5 rounded-xl border border-border bg-surface/70 p-4 text-left">
+              <h2 className="text-ui-base font-medium text-foreground">{messages.configureTitle}</h2>
+              <p className="text-ui-base/relaxed text-foreground-subtle">{messages.configureBody}</p>
+            </section>
+
+            <section className="space-y-2 text-left">
+              <h2 className="text-ui-base font-medium text-foreground">{messages.changesTitle}</h2>
+              <ul className="space-y-1.5 text-ui-sm/relaxed text-foreground-subtle">
+                {messages.changes.map((change) => (
+                  <li key={change} className="flex gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 size-1 shrink-0 rounded-full bg-foreground-subtlest"
+                    />
+                    <span>{change}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <div className="flex flex-col gap-2 pt-1">
+              <Button
+                type="button"
+                size="lg"
+                className="h-10 w-full rounded-lg text-ui-base font-medium"
+                onClick={onOpenSettings}
+              >
+                {messages.openSettings}
+              </Button>
+              <Button
+                type="button"
+                size="lg"
+                variant="outline"
+                className="h-10 w-full rounded-lg text-ui-base font-medium"
+                onClick={onClose}
+              >
+                {messages.continue}
+              </Button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  );
 }

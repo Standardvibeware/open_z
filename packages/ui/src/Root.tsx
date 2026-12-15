@@ -53,11 +53,7 @@ import { SettingsPage } from "@/SettingsPage.js";
 import { setPendingSettingsSectionIntent } from "@/lib/settingsNavigation.js";
 import { CodingPlanUpgradeDialogProvider } from "@/settings/CodingPlanUpgradeDialogProvider.js";
 import { RewardsProvider } from "@/rewards/RewardsProvider.js";
-import {
-  CredentialStoreRecovery,
-  WelcomeScreen,
-  type LoginCompleteReason,
-} from "@/WelcomeScreen.js";
+import { CredentialStoreRecovery, StartupSplash, WelcomeScreen } from "@/WelcomeScreen.js";
 import { useCredentialStoreRecovery } from "@/hooks/useCredentials.js";
 import { setDefaultFileDisplayBasePath } from "@/lib/fileDisplay.js";
 import {
@@ -128,7 +124,7 @@ import type {
 import { DEFAULT_LUCIDE_STROKE_WIDTH } from "@/components/icons/windowIcons.js";
 
 type WelcomeScreenOpenReason =
-  | "startup-provider-required"
+  | "startup-splash"
   | "manual-login"
   | "provider-request"
   | "logout-provider-required"
@@ -584,12 +580,10 @@ function RootInner({
       setLoginEntryOpen: (open) => {
         setWelcomeScreenOpenReason((currentReason) => {
           if (open) {
-            return "startup-provider-required";
+            // FORK(open_z)：启动说明页可关闭，JWT 过期提示保持优先。
+            return currentReason === "session-expired" ? currentReason : "startup-splash";
           }
-          // JWT 过期提示确认后会先写入 session-expired，随后 provider
-          // 启动门禁以 open=false 收尾。这里若无条件清空，会覆盖重新登录页并回到工作区。
-          // 门禁只能关闭自己拥有的启动登录态，不能清理其它交互来源的 reason。
-          return currentReason === "startup-provider-required" ? null : currentReason;
+          return currentReason === "startup-splash" ? null : currentReason;
         });
       },
     });
@@ -598,13 +592,9 @@ function RootInner({
     providerStartupSyncPending,
     providerAvailabilityStartupCheckCompleted,
   });
-  const isStartupProviderLoginEntryOpen = welcomeScreenOpenReason === "startup-provider-required";
-  // 首次安装时 provider 登录入口判定晚于 workspace 注入，ChatView 会先 mount 并触发草稿预热。
-  // 这里把 provider 启动检查纳入 workspace 恢复门禁，避免未连接账号前启动 ZCode session。
+  // 启动说明页不阻塞 workspace 恢复/创建，关闭后可直接进入工作区。
   const canRestoreWorkspaceSession =
-    !isResolvingStartupAuthState &&
-    !isResolvingProviderStartupState &&
-    !isStartupProviderLoginEntryOpen;
+    !isResolvingStartupAuthState && !isResolvingProviderStartupState;
   const workspacePersistenceGate = useMemo<WorkspacePersistenceGate>(
     () => ({ canPersist: false, restoreFailed: false }),
     [],
@@ -674,7 +664,6 @@ function RootInner({
     handleSelectProject,
     handleSelectConversationWorkspace,
     handleResolveConversationWorkspace,
-    handleEnsureConversationWorkspace,
     handleCreateConversationTask,
     handleOpenWorkspace,
     handleOpenFolderFromWorkspaceMenu,
@@ -1120,7 +1109,6 @@ function RootInner({
         isRestoring,
         isBootstrappingInitialWorkspace,
       }) ||
-      isStartupProviderLoginEntryOpen ||
       workspaceShellPath ||
       isSettingsTabActive ||
       !allowOpenWorkspace ||
@@ -1172,7 +1160,6 @@ function RootInner({
     isResolvingStartupAuthState,
     isRestoring,
     isSettingsTabActive,
-    isStartupProviderLoginEntryOpen,
     services.fileService,
     setWorkspaceActionError,
     tabStoreApi,
@@ -1202,37 +1189,21 @@ function RootInner({
   const handleOpenLoginEntry = useCallback(() => {
     setWelcomeScreenOpenReason("manual-login");
   }, []);
-  const handleWelcomeScreenComplete = useCallback(
-    async (reason: LoginCompleteReason) => {
-      await refreshAppSettings();
-      if (
-        welcomeScreenOpenReason !== "startup-provider-required" ||
-        workspaceShellPath ||
-        !allowOpenWorkspace
-      ) {
-        setWelcomeScreenOpenReason(null);
-        return;
-      }
-
-      try {
-        await handleEnsureConversationWorkspace();
-      } catch (error) {
-        logger.error("[Root] 登录后创建默认 workspace 失败", {
-          error,
-          reason,
-        });
-      } finally {
-        setWelcomeScreenOpenReason(null);
-      }
-    },
-    [
-      allowOpenWorkspace,
-      handleEnsureConversationWorkspace,
-      refreshAppSettings,
-      welcomeScreenOpenReason,
-      workspaceShellPath,
-    ],
-  );
+  const handleWelcomeScreenComplete = useCallback(async () => {
+    await refreshAppSettings();
+    setWelcomeScreenOpenReason(null);
+  }, [refreshAppSettings]);
+  const handleCloseStartupSplash = useCallback(() => {
+    setWelcomeScreenOpenReason((currentReason) =>
+      currentReason === "startup-splash" ? null : currentReason,
+    );
+  }, []);
+  const handleOpenSettingsFromSplash = useCallback(() => {
+    setWelcomeScreenOpenReason((currentReason) =>
+      currentReason === "startup-splash" ? null : currentReason,
+    );
+    tabStoreApi.getState().openSettingsTab();
+  }, [tabStoreApi]);
   const remoteProjectIntentEpoch = useRef(0);
   const [remoteProjectSelection, setRemoteProjectSelection] = useState<{
     host: RemoteProjectHost;
@@ -1474,6 +1445,21 @@ function RootInner({
             之前阻塞恢复 tab / 初始 workspace 注入时重新渲染纯文字“加载中...”，所以启动被拆成两套 loading。
             这里复用同一套 SVG 启动画面，只把文案保留到 aria-label，保证视觉始终连续且不牺牲可访问性。 */}
         <RootStartupLoading label={loadingLabel} />
+      </RootShell>
+    );
+  }
+
+  if (welcomeScreenOpenReason === "startup-splash") {
+    return (
+      <RootShell>
+        {rootModelSelectionErrorNode}
+        {requestSecurityBridgeNode}
+        {remoteConnectionDialog}
+        {directoryBrowserDialog}
+        <StartupSplash
+          onClose={handleCloseStartupSplash}
+          onOpenSettings={handleOpenSettingsFromSplash}
+        />
       </RootShell>
     );
   }

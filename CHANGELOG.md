@@ -3,7 +3,7 @@
 ## 2026-12-14 — Open Z Code app name and direct startup
 
 - Renamed desktop product identity and visible app branding from `ZCode` to `Open Z Code` (Preview/Dev variants: `Open Z Code Preview` / `Open Z Code Dev`) across product metadata, window titles, About/menus/tray labels, alert text, accessibility labels, and app-name locale strings.
-- Removed the startup login/provider-availability gate: the main workspace and Settings now load without requiring Z.AI account login or a configured provider; login/API-key entry remains available from Settings independently of model selection.
+- Replaced the forced intro login gate with a closable `StartupSplash` shown only when no account and no usable provider are configured. It shows the app name, a Settings → Model Provider instruction, a very brief recent-changes list, and Open Settings/Continue actions; login/API-key entry remains available from Settings independently of model selection.
 - Fixed Windows native-search ZIP extraction to use system `bsdtar.exe` when available (PowerShell `Expand-Archive` overload failure on runners); hardened macOS release packaging with Spotlight indexing disabled during DMG creation and `macos-15-intel` for x64 builds.
 
 ## 2026-12-14 — README aligned with base ZCode presentation
