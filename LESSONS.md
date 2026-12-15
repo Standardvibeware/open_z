@@ -56,3 +56,32 @@ Prevent: When a feature stack is removed, audit E2E assertions and fixtures alon
 Symptom: `verify:pre-push` ran lint/architecture/engineering but no typecheck/desktop build/boot gate; after dev boot `pnpm typecheck` fails TS6305 from stale app-navigation tsbuildinfo.
 Fix: Added `pnpm typecheck` and `pnpm verify:desktop` (production build + `scripts/check-desktop-boot.mjs` isolated Xvfb boot/renderer gate) to `verify:pre-push`; repair command `pnpm exec tsc -b packages/desktop/tsconfig.app-navigation.json --force` documented.
 Prevent: Run `pnpm verify:desktop` or full `pnpm verify:pre-push` before pushing desktop/UI changes; keep boot gate after typecheck in pre-push order.
+
+## [2026-12-14] Clean-clone bootstrap failed on missing @zcode/telemetry
+Symptom: CI `pnpm bootstrap` failed building `@zcode/bootstrap` with TS2307 `Cannot find module '@zcode/telemetry'`; local builds passed because a stale workspace symlink existed in `apps/zcode-cli/packages/bootstrap/node_modules/@zcode`.
+Root cause: Fork's bootstrap package imports `@zcode/telemetry` but did not declare it in `package.json`; local node_modules happened to retain an old symlink from before the telemetry shim, while `pnpm install` on a clean runner only links declared dependencies.
+Fix: Added `"@zcode/telemetry": "workspace:*"` to `apps/zcode-cli/packages/bootstrap/package.json` and regenerated `pnpm-lock.yaml` (`5314f986`).
+Prevent: Verify clean checkout with `pnpm install --frozen-lockfile` / CI before trusting local workspace builds; never rely on stale node_modules symlinks for workspace dependencies.
+
+## [2026-12-14] Windows native-search extraction failed in PowerShell Expand-Archive
+Symptom: Both Windows release jobs failed `prepare:runtime-assets:prepare:native-search` with `Failed to locate ugrep.exe in extracted archive` and PowerShell `Cannot find an overload for "ExtractToDirectory" and the argument count: "3"`.
+Root cause: `scripts/prebuilt-binary-extract.mjs` called `powershell.exe Expand-Archive -Force`; the runner's PowerShell module/API combination lacks the 3-arg `ZipFileExtensions::ExtractToDirectory` overload used by `-Force`, so extraction produced nothing.
+Fix: Prefer Windows system `C:\Windows\System32\tar.exe -xf archive -C extractDir` (bsdtar supports zip) when present; keep PowerShell as fallback.
+Prevent: For Windows archive extraction in CI prefer bsdtar `System32\tar.exe`; test the prepare step on native Windows runner, not only Linux.
+
+## [2026-12-14] macOS x64 DMG build failed with hdiutil unable to eject
+Symptom: Workflow `49432631648` macos-x64 job failed at dmgbuild: `hdiutil: couldn't eject "disk4" - Resource busy`; macos-arm64 succeeded.
+Root cause: macOS CI disk image detach busy condition (Spotlight indexing/runner I/O) during DMG creation on `macos-26-intel`.
+Fix: Added workflow step `sudo mdutil -a -i off || true` for macOS jobs and switched x64 runner to `macos-15-intel`; subsequent run `49439553079` launched.
+Prevent: Disable Spotlight indexing before macOS DMG packaging on CI; if DMG attach/eject remains flaky, retry failed job or use alternative macOS runner image.
+
+## [2026-12-14] First push to brand-new remote failed pre-push affected-test baseline
+Symptom: First push to empty `Standardvibeware/open_z` passed typecheck/lint/docs/architecture/desktop gates then failed `test:engineering:affected --scope push`: `无法解析基线或提交 origin/staging`.
+Root cause: First push has no remote SHA; `firstPushBase()` requires `origin/staging` unless `ZCODE_PRE_PUSH_BASE` is set.
+Fix: Pushed with `ZCODE_PRE_PUSH_BASE=db2d0a74 git push -u origin main`; repo-local helper selected Standardvibeware credential and push succeeded.
+Prevent: On first push to a new remote pass a valid prior commit as `ZCODE_PRE_PUSH_BASE`; after main exists normal push baseline resolves.
+
+## [2026-12-14] Renaming app to spaces broke asset names and checksum expectations
+Symptom: Product name `Open Z Code` caused electron-builder artifact files with spaces; GitHub release upload sanitizes asset names by replacing spaces with dots (`Open.Z.Code-4.2.0-linux-x86_64.AppImage`), while `sha256sum` output still names the local spaced file.
+Fix: Release asset deletion/upload scripts must use the dotted asset name; final `SHA256SUMS` should be rewritten from actual release asset names.
+Prevent: When productName contains spaces, account for GitHub asset-name normalization in workflow upload/checksum merging and user download instructions.

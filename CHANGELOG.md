@@ -1,5 +1,15 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — GitHub release and desktop release workflow
+
+- Published private GitHub Release `v4.2.0-open_z` (`open_z v4.2.0`, release id `482461465`) on `Standardvibeware/open_z`; tag `v4.2.0-open_z` was moved to `b41081c3`.
+- Added `.github/workflows/release-desktop.yml` (`workflow_dispatch`, contents: write): builds macOS arm64 (`macos-26`), macOS x64 (`macos-15-intel`), Windows x64/arm64 (`windows-2022`), uploads DMG/ZIP/EXE assets, then merges per-asset checksums into `SHA256SUMS`.
+- Fixed clean-clone/CI bootstrap build by declaring `@zcode/telemetry` as a workspace dependency of `@zcode/bootstrap` and updating `pnpm-lock.yaml` (`5314f986`); local stale node_modules symlink had hidden the missing dependency.
+- Fixed Windows native-search extraction to use `C:\Windows\System32\tar.exe` (bsdtar) before PowerShell `Expand-Archive` (`d2d4216e`); hardened macOS packaging with Spotlight indexing disabled and `macos-15-intel` for x64 after `hdiutil couldn't eject` busy failures (`49432631648`).
+- Uploaded splash-enabled Linux AppImage `Open.Z.Code-4.2.0-linux-x86_64.AppImage` (sha256 `b72dee90dc1d1dcc99fabc9573df8b10202ce4411d0d2ae620e6e91df081e867`) to the release. GitHub converts spaces in asset names to dots on upload; `SHA256SUMS` still needs final merge with the actual asset names after workflow run `49439553079` completes.
+- Earlier release workflow run `49432631648` result before fixes: `macos-arm64` succeeded; Windows x64/arm64 failed at native-search extraction; `macos-x64` failed at DMG creation (busy `hdiutil` eject). Latest workflow run `49439553079` was in progress when continuity notes were written.
+- Installed local Fedora package `mingw64-gcc-c++` for cross-building the Windows runtime host; local Windows bundle still fails at `prepare:preinstalled-entry-shim` (CMake requires MSVC), so Windows installers are built by native GitHub runners. Local Linux bundle still exits non-zero at `.deb` fpm Ruby `libcrypt.so.1` after producing the AppImage.
+
 ## 2026-12-14 — Open Z Code app name and direct startup
 
 - Renamed desktop product identity and visible app branding from `ZCode` to `Open Z Code` (Preview/Dev variants: `Open Z Code Preview` / `Open Z Code Dev`) across product metadata, window titles, About/menus/tray labels, alert text, accessibility labels, and app-name locale strings.
