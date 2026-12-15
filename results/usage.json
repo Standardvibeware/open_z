@@ -273,8 +273,43 @@
         "reasoningTokens": 7537
       },
       "logPath": "/mnt/data/projects/open_z_eval/results/raw-logs/07-sort.log"
+    },
+    {
+      "taskId": "08-calculator",
+      "note": "optimized-prompt",
+      "startedAt": "2026-12-15T03:05:28.171Z",
+      "endedAt": "2026-12-15T03:06:58.550Z",
+      "cliExit": 0,
+      "cliSignal": null,
+      "testsIntact": true,
+      "verifyPassed": true,
+      "verifyOutput": "",
+      "sessions": [
+        {
+          "file": "model-io-sess_2a34c6fa-c764-45fb-946f-335c2610b8ce.jsonl",
+          "sessionId": "sess_2a34c6fa-c764-45fb-946f-335c2610b8ce",
+          "model": "deepseek-v4.1-flash",
+          "provider": "opencode-go",
+          "turns": 2,
+          "usage": {
+            "inputTokens": 24018,
+            "outputTokens": 7454,
+            "totalTokens": 31472,
+            "cacheReadTokens": 8192,
+            "reasoningTokens": 6019
+          }
+        }
+      ],
+      "usage": {
+        "inputTokens": 24018,
+        "outputTokens": 7454,
+        "totalTokens": 31472,
+        "cacheReadTokens": 8192,
+        "reasoningTokens": 6019
+      },
+      "logPath": "/mnt/data/projects/open_z_eval/results/raw-logs/08-calculator.log"
     }
   ],
-  "usedTokens": 343288,
-  "remainingTokens": 656712
+  "usedTokens": 374760,
+  "remainingTokens": 625240
 }
