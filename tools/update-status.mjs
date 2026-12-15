@@ -54,7 +54,7 @@ lines.push(
   "",
   "## Provider credential tests",
   "",
-  "Pending: z.ai, OpenRouter, and 1min.ai paths are verified separately from the Rust code-task budget.",
+  "See [providers.md](providers.md): OpenRouter all 3 protocol templates PASS; z.ai paths reach provider but account quota/balance returns HTTP 429; 1min.ai custom OpenAI-compatible endpoint PASS with <=23 core tools (fails at 400 with 159 tools due 128-item array limit).",
   "",
 );
 writeFileSync(join(root, "results/status.md"), lines.join("\n"));
