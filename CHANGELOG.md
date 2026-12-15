@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — Open Z Code Rust port evaluation and provider smoke
+
+- Configured scratch Open Z test data (`~/.zcode-open-z-test`) with `opencode-go` / `opencode-go-chat` (`deepseek-v4.1-flash`, reasoning high) and verified CLI prompt `OK`.
+- Ran 10 incremental Rust port tasks on branch `eval/rust-gnu` of `Standardvibeware/open_z`: hello, echo, cat, wc, head, factor, sort, calculator, tr, checkers. All **10/10 passed**; total eval usage **466,548 / 1,000,000 tokens** (including initial 31,799 smoke). Task 10 needed one compile-fix retry. Branch was pushed after each passing task; results in `/mnt/data/projects/open_z_eval/results/` (latest branch commit `b8fa048`).
+- Provider credential smoke tests recorded in eval branch `results/providers.md`: OpenRouter chat/messages/responses all pass; z.ai paths reach provider but return 429 quota/balance errors; 1min.ai custom OpenAI-compatible provider (`https://api.1min.ai/openai/v1`, `gpt-4o-mini`) passes with core tools but returns 400 when 159 tools exceed its 128-item array limit.
+
 ## 2026-12-14 — Release workflow completed and checksums finalized
 
 - GitHub Actions run `49439553079` succeeded for all matrix jobs: `macos-arm64`, `macos-x64`, `windows-arm64`, `windows-x64`, and checksums.
