@@ -1,0 +1,70 @@
+{
+  "budgetTokens": 1000000,
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "runs": [
+    {
+      "taskId": "smoke-config",
+      "note": "initial OpenCode Go provider smoke via Open Z CLI (Reply with exactly: OK)",
+      "sessions": [
+        {
+          "file": "model-io-sess_cf5d9441-f2f9-4d65-824c-2b27446acaad.jsonl",
+          "sessionId": "sess_cf5d9441-f2f9-4d65-824c-2b27446acaad",
+          "model": "deepseek-v4.1-flash",
+          "provider": "opencode-go",
+          "turns": 1,
+          "usage": {
+            "inputTokens": 31789,
+            "outputTokens": 10,
+            "totalTokens": 31799,
+            "cacheReadTokens": 0,
+            "reasoningTokens": 7
+          }
+        }
+      ],
+      "usage": {
+        "inputTokens": 31789,
+        "outputTokens": 10,
+        "totalTokens": 31799,
+        "cacheReadTokens": 0,
+        "reasoningTokens": 7
+      }
+    },
+    {
+      "taskId": "01-hello",
+      "note": "first-pass",
+      "startedAt": "2026-12-15T02:31:41.676Z",
+      "endedAt": "2026-12-15T02:33:07.478Z",
+      "cliExit": 0,
+      "cliSignal": null,
+      "testsIntact": true,
+      "verifyPassed": true,
+      "verifyOutput": "",
+      "sessions": [
+        {
+          "file": "model-io-sess_e804c1f4-ed98-4014-892e-e817b62148e0.jsonl",
+          "sessionId": "sess_e804c1f4-ed98-4014-892e-e817b62148e0",
+          "model": "deepseek-v4.1-flash",
+          "provider": "opencode-go",
+          "turns": 3,
+          "usage": {
+            "inputTokens": 139963,
+            "outputTokens": 354,
+            "totalTokens": 140317,
+            "cacheReadTokens": 93312,
+            "reasoningTokens": 15
+          }
+        }
+      ],
+      "usage": {
+        "inputTokens": 139963,
+        "outputTokens": 354,
+        "totalTokens": 140317,
+        "cacheReadTokens": 93312,
+        "reasoningTokens": 15
+      },
+      "logPath": "/mnt/data/projects/open_z_eval/results/raw-logs/01-hello.log"
+    }
+  ],
+  "usedTokens": 172116,
+  "remainingTokens": 827884
+}
