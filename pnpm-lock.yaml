@@ -369,6 +369,9 @@ importers:
       '@zcode/shared':
         specifier: workspace:*
         version: link:../../../../packages/shared
+      '@zcode/telemetry':
+        specifier: workspace:*
+        version: link:../telemetry
       diff:
         specifier: ^9.0.0
         version: 9.0.0
