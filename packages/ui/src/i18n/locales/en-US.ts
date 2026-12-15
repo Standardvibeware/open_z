@@ -2017,7 +2017,7 @@ const enUS: Record<string, string> = {
   "welcome.loggingIn": "Logging in...",
   "welcome.loginFailed": "Login failed",
   "login.title": "Welcome to Open Z Code",
-  "login.description": "Log in to Z.AI to start using ZCode",
+  "login.description": "Log in to Z.AI to start using Open Z Code",
   "login.copyright": "© 2026 ZCode All rights reserved.",
   "login.agreement.prefix": "By signing in, you agree to our",
   "login.agreement.conjunction": "and",

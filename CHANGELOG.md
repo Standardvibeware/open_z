@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — Open Z Code app name and direct startup
+
+- Renamed desktop product identity and visible app branding from `ZCode` to `Open Z Code` (Preview/Dev variants: `Open Z Code Preview` / `Open Z Code Dev`) across product metadata, window titles, About/menus/tray labels, alert text, accessibility labels, and app-name locale strings.
+- Removed the startup login/provider-availability gate: the main workspace and Settings now load without requiring Z.AI account login or a configured provider; login/API-key entry remains available from Settings independently of model selection.
+- Fixed Windows native-search ZIP extraction to use system `bsdtar.exe` when available (PowerShell `Expand-Archive` overload failure on runners); hardened macOS release packaging with Spotlight indexing disabled during DMG creation and `macos-15-intel` for x64 builds.
+
 ## 2026-12-14 — README aligned with base ZCode presentation
 
 - Replaced the custom open_z SVG banner and shields.io badges with the upstream ZCode centered logo header (`public/logo/icons/1024x1024.png`), plain metadata line, compact navigation, and language switch; removed `docs/assets/readme-banner.svg`.

@@ -1839,7 +1839,7 @@ const zhCN: Record<string, string> = {
   "welcome.loggingIn": "登录中...",
   "welcome.loginFailed": "登录失败",
   "login.title": "欢迎来到 Open Z Code",
-  "login.description": "登录 Z.AI，开始使用 ZCode",
+  "login.description": "登录 Z.AI，开始使用 Open Z Code",
   "login.copyright": "© 2026 北京智谱华章科技股份有限公司",
   "login.agreement.prefix": "登录即表示同意",
   "login.agreement.conjunction": "和",

@@ -54,7 +54,9 @@ export function useProviderAvailabilityLoginEntryGuard({
         : modelSelectionView;
       const availability = resolveProviderAvailabilityState({ modelSelectionView: refreshedView });
       const { hasUsableProvider, providerCount } = availability;
-      const shouldOpenLoginEntry = !providerFamilyDomain || (!user && !hasUsableProvider);
+      // FORK(open_z)：启动主界面不再依赖登录或 Provider 选择；登录入口和 API Key/Provider
+      // 配置统一在设置页中完成，避免未配置远端账号时把应用挡在 WelcomeScreen。
+      const shouldOpenLoginEntry = false;
 
       // 未登录且没有可用模型配置时必须引导用户连接账号或填写 API Key。
       // 启动检查、API Key 设置回流等入口统一走这里，避免各处复制判断后语义分叉。

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import {
   chmodSync,
   copyFileSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -39,6 +40,13 @@ export function extractPrebuiltArchive({ archivePath, archiveExt, extractDir, cw
   mkdirSync(extractDir, { recursive: true });
   if (archiveExt === "zip") {
     if (process.platform === "win32") {
+      // Windows PowerShell 的 Expand-Archive 在 runner 的 PowerShell 模块组合下会因
+      // ZipFileExtensions::ExtractToDirectory 的重载缺失失败；优先使用系统自带 bsdtar。
+      const systemTar = join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
+      if (existsSync(systemTar)) {
+        runCommand(systemTar, ["-xf", archivePath, "-C", extractDir], { cwd });
+        return;
+      }
       runCommand("powershell.exe", [
         "-NoProfile",
         "-NonInteractive",
