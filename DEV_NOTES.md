@@ -8,7 +8,7 @@ Private GitHub fork `Standardvibeware/open_z` of [zai-org/ZCode](https://github.
 
 - `main` is at `b41081c3` (`feat: replace startup login with closable splash`), pushed to `origin/main` at `https://github.com/Standardvibeware/open_z.git`.
 - The old mistaken repo `altpersona/open_z` still exists; origin was switched to Standardvibeware. Do not delete it without explicit user confirmation.
-- Published GitHub release: `v4.2.0-open_z` (`open_z v4.2.0`), release id `482461465`, tag moved to `b41081c3`. Assets currently include the splash-enabled Linux AppImage (`Open.Z.Code-4.2.0-linux-x86_64.AppImage`, sha256 `b72dee90dc1d1dcc99fabc9573df8b10202ce4411d0d2ae620e6e91df081e867`) and source archives. macOS/Windows assets and final `SHA256SUMS` were still being produced by workflow run `49439553079` when these notes were written.
+- Published GitHub release: `v4.2.0-open_z` (`open_z v4.2.0`), release id `482461465`, tag at `b41081c3`. Workflow run `49439553079` succeeded (macos-arm64, macos-x64, windows-arm64, windows-x64, checksums). Release assets: `Open.Z.Code-4.2.0-linux-x86_64.AppImage` (sha256 `b72dee90dc1d1dcc99fabc9573df8b10202ce4411d0d2ae620e6e91df081e867`), `Open.Z.Code-4.2.0-mac-arm64.{dmg,zip}`, `Open.Z.Code-4.2.0-mac-x64.{dmg,zip}`, `Open.Z.Code-4.2.0-win-{arm64,x64}.exe`, per-asset `.sha256` files, and finalized `SHA256SUMS` with dotted asset names matching GitHub downloads. macOS/Windows/Linux artifacts are unsigned.
 - Modification charter/sync policy: `FORK.md`. Detailed SDD ledger: `.superpowers/sdd/2026-11-22-open-z-fork/progress.md` (gitignored, source of truth for history). Plan: `docs/superpowers/plans/2026-11-22-open-z-fork.md`.
 
 ## Decisions that still hold (and why)
@@ -50,11 +50,11 @@ Private GitHub fork `Standardvibeware/open_z` of [zai-org/ZCode](https://github.
 
 ## Active work / release state (2026-12-14)
 
-- Workflow run `49439553079` (triggered on `b41081c3` after fixes) was in progress at notes time; background watch task `bexnkihh0`; logs `/tmp/claude-1000/-mnt-data-projects-open-z/8d3416a6-1ba1-49cf-9a99-7327062dcc73/tasks/bexnkihh0.output`.
-- Prior workflow run `49432631648`: macos-arm64 succeeded; Windows x64/arm64 failed at `prepare:native-search` (`Expand-Archive` PowerShell overload error); macos-x64 failed DMG build with `hdiutil couldn't eject disk - Resource busy`. Fixes: `prebuilt-binary-extract.mjs` system tar, workflow `macos-15-intel` + `sudo mdutil -a -i off`, committed in `d2d4216e`.
-- Release asset naming: GitHub sanitizes spaces in uploaded asset names to dots (`Open.Z.Code-4.2.0-linux-x86_64.AppImage`), while `sha256sum`/`.sha256` files still contain `Open Z Code-...` names. `SHA256SUMS` upload failed once with 422 `already_exists` because old asset existed; fix/update `SHA256SUMS` after workflow completes using actual dotted asset names.
-- Local release asset upload scripts are in `/tmp` (`update_linux_asset_splash.mjs`, `create_github_release.mjs`, `trigger_workflow.mjs`, `fetch_job_log.mjs`); durable operations are documented here/CHANGELOG. Stored token for Standardvibeware is in `~/.git-credentials` under username `x-access-token`; repo-local helper `.git/git-credential-open-z.mjs` selects it. Global `gh` auth remains `altpersona`.
-- Local environment: `mingw64-gcc-c++` installed 2026-12-14 for cross-compiling Windows runtime host; local `pnpm bundle:desktop --os win` still fails at `prepare:preinstalled-entry-shim` because CMakeLists requires MSVC, so use GitHub Actions native Windows runners for Windows installers.
+- Release workflow completed successfully: run `49439553079` (all four build jobs + checksums) produced macOS arm64/x64 and Windows arm64/x64 assets on release `v4.2.0-open_z`; `SHA256SUMS` finalized via API with dotted asset names and current Linux AppImage hash `b72dee...`.
+- Prior workflow run `49432631648` failures (Windows `Expand-Archive`, macOS x64 `hdiutil` busy) were fixed in `d2d4216e` (`prebuilt-binary-extract.mjs` System32 bsdtar; workflow Spotlight off + `macos-15-intel`).
+- GitHub sanitizes spaces in uploaded asset names to dots (`Open.Z.Code-...`); per-asset `.sha256` helper files remain on the release with spaced local names, while combined `SHA256SUMS` uses actual dotted asset names.
+- Local release scripts are in `/tmp` (`finalize_release.mjs`, `update_linux_asset_splash.mjs`, `create_github_release.mjs`, `trigger_workflow.mjs`, `fetch_job_log.mjs`). Stored token for Standardvibeware is in `~/.git-credentials` under username `x-access-token`; repo-local helper `.git/git-credential-open-z.mjs` selects it. Global `gh` auth remains `altpersona`.
+- Local environment: `mingw64-gcc-c++` installed 2026-12-14; local `pnpm bundle:desktop --os win` still fails at MSVC-only `prepare:preinstalled-entry-shim`; use GitHub Actions native Windows runners for installers. Local Linux bundle exits non-zero at deb fpm missing `libcrypt.so.1` after producing AppImage.
 
 ## Gotchas / environment facts (Machine B)
 

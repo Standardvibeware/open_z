@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-14 — Release workflow completed and checksums finalized
+
+- GitHub Actions run `49439553079` succeeded for all matrix jobs: `macos-arm64`, `macos-x64`, `windows-arm64`, `windows-x64`, and checksums.
+- Release `v4.2.0-open_z` now includes all desktop assets: `Open.Z.Code-4.2.0-linux-x86_64.AppImage`, `Open.Z.Code-4.2.0-mac-arm64.dmg/.zip`, `Open.Z.Code-4.2.0-mac-x64.dmg/.zip`, `Open.Z.Code-4.2.0-win-arm64.exe`, `Open.Z.Code-4.2.0-win-x64.exe`, per-asset `.sha256` files, and finalized `SHA256SUMS` with hashes matching the actual dotted GitHub asset names (Linux splash-enabled hash `b72dee90dc1d1dcc99fabc9573df8b10202ce4411d0d2ae620e6e91df081e867`).
+- Updated release body with all assets and unsigned-build notes.
+
 ## 2026-12-14 — GitHub release and desktop release workflow
 
 - Published private GitHub Release `v4.2.0-open_z` (`open_z v4.2.0`, release id `482461465`) on `Standardvibeware/open_z`; tag `v4.2.0-open_z` was moved to `b41081c3`.
