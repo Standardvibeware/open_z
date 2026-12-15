@@ -19,6 +19,7 @@ import {
   OnboardingMigrationStep,
   OnboardingSessionsStep,
   OnboardingFinishStep,
+  type OnboardingMigrationFailureDetail,
   type OnboardingWorkspaceCandidate,
 } from "@/onboarding/OnboardingFlowParts.js";
 import { OnboardingAgentsFileStep } from "@/onboarding/OnboardingAgentsFileStep.js";
@@ -263,6 +264,63 @@ export function OnboardingDialog(props: {
       : finishExecution.finished
         ? 100
         : 0;
+  const migrationFailureDetails = useMemo<OnboardingMigrationFailureDetail[]>(() => {
+    const details = [...finishExecution.failures];
+    const result = settingsSync.state.result;
+    for (const task of result?.taskResults ?? []) {
+      const itemFailures = [
+        ...(task.skillResults ?? [])
+          .filter((item) => item.status === "failed")
+          .map((item) => ({ name: item.name, errorMessage: item.errorMessage })),
+        ...(task.commandResults ?? [])
+          .filter((item) => item.status === "failed")
+          .map((item) => ({ name: item.name, errorMessage: item.errorMessage })),
+        ...(task.pluginResults ?? [])
+          .filter((item) => item.status === "failed")
+          .map((item) => ({ name: item.name, errorMessage: item.errorMessage })),
+        ...(task.mcpServerResults ?? [])
+          .filter((item) => item.status === "failed")
+          .map((item) => ({ name: item.name, errorMessage: item.errorMessage })),
+      ];
+      if (itemFailures.length > 0) {
+        for (const item of itemFailures) {
+          details.push({
+            stage: "settings",
+            label: `${task.agent} / ${task.category} · ${item.name}`,
+            message:
+              item.errorMessage?.trim() ||
+              intl.formatMessage({ id: "onboarding.finish.detailsUnknownError" }),
+          });
+        }
+      } else if (task.failedCount > 0) {
+        details.push({
+          stage: "settings",
+          label: `${task.agent} / ${task.category}`,
+          message:
+            settingsSync.state.workspaceRequiredCount > 0
+              ? intl.formatMessage({ id: "onboarding.finish.detailsWorkspaceRequired" })
+              : intl.formatMessage(
+                  { id: "onboarding.finish.detailsFailedCount" },
+                  { count: String(task.failedCount) },
+                ),
+        });
+      }
+    }
+    if (settingsSync.state.error) {
+      details.push({
+        stage: "settings",
+        label: "settings-sync",
+        message: settingsSync.state.error,
+      });
+    }
+    return details;
+  }, [
+    finishExecution.failures,
+    intl,
+    settingsSync.state.error,
+    settingsSync.state.result,
+    settingsSync.state.workspaceRequiredCount,
+  ]);
 
   const stepMessageKey = getOnboardingStepMessageKey(wizardStep);
   const dialogTitle = intl.formatMessage({ id: `onboarding.step.${stepMessageKey}` });
@@ -292,8 +350,15 @@ export function OnboardingDialog(props: {
     if (currentIndex <= 0) {
       return;
     }
+    // 迁移已完成后返回上一步会清空结果，避免再次进入 Migration 时沿用旧结果而无法按新选择重跑。
+    if (wizardStep === "migration") {
+      if (finishExecution.running) {
+        return;
+      }
+      resetFinishExecution();
+    }
     setWizardStep(ONBOARDING_STEP_ORDER[currentIndex - 1] ?? "session");
-  }, [wizardStep]);
+  }, [finishExecution.running, resetFinishExecution, wizardStep]);
 
   const goToNextWizardStep = useCallback(() => {
     const currentIndex = ONBOARDING_STEP_ORDER.indexOf(wizardStep);
@@ -441,6 +506,7 @@ export function OnboardingDialog(props: {
             settingsSkippedCount={settingsSync.state.result?.skippedCount ?? 0}
             settingsFailedCount={settingsSync.state.result?.failedCount ?? 0}
             settingsWorkspaceRequiredCount={settingsSync.state.workspaceRequiredCount}
+            failureDetails={migrationFailureDetails}
           />
         ) : (
           <OnboardingMigrationStep

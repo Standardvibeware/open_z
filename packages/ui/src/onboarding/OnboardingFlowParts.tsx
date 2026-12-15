@@ -1,5 +1,13 @@
+import { useState } from "react";
 import { CheckIcon, FolderIcon, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button.js";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog.js";
 import { Progress } from "@/components/ui/progress.js";
 import {
   Select,
@@ -29,6 +37,12 @@ export interface OnboardingWorkspaceCandidate {
   sessionCount: number;
 }
 
+export interface OnboardingMigrationFailureDetail {
+  stage: "sessions" | "agentsFile" | "settings" | "migration";
+  label: string;
+  message: string;
+}
+
 export interface FinishExecutionState {
   started: boolean;
   running: boolean;
@@ -45,6 +59,7 @@ export interface FinishExecutionState {
   agentsFileFailedCount: number;
   currentTaskLabel: string | null;
   error: string | null;
+  failures: OnboardingMigrationFailureDetail[];
 }
 
 export function createInitialFinishExecutionState(): FinishExecutionState {
@@ -64,6 +79,7 @@ export function createInitialFinishExecutionState(): FinishExecutionState {
     agentsFileFailedCount: 0,
     currentTaskLabel: null,
     error: null,
+    failures: [],
   };
 }
 
@@ -323,8 +339,20 @@ export function OnboardingFinishStep(props: {
   settingsFailedCount: number;
   /** 没有打开项目、需要项目才能导入而记为失败的设置项数。 */
   settingsWorkspaceRequiredCount: number;
+  failureDetails: OnboardingMigrationFailureDetail[];
 }) {
   const { intl } = useZCodeIntl();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const stageLabelIds: Record<OnboardingMigrationFailureDetail["stage"], string> = {
+    sessions: "onboarding.finish.summary.sessions",
+    agentsFile: "onboarding.finish.summary.agentsFile",
+    settings: "onboarding.finish.summary.settings",
+    migration: "onboarding.step.migration",
+  };
+  const failureLabel =
+    props.failureDetails.length > 0
+      ? `${intl.formatMessage({ id: "onboarding.finish.detailsButton" })} (${props.failureDetails.length})`
+      : intl.formatMessage({ id: "onboarding.finish.detailsButton" });
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-8 pt-8">
@@ -354,6 +382,56 @@ export function OnboardingFinishStep(props: {
             )}
           </div>
         ) : null}
+        <div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            data-testid="onboarding-migration-details-button"
+            onClick={() => setDetailsOpen(true)}
+          >
+            {failureLabel}
+          </Button>
+        </div>
+        <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
+          <DialogContent
+            className="max-w-2xl"
+            data-testid="onboarding-migration-details-dialog"
+          >
+            <DialogHeader>
+              <DialogTitle>
+                {intl.formatMessage({ id: "onboarding.finish.detailsTitle" })}
+              </DialogTitle>
+              <DialogDescription>
+                {intl.formatMessage({ id: "onboarding.finish.detailsDescription" })}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="max-h-80 space-y-2 overflow-y-auto">
+              {props.failureDetails.length === 0 ? (
+                <p className="text-ui-base text-foreground-subtle">
+                  {intl.formatMessage({ id: "onboarding.finish.detailsNoFailures" })}
+                </p>
+              ) : (
+                props.failureDetails.map((failure, index) => (
+                  <div
+                    key={`${failure.stage}:${failure.label}:${index}`}
+                    className="space-y-1 rounded-lg border border-border bg-card px-3 py-2"
+                  >
+                    <div className="text-ui-sm font-medium text-foreground">
+                      <span className="text-foreground-subtle">
+                        {intl.formatMessage({ id: stageLabelIds[failure.stage] })}:
+                      </span>{" "}
+                      {failure.label}
+                    </div>
+                    <div className="whitespace-pre-wrap break-words text-ui-sm text-foreground-subtle">
+                      {failure.message}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
       <div className="grid gap-3 md:grid-cols-3">
         <div className="rounded-xl border border-border bg-card px-4 py-4">

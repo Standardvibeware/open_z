@@ -270,6 +270,9 @@ describe(`${CASE_MARKER}: 迁移入口移到数据同步页`, () => {
         timeoutMsg: `${CASE_MARKER}: 迁移没有完成`,
       },
     );
+    // 迁移完成后也保留返回选择步骤的入口和失败详情入口。
+    expect((await readMigrationDialog()).buttons).toContain("上一步");
+    await waitForTestIdByDom("onboarding-migration-details-button");
 
     // 修复前：没有 workspacePath 时导入被静默跳过，完成页显示完成但设置导入 0 项。
     const settingsSummary = await browser.execute(() => {

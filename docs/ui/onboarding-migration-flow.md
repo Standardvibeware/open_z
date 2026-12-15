@@ -8,7 +8,7 @@ The migration wizard has no welcome view. Every entry opens the first step `Sess
 - First run: when the settings-sync detection finds importable content, the wizard opens automatically.
 - The occupation onboarding, when the user opts in to migration.
 
-The first step's bottom-left button is `Cancel`; it closes the dialog and marks the first-run prompt as handled. The other steps keep `Back` / `Continue` / `Begin migration` / `Finish`.
+The first step's bottom-left button is `Cancel`; it closes the dialog and marks the first-run prompt as handled. The other steps keep `Back` / `Continue` / `Begin migration` / `Finish`. The `Migration` step also shows `Back`: it is disabled while migration is running, and after completion returns to the previous selection step (resetting the execution result so re-entering `Migration` runs again with the updated selections).
 
 The settings sidebar has no separate Onboarding entry. `General` → `Open onboarding` opens the occupation onboarding, not this wizard.
 
@@ -90,5 +90,6 @@ Claude Code 原生 `.jsonl` 与 ZCode 协议 snapshot **不是同一格式**，�
 - Selection steps never trigger import immediately.
 - Import only starts after entering `Migration`.
 - The `AGENTS.md` step is also a selection step. It must not copy files until the user starts migration and confirms the overwrite dialog.
-- The `Migration` step owns both the running state and the completed result state.
+- The `Migration` step owns both the running state and the completed result state. While running, `Back` is disabled; after completion, `Back` resets the migration result and returns to the previous selection step.
+- The completed result state always offers a `Details` button (showing the recorded failure count when non-zero). It opens a details dialog listing each failure with its stage (`Sessions` / `AGENTS.md` / `Settings` / `Migration`), affected item label, and failure reason/error message. Session failures contribute `workspace + sessionId + reason`; settings failures use per-item `errorMessage` (skills/commands/plugins/MCP server results now carry it), workspace-required failures report that a project must be opened, and fatal migration errors include the thrown message. When no failures are recorded the dialog says so explicitly.
 - The settings page reopens the wizard from Data Sync → `Migrate`, always at the `Sessions` step.

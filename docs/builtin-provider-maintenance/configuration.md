@@ -87,6 +87,8 @@ flowchart TD
 
 **智谱专区保留已有例外。** ProviderTemplatePicker 固定显示 BigModel Coding Plan → Z.ai Coding Plan → BigModel API → Z.ai API，不采用 JSON 内这四项的相对顺序。本轮保留四项原始数组顺序和专区 UI 行为，不能声称只改 JSON 就能改变专区次序。“创建自定义供应商”是其他供应商区第一张操作卡，不属于模板排序。
 
+**添加供应商文本过滤。** ProviderTemplatePicker 标题栏提供 `model-provider-template-search` 过滤框，按本地化模板名与 `templateId` 做大小写不敏感匹配；过滤保留原模板分组和相对顺序，空分组隐藏，智谱专区与“其他供应商”区保持不变；“创建自定义供应商”仅在查询匹配其本地化名称或 `custom provider` 时显示，无结果展示 `chat.toolbar.provider.empty`。过滤只影响展示，不改变模板发布顺序或实例创建行为。
+
 **个人实例顺序归用户维护。** 设置侧栏和聊天模型菜单的普通供应商使用 Personal `providerOrder`，用户可拖拽调整。同模板多个实例分别按 providerId 排序。模板重排不迁移、不重写该字段，不重排已有实例或替换当前模型选择；固定账号 Provider 保留现有专区规则。模板内模型的 `builtinModelIds` / `modelOrder` 是另一维度，本轮不改。
 
 验证检查完整模板集合、品牌块、协议顺序、两环境一致性和 Decoder 输出顺序。revision 37 的纯排序变更与 revision 36 对账时，去除 revision 并按 templateId 规范化模板块后，全部内容必须相同。后续型号维护按对应批准差异更新完整内容保护基线，模板顺序继续独立逐项断言。库存摘要表按发布数组顺序排列，专区实际展示例外以上述说明为准。交付使用新 revision，不覆盖已发布 revision 36；随包或动态发布按[交付规范](./delivery.md)执行，Git 更新不等于线上更新。

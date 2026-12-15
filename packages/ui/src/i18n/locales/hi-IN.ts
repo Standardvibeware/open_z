@@ -6402,6 +6402,13 @@ const hiIN: Record<string, string> = {
     "इतिहास का माइग्रेशन अभी जारी है। अभी बंद करने से इम्पोर्ट की मौजूदा प्रक्रिया रुक जाएगी। फिर भी बंद करें?",
   "onboarding.migration.confirmCloseConfirm": "फिर भी बंद करें",
   "onboarding.finish.done": "माइग्रेशन पूरा हुआ",
+  "onboarding.finish.detailsButton": "विवरण",
+  "onboarding.finish.detailsTitle": "माइग्रेशन विवरण",
+  "onboarding.finish.detailsDescription": "इस माइग्रेशन रन की विफलता का विवरण।",
+  "onboarding.finish.detailsNoFailures": "कोई विफलता दर्ज नहीं हुई।",
+  "onboarding.finish.detailsWorkspaceRequired": "खुला प्रोजेक्ट आवश्यक है",
+  "onboarding.finish.detailsFailedCount": "{count} विफल",
+  "onboarding.finish.detailsUnknownError": "इम्पोर्ट विफल",
   "onboarding.finish.ready": "आगे बढ़ने से पहले इम्पोर्ट किए गए आइटम देखें।",
   "onboarding.finish.workspaceRequired":
     "{count} आइटम इम्पोर्ट नहीं हुए क्योंकि इनके लिए प्रोजेक्ट चाहिए। कोई प्रोजेक्ट खोलें, फिर इन्हें दोबारा माइग्रेट करें।",
@@ -6743,6 +6750,8 @@ const hiIN: Record<string, string> = {
   "chat.toolbar.model.clearSearch": "खोज साफ़ करें",
   "chat.toolbar.model.searchPlaceholder": "मॉडल खोजें...",
   "chat.toolbar.model.empty": "कोई मॉडल नहीं मिला",
+  "chat.toolbar.provider.searchPlaceholder": "प्रोवाइडर खोजें...",
+  "chat.toolbar.provider.empty": "कोई प्रोवाइडर नहीं मिला",
   "chat.toolbar.modelSwitch.stage.settingModel": "मॉडल बदल रहा है...",
   "chat.toolbar.modelSwitch.stage.fallbackConfigOption":
     "फ़ॉलबैक के तौर पर कॉन्फ़िगरेशन विकल्प API पर स्विच हो रहा है...",

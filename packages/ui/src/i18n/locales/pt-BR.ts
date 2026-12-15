@@ -6665,6 +6665,13 @@ const ptBR: Record<string, string> = {
     "A migração do histórico ainda está em andamento. Fechar agora interromperá o fluxo de importação atual. Fechar mesmo assim?",
   "onboarding.migration.confirmCloseConfirm": "Fechar mesmo assim",
   "onboarding.finish.done": "Migração concluída",
+  "onboarding.finish.detailsButton": "Detalhes",
+  "onboarding.finish.detailsTitle": "Detalhes da migração",
+  "onboarding.finish.detailsDescription": "Detalhes das falhas desta execução de migração.",
+  "onboarding.finish.detailsNoFailures": "Nenhuma falha registrada.",
+  "onboarding.finish.detailsWorkspaceRequired": "Requer um projeto aberto",
+  "onboarding.finish.detailsFailedCount": "{count} falharam",
+  "onboarding.finish.detailsUnknownError": "Falha na importação",
   "onboarding.finish.ready": "Revise o que foi importado antes de continuar.",
   "onboarding.finish.workspaceRequired":
     "{count} itens precisam de um projeto e não foram importados. Abra um projeto e migre-os novamente.",
@@ -7020,6 +7027,8 @@ const ptBR: Record<string, string> = {
   "chat.toolbar.model.clearSearch": "Limpar pesquisa",
   "chat.toolbar.model.searchPlaceholder": "Pesquisar modelos...",
   "chat.toolbar.model.empty": "Nenhum modelo encontrado",
+  "chat.toolbar.provider.searchPlaceholder": "Pesquisar provedores...",
+  "chat.toolbar.provider.empty": "Nenhum provedor encontrado",
   "chat.toolbar.modelSwitch.stage.settingModel": "Trocando modelo...",
   "chat.toolbar.modelSwitch.stage.fallbackConfigOption":
     "Recorrendo à API de opções de configuração...",

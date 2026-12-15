@@ -112,6 +112,8 @@ export interface SettingsSyncSkillImportResult {
   status: SettingsSyncSkillImportStatus;
   skipReason?: SettingsSyncSkillSkipReason;
   version?: string;
+  /** 导入失败时的错误摘要，供完成页详情展示。 */
+  errorMessage?: string;
 }
 
 export type SettingsSyncCommandImportStatus = "imported" | "skipped" | "failed";
@@ -122,6 +124,8 @@ export interface SettingsSyncCommandImportResult {
   sourceScope: SettingsSyncSourceScope;
   status: SettingsSyncCommandImportStatus;
   skipReason?: SettingsSyncCommandSkipReason;
+  /** 导入失败时的错误摘要，供完成页详情展示。 */
+  errorMessage?: string;
 }
 
 export type SettingsSyncPluginImportStatus = "imported" | "skipped" | "failed";
@@ -133,6 +137,8 @@ export interface SettingsSyncPluginImportResult {
   status: SettingsSyncPluginImportStatus;
   skipReason?: SettingsSyncPluginSkipReason;
   version?: string;
+  /** 导入失败时的错误摘要，供完成页详情展示。 */
+  errorMessage?: string;
 }
 
 export type SettingsSyncMcpServerImportStatus = "imported" | "skipped" | "failed";
@@ -143,6 +149,8 @@ export interface SettingsSyncMcpServerImportResult {
   sourceScope: SettingsSyncSourceScope;
   status: SettingsSyncMcpServerImportStatus;
   skipReason?: SettingsSyncMcpServerSkipReason;
+  /** 导入失败时的错误摘要，供完成页详情展示。 */
+  errorMessage?: string;
 }
 
 export interface SettingsSyncAgentSummary {

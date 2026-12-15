@@ -210,6 +210,7 @@ export function OnboardingWizardFooter(props: {
               variant="secondary"
               size="lg"
               className="h-10 min-w-0 px-5"
+              data-testid="onboarding-wizard-back"
               onClick={props.onBackStep}
             >
               {intl.formatMessage({ id: "common.back" })}
@@ -258,6 +259,7 @@ export function OnboardingWizardFooter(props: {
               variant="secondary"
               size="lg"
               className="h-10 min-w-0 px-5"
+              data-testid="onboarding-wizard-back"
               onClick={props.onBackStep}
             >
               {intl.formatMessage({ id: "common.back" })}
@@ -274,16 +276,31 @@ export function OnboardingWizardFooter(props: {
           </>
         ) : null}
 
-        {props.currentStep === "migration" && props.finishReady ? (
-          <Button
-            type="button"
-            size="lg"
-            className="h-10 min-w-0 px-5"
-            disabled={props.finishRunning}
-            onClick={props.onFinish}
-          >
-            {intl.formatMessage({ id: "settingsSync.action.finish" })}
-          </Button>
+        {props.currentStep === "migration" ? (
+          <>
+            <Button
+              type="button"
+              variant="secondary"
+              size="lg"
+              className="h-10 min-w-0 px-5"
+              data-testid="onboarding-wizard-back"
+              disabled={props.finishRunning}
+              onClick={props.onBackStep}
+            >
+              {intl.formatMessage({ id: "common.back" })}
+            </Button>
+            {props.finishReady ? (
+              <Button
+                type="button"
+                size="lg"
+                className="h-10 min-w-0 px-5"
+                disabled={props.finishRunning}
+                onClick={props.onFinish}
+              >
+                {intl.formatMessage({ id: "settingsSync.action.finish" })}
+              </Button>
+            ) : null}
+          </>
         ) : null}
       </div>
     </div>

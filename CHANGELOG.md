@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — v4.2.2 onboarding back/details and provider filters
+
+- Onboarding migration wizard: added a `Back` button on the `Migration` step (disabled while running; after completion it resets the execution result and returns to the previous selection step so re-entering reruns with updated selections). Added a `Details` button with failure count on the completed result step and a details dialog listing stage/affected item/reason for session failures, AGENTS.md/settings failures, workspace-required failures, and fatal migration errors. Settings-sync skill/command/plugin/MCP result items now carry `errorMessage`. Updated `docs/ui/onboarding-migration-flow.md` and E2E migration-entry assertions.
+- Provider selection text filters: added search box to the Composer provider panel (`composer-provider-search`) filtering provider name/access badge with `ArrowDown` focus, clear button, and empty state; added search box to the Settings `Add provider` template picker (`model-provider-template-search`) filtering localized template names and templateIds while preserving group order/sections. Added i18n keys across all 10 locales and updated model-select/provider configuration docs.
+- Bumped root `package.json`, `package-lock.json`, and release workflow tag to `4.2.2`; fixed `package-lock.json` root version, which had lagged at 4.2.0 after the 4.2.1 bump.
+
 ## 2026-12-15 — v4.2.1 release published
 
 - Bumped root `package.json` version to `4.2.1`; updated `.github/workflows/release-desktop.yml` to check out and upload to `v4.2.1-open_z`.

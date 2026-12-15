@@ -1,8 +1,14 @@
 import type { ProviderSettingsView } from "@zcode/services";
-import { ArrowLeftIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ChevronRightIcon,
+  CircleXIcon,
+  PlusIcon,
+  SearchIcon,
+} from "lucide-react";
 import { resolveProviderTemplateName } from "@zcode/provider";
 import { OFFICIAL_PROVIDER_TEMPLATE_IDS, toZhOrEnLocale } from "@zcode/shared";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   TID_MODEL_PROVIDER_TEMPLATE_BACK_BUTTON,
   TID_MODEL_PROVIDER_TEMPLATE_ITEM,
@@ -10,6 +16,7 @@ import {
   testId,
 } from "@zcode/shared/test-ids";
 import { Button } from "@/components/ui/button.js";
+import { Input } from "@/components/ui/input.js";
 import { ControlHintTooltip } from "@/ControlHintTooltip.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import { logger } from "@/logger.js";
@@ -34,21 +41,45 @@ export function ProviderTemplatePicker({
 }) {
   const { intl, locale } = useZCodeIntl();
   const { dismissFeedback, showFeedback } = useProviderDetailFeedback();
+  const [query, setQuery] = useState("");
   const customLabel = intl.formatMessage({ id: "settings.modelProvider.newProviderName" });
+  const normalizedQuery = query.trim().toLowerCase();
+  const templateMatches = (templateId: string, label: string) =>
+    !normalizedQuery || `${label} ${templateId}`.toLowerCase().includes(normalizedQuery);
+  const labeledTemplates = templates.map((template) => ({
+    template,
+    label: resolveProviderTemplateName(
+      template.templateId,
+      template,
+      // Provider 模板名只有中英两套。
+      toZhOrEnLocale(locale),
+    ),
+  }));
   const groups = [
     {
       id: "zhipu",
       templates: OFFICIAL_PROVIDER_TEMPLATE_IDS.flatMap((id) =>
-        templates.filter((template) => template.templateId === id),
+        labeledTemplates.filter(
+          ({ template, label }) =>
+            template.templateId === id && templateMatches(template.templateId, label),
+        ),
       ),
     },
     {
       id: "other",
-      templates: templates.filter(
-        (template) => !OFFICIAL_PROVIDER_TEMPLATE_IDS.includes(template.templateId),
+      templates: labeledTemplates.filter(
+        ({ template, label }) =>
+          !OFFICIAL_PROVIDER_TEMPLATE_IDS.includes(template.templateId) &&
+          templateMatches(template.templateId, label),
       ),
     },
   ] as const;
+  const showCustomTemplate =
+    !normalizedQuery ||
+    `${customLabel} custom provider`.toLowerCase().includes(normalizedQuery);
+  const hasVisibleTemplates = groups.some(
+    (group) => group.templates.length > 0 || (group.id === "other" && showCustomTemplate),
+  );
   const createWithFeedback = async (create: () => Promise<void>) => {
     const feedbackKey = "provider-template-create";
     dismissFeedback(feedbackKey);
@@ -86,56 +117,92 @@ export function ProviderTemplatePicker({
         <h2 className="text-ui-lg font-semibold text-foreground">
           {intl.formatMessage({ id: "settings.modelProvider.templatePickerTitle" })}
         </h2>
+        <div className="relative ml-auto w-full max-w-xs">
+          <SearchIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-foreground-subtlest"
+          />
+          <Input
+            size="sm"
+            type="text"
+            role="searchbox"
+            value={query}
+            data-testid="model-provider-template-search"
+            aria-label={intl.formatMessage({ id: "chat.toolbar.provider.searchPlaceholder" })}
+            placeholder={intl.formatMessage({ id: "chat.toolbar.provider.searchPlaceholder" })}
+            className="pl-7 pr-8"
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {query ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              data-testid="model-provider-template-search-clear"
+              aria-label={intl.formatMessage({ id: "chat.toolbar.model.clearSearch" })}
+              className="absolute right-1 top-1/2 -translate-y-1/2 rounded-full text-foreground-subtlest hover:bg-transparent hover:text-foreground-subtle focus-visible:border-border"
+              onClick={() => setQuery("")}
+            >
+              <CircleXIcon aria-hidden="true" className="size-3.5 fill-current stroke-menu" />
+            </Button>
+          ) : null}
+        </div>
       </div>
 
-      <div className="space-y-6">
-        {groups.map((group) => (
-          <section key={group.id} data-provider-template-group={group.id} className="space-y-3">
-            <h3 className="text-ui-base font-medium text-foreground-subtle">
-              {intl.formatMessage({ id: `settings.modelProvider.templateGroup.${group.id}` })}
-            </h3>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {group.id === "other" ? (
-                <ProviderTemplateCard
-                  label={intl.formatMessage({ id: "settings.modelProvider.createCustomProvider" })}
-                  disabled={creating}
-                  testId={testId(TID_MODEL_PROVIDER_TEMPLATE_ITEM, "custom")}
-                  icon={
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-hover">
-                      <PlusIcon className="size-4" aria-hidden="true" />
-                    </span>
-                  }
-                  onClick={() => void createWithFeedback(() => onCreateCustom(customLabel))}
-                />
-              ) : null}
-              {group.templates.map((template) => {
-                const label = resolveProviderTemplateName(
-                  template.templateId,
-                  template,
-                  // Provider 模板名只有中英两套。
-                  toZhOrEnLocale(locale),
-                );
-                return (
-                  <ProviderTemplateCard
-                    key={template.templateId}
-                    label={label}
-                    disabled={creating}
-                    testId={testId(TID_MODEL_PROVIDER_TEMPLATE_ITEM, template.templateId)}
-                    icon={
-                      <span className="flex size-9 shrink-0 items-center justify-center">
-                        <ProviderLogo logo={template.config.logo} className="size-8" />
-                      </span>
-                    }
-                    onClick={() =>
-                      void createWithFeedback(() => onCreateFromTemplate(template.templateId))
-                    }
-                  />
-                );
-              })}
-            </div>
-          </section>
-        ))}
-      </div>
+      {!hasVisibleTemplates ? (
+        <div role="status" className="px-2 py-8 text-center text-ui-base text-foreground-subtle">
+          {intl.formatMessage({ id: "chat.toolbar.provider.empty" })}
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {groups.map((group) => {
+            const showCustomCard = group.id === "other" && showCustomTemplate;
+            if (group.templates.length === 0 && !showCustomCard) {
+              return null;
+            }
+            return (
+              <section key={group.id} data-provider-template-group={group.id} className="space-y-3">
+                <h3 className="text-ui-base font-medium text-foreground-subtle">
+                  {intl.formatMessage({ id: `settings.modelProvider.templateGroup.${group.id}` })}
+                </h3>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {showCustomCard ? (
+                    <ProviderTemplateCard
+                      label={intl.formatMessage({
+                        id: "settings.modelProvider.createCustomProvider",
+                      })}
+                      disabled={creating}
+                      testId={testId(TID_MODEL_PROVIDER_TEMPLATE_ITEM, "custom")}
+                      icon={
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-hover">
+                          <PlusIcon className="size-4" aria-hidden="true" />
+                        </span>
+                      }
+                      onClick={() => void createWithFeedback(() => onCreateCustom(customLabel))}
+                    />
+                  ) : null}
+                  {group.templates.map(({ template, label }) => (
+                    <ProviderTemplateCard
+                      key={template.templateId}
+                      label={label}
+                      disabled={creating}
+                      testId={testId(TID_MODEL_PROVIDER_TEMPLATE_ITEM, template.templateId)}
+                      icon={
+                        <span className="flex size-9 shrink-0 items-center justify-center">
+                          <ProviderLogo logo={template.config.logo} className="size-8" />
+                        </span>
+                      }
+                      onClick={() =>
+                        void createWithFeedback(() => onCreateFromTemplate(template.templateId))
+                      }
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

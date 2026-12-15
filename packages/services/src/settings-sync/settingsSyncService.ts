@@ -1866,13 +1866,14 @@ async function importSkillsForAgent(
         status: "imported",
         ...(candidate.version ? { version: candidate.version } : {}),
       });
-    } catch {
+    } catch (error) {
       failedCount += 1;
       skillResults.push({
         name: candidate.name,
         path: candidate.sourcePath,
         sourceScope: candidate.sourceRootScope,
         status: "failed",
+        errorMessage: (error as Error)?.message,
         ...(candidate.version ? { version: candidate.version } : {}),
       });
     }
@@ -1959,13 +1960,14 @@ async function importCommandsForAgent(
         sourceScope: candidate.sourceRootScope,
         status: "imported",
       });
-    } catch {
+    } catch (error) {
       failedCount += 1;
       commandResults.push({
         name: candidate.name,
         path: candidate.sourcePath,
         sourceScope: candidate.sourceRootScope,
         status: "failed",
+        errorMessage: (error as Error)?.message,
       });
     }
   }
@@ -2076,6 +2078,7 @@ async function importPluginsForAgent(
         path: candidate.sourcePath,
         sourceScope: candidate.sourceRootScope,
         status: "failed",
+        errorMessage: (error as Error)?.message,
         ...(candidate.version ? { version: candidate.version } : {}),
       });
     }
@@ -2168,6 +2171,7 @@ async function importMcpServersForAgent(
         path: candidate.sourcePath,
         sourceScope: candidate.sourceRootScope,
         status: "failed",
+        errorMessage: (error as Error)?.message,
       });
     }
   }

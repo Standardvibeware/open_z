@@ -7,6 +7,7 @@ import type { useSettingsSync } from "@/hooks/useSettingsSync.js";
 import {
   createInitialFinishExecutionState,
   type FinishExecutionState,
+  type OnboardingMigrationFailureDetail,
 } from "@/onboarding/OnboardingFlowParts.js";
 import type { OnboardingWizardStep } from "@/onboarding/OnboardingDialogParts.js";
 import type { OnboardingAgentsFileMigrationState } from "@/onboarding/useOnboardingAgentsFileMigration.js";
@@ -91,6 +92,7 @@ export function useOnboardingMigration(
       agentsFileFailedCount: 0,
       currentTaskLabel: null,
       error: null,
+      failures: [],
     });
 
     try {
@@ -113,12 +115,20 @@ export function useOnboardingMigration(
           throw new Error(sessionMigration.importError ?? "Session migration failed");
         }
 
+        const sessionFailures: OnboardingMigrationFailureDetail[] = result.failed.map((item) => ({
+          stage: "sessions",
+          label: item.workspacePath
+            ? `${workspace.label} · ${item.sessionId}`
+            : item.sessionId,
+          message: item.reason,
+        }));
         setFinishExecution((current) => ({
           ...current,
           sessionCompletedCount: current.sessionCompletedCount + 1,
           sessionImportedCount: current.sessionImportedCount + result.imported.length,
           sessionSkippedCount: current.sessionSkippedCount + result.skipped.length,
           sessionFailedCount: current.sessionFailedCount + result.failed.length,
+          failures: [...current.failures, ...sessionFailures],
         }));
       }
 
@@ -172,12 +182,23 @@ export function useOnboardingMigration(
         currentTaskLabel: null,
       }));
     } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
       setFinishExecution((current) => ({
         ...current,
         running: false,
         finished: true,
-        error: error instanceof Error ? error.message : String(error),
+        error: message,
         currentTaskLabel: null,
+        failures: [
+          ...current.failures,
+          {
+            stage: "migration",
+            label:
+              current.currentTaskLabel ??
+              intl.formatMessage({ id: "onboarding.step.migration" }),
+            message,
+          },
+        ],
       }));
     } finally {
       runningFinishRef.current = false;

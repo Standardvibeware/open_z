@@ -6643,6 +6643,13 @@ const trTR: Record<string, string> = {
     "Geçmiş hâlâ taşınıyor. Şimdi kapatırsanız devam eden içe aktarma işlemi kesilecek. Yine de kapatmak istiyor musunuz?",
   "onboarding.migration.confirmCloseConfirm": "Yine de kapat",
   "onboarding.finish.done": "Taşıma tamamlandı",
+  "onboarding.finish.detailsButton": "Ayrıntılar",
+  "onboarding.finish.detailsTitle": "Taşıma ayrıntıları",
+  "onboarding.finish.detailsDescription": "Bu taşıma çalıştırmasındaki hata ayrıntıları.",
+  "onboarding.finish.detailsNoFailures": "Hata kaydedilmedi.",
+  "onboarding.finish.detailsWorkspaceRequired": "Açık bir proje gerekiyor",
+  "onboarding.finish.detailsFailedCount": "{count} başarısız",
+  "onboarding.finish.detailsUnknownError": "İçe aktarma başarısız",
   "onboarding.finish.ready": "Devam etmeden önce içe aktarılanları gözden geçirin.",
   "onboarding.finish.workspaceRequired":
     "{count} öğe, bir proje gerektirdiği için içe aktarılamadı. Bir proje açıp bu öğeleri yeniden taşıyın.",
@@ -6998,6 +7005,8 @@ const trTR: Record<string, string> = {
   "chat.toolbar.model.clearSearch": "Aramayı temizle",
   "chat.toolbar.model.searchPlaceholder": "Model ara...",
   "chat.toolbar.model.empty": "Model bulunamadı",
+  "chat.toolbar.provider.searchPlaceholder": "Sağlayıcı ara...",
+  "chat.toolbar.provider.empty": "Sağlayıcı bulunamadı",
   "chat.toolbar.modelSwitch.stage.settingModel": "Model değiştiriliyor...",
   "chat.toolbar.modelSwitch.stage.fallbackConfigOption":
     "Yedek yöntem olarak yapılandırma seçeneği API'sine geçiliyor...",

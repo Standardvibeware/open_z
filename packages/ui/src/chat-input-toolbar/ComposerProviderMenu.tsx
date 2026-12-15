@@ -1,10 +1,18 @@
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, LoaderCircle } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CircleXIcon,
+  LoaderCircle,
+  SearchIcon,
+} from "lucide-react";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import type { ModelSelectGroup } from "@/ModelConfigSelect.js";
 import { ProviderLogo } from "@/settings/model-provider-section/ProviderLogo.js";
 import * as RovingFocusGroup from "@radix-ui/react-roving-focus";
 import { Button } from "@/components/ui/button.js";
+import { Input } from "@/components/ui/input.js";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover.js";
 import { TID_CHAT_MODEL_SELECT_GROUP, testId } from "@zcode/shared/test-ids";
 
@@ -65,6 +73,14 @@ export function ComposerProviderMenu({
   const [offset, setOffset] = useState({ side: 9, align: -5 });
   const contentRef = useRef<HTMLDivElement>(null);
   const openedByHover = useRef(false);
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredGroups = normalizedQuery
+    ? groups.filter((candidate) =>
+        `${candidate.label} ${candidate.labelBadge ?? ""}`.toLowerCase().includes(normalizedQuery),
+      )
+    : groups;
   useEffect(() => {
     if (!open || narrow) return;
     // 标题与子面板之间存在间隙，按真实几何区域判断离开，避免靠延时维持展开。
@@ -84,7 +100,10 @@ export function ComposerProviderMenu({
         top: Math.min(trigger.top, content.top),
         bottom: Math.max(trigger.bottom, content.bottom),
       };
-      if (!inside(trigger) && !inside(content) && !inside(gap)) setOpen(false);
+      if (!inside(trigger) && !inside(content) && !inside(gap)) {
+        setQuery("");
+        setOpen(false);
+      }
     };
     document.addEventListener("pointermove", onPointerMove);
     return () => document.removeEventListener("pointermove", onPointerMove);
@@ -99,13 +118,63 @@ export function ComposerProviderMenu({
       // 子菜单默认锚定行的内边缘；补偿父菜单 padding/border 后外框对齐并留 4px。
       setOffset({ side: menu.right - row.right + 4, align: menu.top - row.top });
     }
+    if (!next) setQuery("");
     setOpen(next);
+  };
+  const focusFirstProviderOption = () => {
+    contentRef.current
+      ?.querySelector<HTMLElement>('[role="option"]:not(:disabled)')
+      ?.focus();
   };
   const contents = (
     <>
       {error ? (
         <div role="alert" className="px-2 py-1 text-ui-sm text-destructive">
           {error}
+        </div>
+      ) : null}
+      {groups.length > 0 ? (
+        <div className="flex items-center px-1 py-1">
+          <div className="relative min-w-48 flex-1">
+            <SearchIcon
+              aria-hidden="true"
+              className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-foreground-subtlest"
+            />
+            <Input
+              size="sm"
+              ref={searchRef}
+              type="text"
+              role="searchbox"
+              value={query}
+              data-testid="composer-provider-search"
+              aria-label={intl.formatMessage({ id: "chat.toolbar.provider.searchPlaceholder" })}
+              placeholder={intl.formatMessage({ id: "chat.toolbar.provider.searchPlaceholder" })}
+              className="rounded-full border-transparent bg-transparent pl-7 pr-7 text-ui-sm hover:border-border focus-visible:border-border focus-visible:bg-transparent compact-web:text-mobile-input-safe"
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown" && !event.nativeEvent.isComposing) {
+                  event.preventDefault();
+                  focusFirstProviderOption();
+                }
+              }}
+            />
+            {query ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-xs"
+                data-testid="composer-provider-search-clear"
+                aria-label={intl.formatMessage({ id: "chat.toolbar.model.clearSearch" })}
+                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-full text-foreground-subtlest hover:bg-transparent hover:text-foreground-subtle focus-visible:border-border"
+                onClick={() => {
+                  setQuery("");
+                  searchRef.current?.focus();
+                }}
+              >
+                <CircleXIcon aria-hidden="true" className="size-3.5 fill-current stroke-menu" />
+              </Button>
+            ) : null}
+          </div>
         </div>
       ) : null}
       <RovingFocusGroup.Root asChild orientation="vertical" loop>
@@ -115,7 +184,7 @@ export function ComposerProviderMenu({
           data-composer-provider-list
           className="min-h-0 overflow-y-auto"
         >
-          {groups.map((candidate, index) => (
+          {filteredGroups.map((candidate, index) => (
             <Fragment key={candidate.key}>
               {index > 0 && candidate.key === separatorBeforeKey ? (
                 // 原因：默认负边距会撑出滚动列表 4px；列表内分隔线必须留在横向边界内。
@@ -137,6 +206,7 @@ export function ComposerProviderMenu({
                   className="relative flex w-full min-h-8 items-center gap-2 rounded-md py-1.5 pl-2 pr-8 text-left text-ui-base outline-none hover:bg-menu-hover focus-visible:bg-menu-hover disabled:pointer-events-none disabled:text-foreground-subtlest"
                   onClick={() => {
                     onSelect(candidate);
+                    setQuery("");
                     setOpen(false);
                   }}
                 >
@@ -156,6 +226,11 @@ export function ComposerProviderMenu({
           ))}
         </div>
       </RovingFocusGroup.Root>
+      {normalizedQuery && filteredGroups.length === 0 ? (
+        <div role="status" className="px-2 py-3 text-ui-sm text-foreground-subtle">
+          {intl.formatMessage({ id: "chat.toolbar.provider.empty" })}
+        </div>
+      ) : null}
       {providerFooter ? (
         <>
           {groups.length > 0 ? (
@@ -200,6 +275,7 @@ export function ComposerProviderMenu({
           data-testid="composer-provider-back"
           className="shrink-0 justify-start"
           onClick={() => {
+            setQuery("");
             setOpen(false);
           }}
         >

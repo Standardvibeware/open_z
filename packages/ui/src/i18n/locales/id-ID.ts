@@ -6613,6 +6613,13 @@ const idID: Record<string, string> = {
     "Migrasi riwayat masih berlangsung. Jika ditutup sekarang, proses impor akan terhenti. Tetap tutup?",
   "onboarding.migration.confirmCloseConfirm": "Tetap tutup",
   "onboarding.finish.done": "Migrasi selesai",
+  "onboarding.finish.detailsButton": "Detail",
+  "onboarding.finish.detailsTitle": "Detail migrasi",
+  "onboarding.finish.detailsDescription": "Detail kegagalan dari eksekusi migrasi ini.",
+  "onboarding.finish.detailsNoFailures": "Tidak ada kegagalan yang tercatat.",
+  "onboarding.finish.detailsWorkspaceRequired": "Memerlukan proyek yang terbuka",
+  "onboarding.finish.detailsFailedCount": "{count} gagal",
+  "onboarding.finish.detailsUnknownError": "Impor gagal",
   "onboarding.finish.ready": "Tinjau item yang telah diimpor sebelum melanjutkan.",
   "onboarding.finish.workspaceRequired":
     "{count} item memerlukan proyek sehingga belum diimpor. Buka proyek, lalu migrasikan kembali item tersebut.",
@@ -6964,6 +6971,8 @@ const idID: Record<string, string> = {
   "chat.toolbar.model.clearSearch": "Hapus pencarian",
   "chat.toolbar.model.searchPlaceholder": "Cari model...",
   "chat.toolbar.model.empty": "Tidak ada model yang ditemukan",
+  "chat.toolbar.provider.searchPlaceholder": "Cari penyedia...",
+  "chat.toolbar.provider.empty": "Penyedia tidak ditemukan",
   "chat.toolbar.modelSwitch.stage.settingModel": "Sedang mengganti model...",
   "chat.toolbar.modelSwitch.stage.fallbackConfigOption":
     "Beralih ke API opsi konfigurasi sebagai cadangan...",

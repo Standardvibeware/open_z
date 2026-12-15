@@ -6168,6 +6168,13 @@ const ruRU: Record<string, string> = {
     "Миграция истории ещё идёт. Если закрыть сейчас, текущий импорт будет прерван. Всё равно закрыть?",
   "onboarding.migration.confirmCloseConfirm": "Всё равно закрыть",
   "onboarding.finish.done": "Миграция завершена",
+  "onboarding.finish.detailsButton": "Подробности",
+  "onboarding.finish.detailsTitle": "Подробности миграции",
+  "onboarding.finish.detailsDescription": "Сведения об ошибках этой миграции.",
+  "onboarding.finish.detailsNoFailures": "Ошибок не зафиксировано.",
+  "onboarding.finish.detailsWorkspaceRequired": "Требуется открытый проект",
+  "onboarding.finish.detailsFailedCount": "Ошибок: {count}",
+  "onboarding.finish.detailsUnknownError": "Ошибка импорта",
   "onboarding.finish.ready": "Прежде чем продолжить, просмотрите, что было импортировано.",
   "onboarding.finish.workspaceRequired":
     "Элементов, требующих проекта и не импортированных: {count}. Откройте проект и повторите миграцию.",
@@ -6501,6 +6508,8 @@ const ruRU: Record<string, string> = {
   "chat.toolbar.model.manageModels": "Управление моделями",
   "chat.toolbar.model.searchPlaceholder": "Поиск моделей...",
   "chat.toolbar.model.empty": "Модели не найдены",
+  "chat.toolbar.provider.searchPlaceholder": "Поиск провайдеров...",
+  "chat.toolbar.provider.empty": "Провайдеры не найдены",
   "chat.toolbar.modelSwitch.stage.settingModel": "Переключение модели...",
   "chat.toolbar.modelSwitch.stage.fallbackConfigOption":
     "Переход на API параметров конфигурации...",
