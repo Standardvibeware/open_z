@@ -1,11 +1,13 @@
 # open_z CHANGELOG
 
-## 2026-12-15 — v4.2.1 release published (workflow in progress)
+## 2026-12-15 — v4.2.1 release published
 
 - Bumped root `package.json` version to `4.2.1`; updated `.github/workflows/release-desktop.yml` to check out and upload to `v4.2.1-open_z`.
 - Committed `600e9be4` (`feat: isolate fork data and notify GitHub releases instead of z.ai updates`) on `main` and pushed to `Standardvibeware/open_z`; created tag `v4.2.1-open_z` and GitHub release id `483733073` (`open_z v4.2.1`).
 - Built and uploaded Linux AppImage `Open.Z.Code-4.2.1-linux-x86_64.AppImage` (sha256 `2ea641d4695fc2b4f2d114bef746626e630e25700b7e684791cf391eeb185443`) plus `.sha256`.
-- Dispatched release workflow run `49621854213`; macos-x64, windows-x64, windows-arm64 in progress; macos-arm64 job cancelled while queued (rerun needed). Combined `SHA256SUMS` to be finalized from release asset digests after mac/win uploads complete.
+- Workflow run `49621854213` built windows-x64/windows-arm64/macos-x64 successfully; `macos-arm64` (`macos-26`) was cancelled while queued twice with no runner assigned. Switched arm64 job to `macos-15` in commit `af561c40`; replacement workflow run `49633852793` succeeded for all four build jobs (`macos-arm64`, `macos-x64`, `windows-arm64`, `windows-x64`). Its checksums job failed because no `SHA256SUMS` asset existed yet; fixed workflow checksum step to tolerate a missing `SHA256SUMS` (commit pending).
+- Finalized release `v4.2.1-open_z` manually: all 7 `Open.Z.Code-4.2.1-*` assets present with per-asset `.sha256` plus combined `SHA256SUMS` (digest `98e735535fd6f8375ad8346b9f7f0817853c0bb52b29c1c683babc82fae0b750`).
+- Continuity notes committed as `d93d3bbc` and pushed to `main`.
 
 ## 2026-12-15 — Fork-isolated data root and GitHub release update notifications
 

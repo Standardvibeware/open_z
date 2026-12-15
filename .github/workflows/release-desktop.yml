@@ -98,7 +98,10 @@ jobs:
           mkdir -p /tmp/release-sums
           cd /tmp/release-sums
           gh release download v4.2.1-open_z --repo "$GITHUB_REPOSITORY" --pattern '*.sha256' --clobber
-          gh release download v4.2.1-open_z --repo "$GITHUB_REPOSITORY" --pattern 'SHA256SUMS' --clobber
+          gh release download v4.2.1-open_z --repo "$GITHUB_REPOSITORY" --pattern 'SHA256SUMS' --clobber || true
+          if [ ! -f SHA256SUMS ]; then
+            : > SHA256SUMS
+          fi
           shopt -s nullglob
           sums=(*.sha256)
           if [ ${#sums[@]} -eq 0 ]; then
