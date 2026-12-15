@@ -70,6 +70,7 @@ import {
   createNodeProviderRuntimePathEnv,
   NodeModelSelectionConfigRepository,
   PERSONAL_PROVIDER_CONFIG_FILE_NAME,
+  ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE_ENV,
 } from "@zcode/provider-node";
 import { getAppConfigDir as resolveAppConfigDir, getCredentialsFilePath } from "./paths.js";
 import {
@@ -2613,6 +2614,10 @@ export function createLocalServices(options: {
           zcodeBuiltinFilePath: await providerConfigRuntime.resolveZCodeBuiltinActiveFilePath(),
           personalFilePath: join(resolveAppConfigDir(), PERSONAL_PROVIDER_CONFIG_FILE_NAME),
         }),
+        // 修复：Agent 同时拿到随包 Bundled 路径，Active 缓存物化失败时仍可读取 Bundled
+        // 启动，而不是用不存在的 Active 路径直接退出（stdout_closed / client disposed）。
+        [ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE_ENV]:
+          options.zcodeBuiltinProviderConfigFilePath,
       };
     },
     ...(!isDesktopAttachedRemote

@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — v4.2.3 fix agent startup when file watchers are exhausted
+
+- Root cause of `ZCode agent transport closed: stdout_closed` / `ZCode Protocol client is disposed` on plugin store, hooks, and other agent-backed actions: on lan-124 the user inotify watch limit was exhausted (`ENOSPC: System limit for number of file watchers reached`). `NodeZCodeBuiltinProviderConfigSource.read()` aborted before writing the Active builtin provider config because `fs.watch()` threw; the host then passed a nonexistent Active path to spawned agent CLIs, whose startup failed with `Bundled 与 Active ZCode Built-in Release 均不可用` and exited with code 1. Every agent-backed RPC then failed with the closed transport errors.
+- Fixes: `NodeZCodeBuiltinProviderConfigSource.#ensureWatcher` treats watcher creation failure as non-fatal (Active materialization continues; hot-reload is simply unavailable); `#readAndMaterializeLocked` reads the existing Active file for signature comparison even when `bundledAuthoritative` is enabled, preventing an endless rewrite/watch loop; Desktop host spawn env now also passes `ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE` so CLI agents can fall back to the bundled provider config if the Active cache is missing.
+- Added engineering regression test `packages/provider-node/tests/zcode-builtin-provider-config-source.test.ts` simulating `fs.watch` ENOSPC and verifying the Active cache is still materialized. Engineering suite: 173 passed / 3 skipped files, 1096 passed / 26 skipped tests.
+
 ## 2026-12-15 — v4.2.2 onboarding back/details and provider filters
 
 - Onboarding migration wizard: added a `Back` button on the `Migration` step (disabled while running; after completion it resets the execution result and returns to the previous selection step so re-entering reruns with updated selections). Added a `Details` button with failure count on the completed result step and a details dialog listing stage/affected item/reason for session failures, AGENTS.md/settings failures, workspace-required failures, and fatal migration errors. Settings-sync skill/command/plugin/MCP result items now carry `errorMessage`. Updated `docs/ui/onboarding-migration-flow.md` and E2E migration-entry assertions.

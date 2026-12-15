@@ -105,15 +105,19 @@ export class NodeZCodeBuiltinProviderConfigSource implements ProviderSource<Prov
   }
 
   async #readAndMaterializeLocked(): Promise<ZCodeBuiltinRelease> {
-    const [bundled, active] = await Promise.all([
+    const ignoreActive = this.#activeFilePath === this.#bundledFilePath;
+    const [bundled, activeFile] = await Promise.all([
       readBundledReleaseCandidate(this.#bundledFilePath),
-      this.#activeFilePath === this.#bundledFilePath || this.#bundledAuthoritative
-        ? Promise.resolve(null)
-        : readReleaseCandidate(this.#activeFilePath),
+      ignoreActive ? Promise.resolve(null) : readReleaseCandidate(this.#activeFilePath),
     ]);
-    const selected = selectReleaseCandidate(bundled, active);
-    if (this.#activeFilePath !== this.#bundledFilePath) {
-      const activeSignature = active?.release ? signatureOf(active.release) : null;
+    // FORK(open_z)：Bundled authoritative 时忽略 Active 内容做选择，但仍读取 Active 比对签名，
+    // 否则每次 watcher 事件都因 activeSignature=null 重写 Active，形成写入-监听事件死循环。
+    const selected = selectReleaseCandidate(
+      bundled,
+      this.#bundledAuthoritative ? null : activeFile,
+    );
+    if (!ignoreActive) {
+      const activeSignature = activeFile?.release ? signatureOf(activeFile.release) : null;
       if (activeSignature !== signatureOf(selected)) await this.#writeActiveLocked(selected);
     }
     return selected;
@@ -131,10 +135,18 @@ export class NodeZCodeBuiltinProviderConfigSource implements ProviderSource<Prov
     await mkdir(dirname(this.#activeFilePath), { recursive: true });
     if (!this.#watchEnabled || this.#watcher || this.#disposed) return;
     const target = basename(this.#activeFilePath);
-    this.#watcher = watch(dirname(this.#activeFilePath), (_eventType, fileName) => {
-      if (fileName === null || fileName.toString() === target) this.#scheduleWatchRefresh();
-    });
-    this.#watcher.on("error", () => this.#emit("watch-error"));
+    try {
+      const watcher = watch(dirname(this.#activeFilePath), (_eventType, fileName) => {
+        if (fileName === null || fileName.toString() === target) this.#scheduleWatchRefresh();
+      });
+      watcher.on("error", () => this.#emit("watch-error"));
+      this.#watcher = watcher;
+    } catch {
+      // 修复：fs.watch 可能因 ENOSPC（用户 inotify 监听上限）等环境限制同步抛错；
+      // 监听只是热更新优化，失败不能让 read() 直接跳过 Active 物化，否则宿主给 Agent
+      // 下发的 Active 路径不存在，CLI 启动报 “Bundled 与 Active ... 均不可用” 并退出。
+      this.#watcher = null;
+    }
   }
 
   #scheduleWatchRefresh(): void {
