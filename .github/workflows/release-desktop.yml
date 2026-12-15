@@ -1,0 +1,106 @@
+name: Release desktop builds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macos-arm64
+            runner: macos-26
+            os: mac
+            arch: arm64
+          - label: macos-x64
+            runner: macos-26-intel
+            os: mac
+            arch: x64
+          - label: windows-x64
+            runner: windows-2022
+            os: win
+            arch: x64
+          - label: windows-arm64
+            runner: windows-2022
+            os: win
+            arch: arm64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v4.2.0-open_z
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+
+      - name: Build workspace and runtime assets
+        env:
+          ZCODE_ENV: production
+          ZCODE_TARGET_OS: ${{ matrix.os }}
+          ZCODE_TARGET_ARCH: ${{ matrix.arch }}
+          HUSKY: "0"
+          CI: "1"
+        run: pnpm bootstrap
+
+      - name: Package desktop app
+        env:
+          ZCODE_ENV: production
+          ZCODE_TARGET_OS: ${{ matrix.os }}
+          ZCODE_TARGET_ARCH: ${{ matrix.arch }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: pnpm bundle:desktop -- --os ${{ matrix.os }} --arch ${{ matrix.arch }} --skip-prepare --skip-build
+
+      - name: Upload release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd packages/desktop/dist
+          shopt -s nullglob
+          files=(ZCode-*.dmg ZCode-*.zip ZCode-*.exe)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No desktop release artifacts found"
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            if command -v sha256sum >/dev/null 2>&1; then
+              sha256sum "$file" > "$file.sha256"
+            else
+              shasum -a 256 "$file" > "$file.sha256"
+            fi
+            gh release upload v4.2.0-open_z "$file" "$file.sha256" --clobber
+          done
+
+  checksums:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge release SHA256SUMS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/release-sums
+          cd /tmp/release-sums
+          gh release download v4.2.0-open_z --repo "$GITHUB_REPOSITORY" --pattern '*.sha256' --clobber
+          gh release download v4.2.0-open_z --repo "$GITHUB_REPOSITORY" --pattern 'SHA256SUMS' --clobber
+          shopt -s nullglob
+          sums=(*.sha256)
+          if [ ${#sums[@]} -eq 0 ]; then
+            echo "No per-asset checksum files found"
+            exit 1
+          fi
+          cat SHA256SUMS "${sums[@]}" | sort -u -k2 > SHA256SUMS.merged
+          mv SHA256SUMS.merged SHA256SUMS
+          gh release upload v4.2.0-open_z SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
