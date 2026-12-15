@@ -154,5 +154,6 @@
   "mcp__sysop__py",
   "mcp__sysop__py_reset",
   "mcp__sysop__root",
-  "mcp__sysop__run"
+  "mcp__sysop__run",
+  "Read"
 ]

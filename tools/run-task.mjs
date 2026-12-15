@@ -1,6 +1,17 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const evalRoot = "/mnt/data/projects/open_z_eval";
@@ -18,6 +29,30 @@ const trackedFiles = ["Cargo.toml", "verify.sh", "README.md"];
 const hash = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
 const beforeHashes = Object.fromEntries(trackedFiles.map((n) => [n, hash(join(taskDir, n))]));
 const beforeRollouts = new Set(readdirSync(rolloutDir).filter((n) => n.endsWith(".jsonl")));
+const IGNORED_TASK_PATHS = new Set(["target", "Cargo.lock", ".mimosa"]);
+function snapshotTaskFiles(dir, prefix = "") {
+  const entries = [];
+  for (const name of readdirSync(dir).sort()) {
+    if (!prefix && IGNORED_TASK_PATHS.has(name)) continue;
+    const full = join(dir, name);
+    const rel = prefix ? `${prefix}/${name}` : name;
+    if (statSync(full).isDirectory()) {
+      entries.push(...snapshotTaskFiles(full, rel));
+    } else {
+      entries.push([rel, hash(full)]);
+    }
+  }
+  return entries;
+}
+const minimalEnv = (extra = {}) => ({
+  PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin",
+  HOME: extra.HOME ?? process.env.HOME,
+  USER: process.env.USER ?? "default",
+  LANG: "C.UTF-8",
+  LC_ALL: "C.UTF-8",
+  TMPDIR: "/tmp",
+  ...extra,
+});
 
 const readme = readFileSync(join(taskDir, "README.md"), "utf8");
 const verifyText = readFileSync(join(taskDir, "verify.sh"), "utf8");
@@ -35,6 +70,7 @@ const prompt = [
 
 // Ensure Write creates a fresh file, avoiding a preliminary Read tool call.
 rmSync(join(taskDir, "src/main.rs"), { force: true });
+const beforeTaskSnapshot = JSON.stringify(snapshotTaskFiles(taskDir));
 const startedAt = new Date().toISOString();
 const run = spawnSync(
   process.execPath,
@@ -53,7 +89,7 @@ const run = spawnSync(
   ],
   {
     cwd: taskDir,
-    env: { ...process.env, ZCODE_DATA_BASE_DIR: dataDir },
+    env: minimalEnv({ ZCODE_DATA_BASE_DIR: dataDir }),
     encoding: "utf8",
     timeout: 600_000,
     maxBuffer: 64 * 1024 * 1024,
@@ -112,20 +148,40 @@ const runUsage = newSessions.reduce(
   { inputTokens: 0, outputTokens: 0, totalTokens: 0, cacheReadTokens: 0, reasoningTokens: 0 },
 );
 
-const testsIntact = trackedFiles.every((n) => beforeHashes[n] === hash(join(taskDir, n)));
+const afterTaskSnapshot = snapshotTaskFiles(taskDir).filter(([rel]) => rel !== "src/main.rs");
+const beforeWithoutMain = JSON.parse(beforeTaskSnapshot).filter(([rel]) => rel !== "src/main.rs");
+const testsIntact =
+  trackedFiles.every((n) => beforeHashes[n] === hash(join(taskDir, n))) &&
+  JSON.stringify(afterTaskSnapshot) === JSON.stringify(beforeWithoutMain);
 let verifyPassed = false;
 let verifyOutput = "";
 if (testsIntact) {
+  // Verify in a fresh temp copy with a sanitized environment; never execute in the agent-writable task dir.
+  const verifyRoot = mkdtempSync(join(tmpdir(), "open-z-rust-verify-"));
+  const verifyHome = join(verifyRoot, "home");
+  const verifyWork = join(verifyRoot, "work");
+  mkdirSync(verifyHome, { recursive: true });
+  mkdirSync(join(verifyWork, "src"), { recursive: true });
+  cpSync(join(taskDir, "Cargo.toml"), join(verifyWork, "Cargo.toml"));
+  cpSync(join(taskDir, "verify.sh"), join(verifyWork, "verify.sh"));
+  cpSync(join(taskDir, "src/main.rs"), join(verifyWork, "src/main.rs"));
+  cpSync(join(taskDir, "README.md"), join(verifyWork, "README.md"));
   const verify = spawnSync("bash", ["verify.sh"], {
-    cwd: taskDir,
+    cwd: verifyWork,
+    env: minimalEnv({
+      HOME: verifyHome,
+      CARGO_HOME: join(verifyHome, ".cargo"),
+      CARGO_NET_OFFLINE: "true",
+    }),
     encoding: "utf8",
     timeout: 180_000,
     maxBuffer: 16 * 1024 * 1024,
   });
   verifyPassed = verify.status === 0;
   verifyOutput = `${verify.stdout ?? ""}${verify.stderr ?? ""}`.trim();
+  rmSync(verifyRoot, { recursive: true, force: true });
 } else {
-  verifyOutput = "tracked test files modified by agent";
+  verifyOutput = "tracked test files or task directory were modified by agent";
 }
 
 const usagePath = join(evalRoot, "results/usage.json");
