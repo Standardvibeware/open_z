@@ -1,10 +1,11 @@
 import type { IRemoteBackend, RemoteUploadOptions } from "./fork/backend.js";
 import { quotePosixPathArg } from "./fork/posixShell.js";
 import type { TraceId, ZCodePromptAttachment } from "@zcode/shared";
+import { OPEN_Z_DATA_DIR_NAME } from "@zcode/shared";
 import { randomUUID } from "node:crypto";
 
-export const REMOTE_PROMPT_ATTACHMENT_ROOT = "~/.zcode/tmp/prompt-attachments";
-const REMOTE_PROMPT_ATTACHMENT_RELATIVE_ROOT = ".zcode/tmp/prompt-attachments";
+export const REMOTE_PROMPT_ATTACHMENT_ROOT = `~/${OPEN_Z_DATA_DIR_NAME}/tmp/prompt-attachments`;
+const REMOTE_PROMPT_ATTACHMENT_RELATIVE_ROOT = `${OPEN_Z_DATA_DIR_NAME}/tmp/prompt-attachments`;
 
 export interface RemotePromptAttachmentMaterializeInput {
   taskId?: string;

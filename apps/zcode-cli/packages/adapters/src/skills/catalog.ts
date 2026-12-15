@@ -16,7 +16,11 @@ import type {
   SkillRoot,
 } from "@zcode/contracts";
 import { DefaultRuntimeConfig, SkillNotFoundError } from "@zcode/contracts";
-import { SKILL_FILE_NAME, shouldWalkSkillDirectoryEntry } from "@zcode/shared";
+import {
+  OPEN_Z_DATA_DIR_NAME,
+  SKILL_FILE_NAME,
+  shouldWalkSkillDirectoryEntry,
+} from "@zcode/shared";
 import { PLUGIN_SKILL_ROOT_PRIORITY, resolvePluginSkillRoots } from "../plugins/index.js";
 import {
   createLiveFileReader,
@@ -40,7 +44,7 @@ import {
 } from "./index.js";
 import { findWorktreeRoot, resolveDefaultSkillRoots } from "./roots.js";
 
-const ZCODE_DIR = ".zcode";
+const ZCODE_DIR = OPEN_Z_DATA_DIR_NAME;
 const AGENTS_DIR = ".agents";
 
 export interface SkillCatalogSourceOptions {

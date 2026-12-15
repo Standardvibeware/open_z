@@ -2617,3 +2617,11 @@ exceptions:
     rule: unmanaged-new-file
     paths: [packages/desktop/src/main/desktopWindowTransform.ts]
     reason: v4.2.0 已合入的 Linux 窗口缩放/拖动状态跟踪器（commit 3f367f4680），位于既有的 desktopWindowChrome.ts 同目录并仅由其调用以在非拖动期间移除外壳 clip-path；原提交漏登架构例外，不新增模块边界，接管整个 desktop 主进程目录不在本次开源同步范围内。
+  - id: fork-workflow-global-path-preview
+    rule: unmanaged-new-file
+    paths: [packages/ui/src/components/workflow-timeline/workflowRunSave.ts]
+    reason: 已准入的上游保存预览函数只把全局工作流路径从 ~/.zcode/workflows 改为 fork 隔离的 ~/.open-z-code/workflows（引用共享常量 OPEN_Z_DATA_DIR_NAME）；不新增模块边界，接管整个 ui 目录不在本次范围内。
+  - id: fork-disable-upstream-update-entry
+    rule: unmanaged-new-file
+    paths: [packages/ui/src/lib/desktopUpdateMenu.ts]
+    reason: 已准入的上游更新入口可见性函数只增加 fork 自动更新禁用常量判断（OPEN_Z_AUTO_UPDATE_DISABLED），隐藏会从 z.ai 源更新的入口；不新增模块边界，接管整个 ui 目录不在本次范围内。

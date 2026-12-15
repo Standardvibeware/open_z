@@ -2975,6 +2975,7 @@ const idID: Record<string, string> = {
   "updateDialog.releaseNotesExpand": "Tampilkan",
   "updateDialog.releaseNotesCollapse": "Sembunyikan",
   "updateDialog.downloadAndUpdate": "Unduh pembaruan",
+  "updateDialog.viewRelease": "Lihat rilis",
   "updateDialog.cancelDownload": "Batalkan unduhan",
   "updateDialog.autoDownloadAndInstall": "Unduh dan pasang pembaruan berikutnya secara otomatis",
   "updateDialog.downloadingAction": "Mengunduh",
@@ -3444,7 +3445,7 @@ const idID: Record<string, string> = {
   "remote.connectingConfirmTitle": "Hentikan proses koneksi saat ini?",
   "remote.sourceServerInstallTitle": "ZCode Server perlu diinstal",
   "remote.sourceServerInstallDescription":
-    "ZCode akan mengunggah paket rilis yang sesuai, menginstalnya di ~/.zcode/server, lalu memulai layanan jarak jauh. File lama yang ada di perangkat jarak jauh akan tetap disimpan.",
+    "ZCode akan mengunggah paket rilis yang sesuai, menginstalnya di ~/.open-z-code/server, lalu memulai layanan jarak jauh. File lama yang ada di perangkat jarak jauh akan tetap disimpan.",
   "remote.sourceServerInstallConfirm": "Instal dan lanjutkan",
   "remote.installTarget": "Akun tujuan",
   "remote.installVersion": "Versi yang akan diinstal",
@@ -4250,7 +4251,7 @@ const idID: Record<string, string> = {
   "settings.taskAutoArchiveDays.option.30": "Arsipkan setelah 30 hari",
   "settings.dataBaseDir": "Jalur penyimpanan data",
   "settings.dataBaseDirDescription":
-    "Direktori akar untuk data aplikasi. Secara default, aplikasi menggunakan direktori home pengguna. Data yang ada akan disalin ke lokasi baru. Akhiran jalur .zcode/v2 tidak dapat diubah.",
+    "Direktori akar untuk data aplikasi. Secara default, aplikasi menggunakan direktori home pengguna. Data yang ada akan disalin ke lokasi baru. Akhiran jalur .open-z-code/v2 tidak dapat diubah.",
   "settings.dataBaseDirPlaceholder": "Default: direktori home pengguna",
   "settings.dataBaseDirBrowse": "Pilih folder",
   "settings.dataBaseDirSave": "Simpan",
@@ -9251,7 +9252,7 @@ const idID: Record<string, string> = {
   "remoteSync.device.status.online": "Terhubung",
   "remoteSync.empty.title": "Tidak ada perangkat yang terhubung",
   "remoteSync.empty.description":
-    "Hubungkan perangkat SSH, WSL, atau Docker untuk mengirim konfigurasi perangkat ini ke direktori ~/.zcode di perangkat tersebut.",
+    "Hubungkan perangkat SSH, WSL, atau Docker untuk mengirim konfigurasi perangkat ini ke direktori ~/.open-z-code di perangkat tersebut.",
   "remoteSync.empty.connect": "Hubungkan perangkat jarak jauh",
   "remoteSync.device.neverSynced": "Belum disinkronkan",
   "remoteSync.device.lastSynced.today": "Disinkronkan hari ini pukul {time}",
@@ -9319,7 +9320,7 @@ const idID: Record<string, string> = {
   "remoteSync.blocked.compatDirectory":
     "Item di perangkat jarak jauh berada di direktori kompatibilitas ~/.agents sehingga tidak dapat ditimpa",
   "remoteSync.blocked.externalDirectory":
-    "Plugin bernama sama di perangkat jarak jauh berada di luar ~/.zcode/plugins (misalnya di direktori checkout untuk pengembangan) sehingga tidak dapat diperbarui",
+    "Plugin bernama sama di perangkat jarak jauh berada di luar ~/.open-z-code/plugins (misalnya di direktori checkout untuk pengembangan) sehingga tidak dapat diperbarui",
   "remoteSync.blocked.targetCompatConfig":
     "Perangkat jarak jauh menggunakan konfigurasi kompatibilitas ~/.agents. Pengiriman akan menonaktifkan konfigurasi tersebut",
   "remoteSync.blocked.sourceRemoved": "Sumber telah dihapus sehingga tidak dapat disinkronkan",

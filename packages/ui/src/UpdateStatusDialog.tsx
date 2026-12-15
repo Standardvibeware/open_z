@@ -32,10 +32,12 @@ export function UpdateStatusDialog({
   intl,
   isUpdateActionPending,
   autoDownloadAndInstallUpdates,
+  notificationOnly,
   onAutoDownloadAndInstallUpdatesChange,
   onCancelDownload,
   onDownloadUpdate,
   onOpenChange,
+  onOpenRelease,
   onRestartUpdate,
   onSkipUpdate,
   open,
@@ -43,6 +45,7 @@ export function UpdateStatusDialog({
   progressLabel,
   progressValue,
   releaseDateLabel,
+  releaseUrl,
   showOverlay = true,
   skippableVersion,
 }: {
@@ -55,10 +58,12 @@ export function UpdateStatusDialog({
   isUpdateActionPending: boolean;
   autoDownloadAndInstallUpdates: boolean;
   localizedUpdateReleaseNotes: LocalizedUpdateReleaseNotes | null;
+  notificationOnly?: boolean;
   onAutoDownloadAndInstallUpdatesChange: (enabled: boolean) => Promise<void>;
   onCancelDownload: () => Promise<void>;
   onDownloadUpdate: () => Promise<void>;
   onOpenChange: (open: boolean) => void;
+  onOpenRelease?: () => void;
   onOpenReleaseNotesExternalUrl: (url: string) => void;
   onRestartUpdate: () => Promise<void>;
   onSkipUpdate: () => Promise<void>;
@@ -67,6 +72,7 @@ export function UpdateStatusDialog({
   progressLabel: string | null;
   progressValue: number;
   releaseDateLabel: string | null;
+  releaseUrl?: string | null;
   showOverlay?: boolean;
   skippableVersion: string | null;
 }) {
@@ -85,7 +91,8 @@ export function UpdateStatusDialog({
     intl,
     titleId: dialogTitleId,
   });
-  const showSkipVersion = isBeforeDownload && Boolean(skippableVersion);
+  const showSkipVersion =
+    isBeforeDownload && !notificationOnly && Boolean(skippableVersion);
   const titleClassName =
     "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-ui-base font-medium leading-5 text-foreground";
   const titleContent = (
@@ -175,7 +182,7 @@ export function UpdateStatusDialog({
       ) : null}
 
       <div className={cn("[app-region:no-drag]", isDownloading ? "-mt-2" : null)}>
-        {isBeforeDownload ? (
+        {isBeforeDownload && !notificationOnly ? (
           <label className="mb-4 flex min-w-0 items-center gap-2 text-ui-base leading-5 text-foreground">
             <Checkbox
               checked={autoDownloadAndInstallUpdates}
@@ -278,10 +285,14 @@ export function UpdateStatusDialog({
                 type="button"
                 size="lg"
                 className="h-9 px-4"
-                disabled={isUpdateActionPending}
-                onClick={() => void onDownloadUpdate()}
+                disabled={isUpdateActionPending || (notificationOnly && !releaseUrl)}
+                onClick={
+                  notificationOnly ? onOpenRelease : () => void onDownloadUpdate()
+                }
               >
-                {intl.formatMessage({ id: "updateDialog.downloadAndUpdate" })}
+                {intl.formatMessage({
+                  id: notificationOnly ? "updateDialog.viewRelease" : "updateDialog.downloadAndUpdate",
+                })}
               </Button>
             ) : null}
           </div>

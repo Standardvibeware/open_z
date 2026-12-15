@@ -102,7 +102,7 @@ The root [.env.example](.env.example) lists service URLs and build settings; cop
 
 | Setting | Purpose |
 | --- | --- |
-| `ZCODE_DATA_BASE_DIR` | Application data base directory; data lives under its `.zcode/` child |
+| `ZCODE_DATA_BASE_DIR` | Application data base directory; data lives under its `.open-z-code/` child |
 | `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE` | Path to a local provider config; falls back to the bundled config when unset |
 | `ZCODE_DIST_BASE_URL` | Download root used by the CLI distribution installer |
 

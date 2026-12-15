@@ -5,6 +5,7 @@ import {
 } from "@zcode/shared";
 
 // 更新入口跟随产品身份而不是后端环境：Preview 身份（含生产后端的 Preview）禁用更新器。
+// FORK(open_z)：生产包改为 GitHub Releases 通知模式，入口保持可见。
 export function shouldShowDesktopUpdateEntry(
   flavor: ZCodeProductFlavor = ZCODE_PRODUCT_FLAVOR,
 ): boolean {

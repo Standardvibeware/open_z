@@ -2771,6 +2771,7 @@ const zhCN: Record<string, string> = {
   "updateDialog.releaseNotesExpand": "查看",
   "updateDialog.releaseNotesCollapse": "收起",
   "updateDialog.downloadAndUpdate": "下载更新",
+  "updateDialog.viewRelease": "查看发布页",
   "updateDialog.cancelDownload": "取消下载",
   "updateDialog.autoDownloadAndInstall": "以后自动下载并安装更新",
   "updateDialog.downloadingAction": "下载中",
@@ -3214,7 +3215,7 @@ const zhCN: Record<string, string> = {
   "remote.connectingConfirmTitle": "要中止当前连接吗？",
   "remote.sourceServerInstallTitle": "需要安装 ZCode Server",
   "remote.sourceServerInstallDescription":
-    "ZCode 将上传匹配的发行包，安装到 ~/.zcode/server 并启动远端服务；现有旧远程文件会保留。",
+    "ZCode 将上传匹配的发行包，安装到 ~/.open-z-code/server 并启动远端服务；现有旧远程文件会保留。",
   "remote.sourceServerInstallConfirm": "安装并继续",
   "remote.installTarget": "目标账号",
   "remote.installVersion": "安装版本",
@@ -3973,7 +3974,7 @@ const zhCN: Record<string, string> = {
   "settings.taskAutoArchiveDays.option.30": "30 天后归档",
   "settings.dataBaseDir": "数据存储路径",
   "settings.dataBaseDirDescription":
-    "应用数据的根目录（默认为用户主目录），修改后会将现有数据复制到新位置。路径后缀 .zcode/v2 不可更改。",
+    "应用数据的根目录（默认为用户主目录），修改后会将现有数据复制到新位置。路径后缀 .open-z-code/v2 不可更改。",
   "settings.dataBaseDirPlaceholder": "默认：用户主目录",
   "settings.dataBaseDirBrowse": "选择文件夹",
   "settings.dataBaseDirSave": "保存",
@@ -7307,7 +7308,7 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.nextVersion": "下一版",
   "chat.toolCall.workflow.run.artifacts.open": "打开产物",
   // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
-  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
+  // 落的是宿主 ~/.open-z-code/tmp 下的副本，不是用户挑的位置。
   "chat.toolCall.workflow.run.artifacts.reveal": "在工作区显示",
   "chat.toolCall.workflow.run.artifacts.copy": "复制",
   "chat.toolCall.workflow.run.artifacts.copied": "已复制",
@@ -8723,7 +8724,7 @@ const zhCN: Record<string, string> = {
   "remoteSync.device.status.online": "已连接",
   "remoteSync.empty.title": "暂无已连接设备",
   "remoteSync.empty.description":
-    "连接 SSH、WSL 或 Docker 设备后，可以把本机配置推送到该设备的 ~/.zcode 目录。",
+    "连接 SSH、WSL 或 Docker 设备后，可以把本机配置推送到该设备的 ~/.open-z-code 目录。",
   "remoteSync.empty.connect": "连接远端设备",
   "remoteSync.device.neverSynced": "尚未同步",
   "remoteSync.device.lastSynced.today": "今天 {time} 已同步",
@@ -8786,7 +8787,7 @@ const zhCN: Record<string, string> = {
   "remoteSync.blocked.targetSymlink": "远端同名项是软链，不能覆盖",
   "remoteSync.blocked.compatDirectory": "远端同名项位于 ~/.agents 兼容目录，不能覆盖",
   "remoteSync.blocked.externalDirectory":
-    "远端同名插件位于 ~/.zcode/plugins 以外的目录（例如开发中的 checkout），不能更新",
+    "远端同名插件位于 ~/.open-z-code/plugins 以外的目录（例如开发中的 checkout），不能更新",
   "remoteSync.blocked.targetCompatConfig": "远端使用 ~/.agents 兼容配置，推送会使其失效",
   "remoteSync.blocked.sourceRemoved": "来源已删除，不能同步",
   "remoteSync.blocked.remoteLatestMismatch": "远端来源的最新版本与本机不一致",

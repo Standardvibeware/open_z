@@ -64,6 +64,8 @@ export function UpdateStatusDialogController({
     progressLabel,
     progressValue,
     releaseNotesPayload: updateReleaseNotesPayload,
+    notificationOnly,
+    releaseUrl,
     skippableVersion,
   } = renderedUpdateStatusViewModel;
   const localizedUpdateReleaseNotes = getLocalizedUpdateReleaseNotes(
@@ -147,6 +149,13 @@ export function UpdateStatusDialogController({
     (url: string) => platform.openExternal(url),
     [platform],
   );
+  const handleOpenRelease = useCallback(() => {
+    if (!releaseUrl) {
+      return;
+    }
+    void platform.openExternal(releaseUrl);
+    onOpenChange(false);
+  }, [onOpenChange, platform, releaseUrl]);
   const handleDownloadUpdate = useCallback(async () => {
     if (updateActionInFlightRef.current) {
       return;
@@ -303,10 +312,12 @@ export function UpdateStatusDialogController({
       intl={intl}
       isUpdateActionPending={updateActionInFlight !== null}
       localizedUpdateReleaseNotes={visibleUpdateReleaseNotes}
+      notificationOnly={notificationOnly}
       onAutoDownloadAndInstallUpdatesChange={handleAutoDownloadAndInstallUpdatesChange}
       onCancelDownload={handleCancelDownload}
       onDownloadUpdate={handleDownloadUpdate}
       onOpenChange={onOpenChange}
+      onOpenRelease={handleOpenRelease}
       onOpenReleaseNotesExternalUrl={handleOpenReleaseNotesExternalUrl}
       onRestartUpdate={handleRestartUpdate}
       onSkipUpdate={handleSkipUpdate}
@@ -315,6 +326,7 @@ export function UpdateStatusDialogController({
       progressLabel={progressLabel}
       progressValue={progressValue}
       releaseDateLabel={releaseDateLabel}
+      releaseUrl={releaseUrl}
       showOverlay={showOverlay}
       skippableVersion={skippableVersion}
     />

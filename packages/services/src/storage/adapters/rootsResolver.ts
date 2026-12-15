@@ -4,9 +4,9 @@
  */
 import { join, resolve } from "node:path";
 import type { RootsResolverPort } from "../app/ports.js";
-import type { StorageRootSpec } from "@zcode/shared";
+import { OPEN_Z_DATA_DIR_NAME, type StorageRootSpec } from "@zcode/shared";
 
-export const ZCODE_DATA_DIR_NAME = ".zcode";
+export const ZCODE_DATA_DIR_NAME = OPEN_Z_DATA_DIR_NAME;
 
 export function resolveStorageRoots(params: {
   homeDir: string;

@@ -23,7 +23,7 @@ App 允许设置「数据存储路径」（`setting.json.dataBaseDir`），但**
 
 | 写入方                                         | 根目录解析                                                                                       | 是否跟随「数据存储路径」 | 代码                                                                             |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------------------- |
-| app services（host 进程）                      | `{dataBaseDir}/.zcode`，默认 `~/.zcode`                                                          | 是                       | `packages/services/src/paths.ts` `getZCodeDataRootDir()`                         |
+| app services（host 进程）                      | `{dataBaseDir}/.open-z-code`，默认 `~/.zcode`                                                          | 是                       | `packages/services/src/paths.ts` `getZCodeDataRootDir()`                         |
 | 「数据存储路径」切换时的迁移                   | 只复制 `.zcode/v2`，且是复制不是移动                                                             | —                        | `packages/services/src/paths.ts` `copyDataDirectory()`                           |
 | 切换时的凭据系统密钥                           | 复制后由 Main 把当前密钥登记到 `{新根}/.zcode/v2/credentials.json` 的系统条目，失败则路径不变    | —                        | `packages/services/src/setting/settingService.ts` `updateDataBaseDir()`          |
 | zcode-cli（agent 进程）                        | `~/.zcode/cli/config.json` 的 `storage.dir`，默认 `~/.zcode`；app **不下发** `ZCODE_STORAGE_DIR` | 否                       | `apps/zcode-cli/packages/bootstrap/src/app/create-app.ts:184`                    |
@@ -40,7 +40,7 @@ App 允许设置「数据存储路径」（`setting.json.dataBaseDir`），但**
 
 ```text
 R1 = ~/.zcode                       （永远存在：cli/、agents/、computer-use/、旧 v2 副本……）
-R2 = {dataBaseDir}/.zcode           （仅在设置了数据存储路径且 ≠ HOME 时存在：v2/、workspace/、export-log/、feedback/……）
+R2 = {dataBaseDir}/.open-z-code           （仅在设置了数据存储路径且 ≠ HOME 时存在：v2/、workspace/、export-log/、feedback/……）
 ```
 
 本期只**如实展示**两个根，不修复分裂本身；是否让 CLI 跟随 `dataBaseDir` 是独立设计决策（见 §8）。注意现有 E2E `conversation-session-configurable-data-directory.test.ts` 明确断言「切换后 `{custom}/.zcode/cli` 不存在、`~/.zcode/cli/db/db.sqlite` 仍在」，即这是当前有意保留的产品边界。
@@ -206,7 +206,7 @@ Renderer <StorageSection>                 Host StorageService                   
   │ 进入分区                                      │                                      │
   ├─ startScan() ───────────────────────────────▶│ 新建 job(jobId, AbortController)      │
   │                                              │ 解析根：R1=~/.zcode                    │
-  │                                              │        R2={dataBaseDir}/.zcode (可选)  │
+  │                                              │        R2={dataBaseDir}/.open-z-code (可选)  │
   │                                              │ 每根：stat dev → 向上找挂载点 → statfs ─▶│
   │                                              │ readdir(withFileTypes) 有界并发(8) ────▶│
   │◀─ onScanProgress(snapshot 节流 300ms) ────────┤ 逐条 lstat → catalog.classify → 累加   │

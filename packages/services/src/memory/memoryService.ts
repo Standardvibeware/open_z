@@ -1,4 +1,4 @@
-import type { Memory, MemoryConfig } from "@zcode/shared";
+import { OPEN_Z_DATA_DIR_NAME, type Memory, type MemoryConfig } from "@zcode/shared";
 import {
   type IMemoryService,
   type ProjectMemoryFileSummary,
@@ -31,7 +31,7 @@ function isNotFoundError(error: unknown): boolean {
 
 function getProjectMemoriesRoot(): string {
   // 桌面数据位置不迁移 CLI 记忆；与 CLI 展开默认存储路径中的 ~ 一致。
-  return join(homedir(), ".zcode", "cli", "memories", "projects");
+  return join(homedir(), OPEN_Z_DATA_DIR_NAME, "cli", "memories", "projects");
 }
 
 function isValidPathSegment(value: string): boolean {

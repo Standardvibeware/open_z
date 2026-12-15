@@ -19,6 +19,9 @@ export type UpdateCheckResultPayload =
       version: string;
       channel?: ElectronReleaseChannel;
       releaseNotes?: PostUpdateReleaseNotesPayload;
+      /** FORK(open_z): GitHub Releases 通知模式只提示新版本，不下载/安装。 */
+      notificationOnly?: boolean;
+      releaseUrl?: string;
     }
   | { kind: "downloading"; version: string }
   | { kind: "already-downloading"; version: string; progress: string }
@@ -38,6 +41,9 @@ export type UpdateStatePayload =
       version: string;
       channel?: ElectronReleaseChannel;
       releaseNotes?: PostUpdateReleaseNotesPayload;
+      /** FORK(open_z): GitHub Releases 通知模式只提示新版本，不下载/安装。 */
+      notificationOnly?: boolean;
+      releaseUrl?: string;
     }
   | {
       kind: "download-progress";

@@ -4,7 +4,7 @@ import { cp, lstat, mkdir, readFile, readdir, rm } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { PluginSyncMarketplaceMirrorInspection } from "@zcode/shared";
-import { PLUGIN_DATA_SYNC_MAX_ITEM_BYTES } from "@zcode/shared";
+import { OPEN_Z_DATA_DIR_NAME, PLUGIN_DATA_SYNC_MAX_ITEM_BYTES } from "@zcode/shared";
 import type { IPluginSyncService } from "./pluginSync.js";
 import {
   createPluginSyncArchive,
@@ -117,11 +117,11 @@ export function resolveUserHomeDir(): string {
 }
 
 export function getUserZcodeConfigPath(): string {
-  return join(resolveUserHomeDir(), ".zcode", "cli", "config.json");
+  return join(resolveUserHomeDir(), OPEN_Z_DATA_DIR_NAME, "cli", "config.json");
 }
 
 export function getUserZcodePluginRoot(): string {
-  return join(resolveUserHomeDir(), ".zcode", "plugins");
+  return join(resolveUserHomeDir(), OPEN_Z_DATA_DIR_NAME, "plugins");
 }
 
 async function exportMarketplaceSourceArchiveInternal(

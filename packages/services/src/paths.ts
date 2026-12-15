@@ -8,6 +8,7 @@ import { z } from "zod";
 import { readAssignedCredentialsFile } from "@zcode/shared/credential-security";
 import {
   DATA_BASE_DIR_FORBIDDEN_WINDOWS_INSTALL_DIR_ERROR_CODE,
+  OPEN_Z_DATA_DIR_NAME,
   ZCODE_AGENT_RUNTIME,
   ZCODE_FILE_LOCK_TIMEOUT_ERROR_CODE,
   classifyDatabaseStartupError,
@@ -86,9 +87,9 @@ export function getDataBaseDir(): string {
   return defaultDataBaseDir;
 }
 
-/** {dataBaseDir}/.zcode */
+/** {dataBaseDir}/.open-z-code */
 export function getZCodeDataRootDir(): string {
-  return join(getDataBaseDir(), ".zcode");
+  return join(getDataBaseDir(), OPEN_Z_DATA_DIR_NAME);
 }
 
 /** 非项目对话共享的真实工作目录；默认 ~/.zcode/workspace/default。 */
@@ -122,9 +123,9 @@ export function resolveAgentUserInstructionsHomeDir(env: NodeJS.ProcessEnv = pro
   return envHome && envHome.length > 0 ? envHome : homedir();
 }
 
-/** `{home}/.zcode/AGENTS.md`：用户自定义指令（个性化）的唯一事实源文件。 */
+/** `{home}/.open-z-code/AGENTS.md`：用户自定义指令（个性化）的唯一事实源文件。 */
 export function getAgentUserInstructionsFilePath(env: NodeJS.ProcessEnv = process.env): string {
-  return join(resolveAgentUserInstructionsHomeDir(env), ".zcode", "AGENTS.md");
+  return join(resolveAgentUserInstructionsHomeDir(env), OPEN_Z_DATA_DIR_NAME, "AGENTS.md");
 }
 
 function readEnvValue(env: Record<string, string | undefined>, key: string): string | undefined {
@@ -304,7 +305,7 @@ export function getLegacyDeletedTaskSessionSnapshotPath(
 export function getProviderWorkspaceConfigDir(): string {
   return ZCODE_AGENT_RUNTIME.nativeConfigDir
     ? join(getDataBaseDir(), ZCODE_AGENT_RUNTIME.nativeConfigDir)
-    : join(getDataBaseDir(), ".zcode", "cli");
+    : join(getDataBaseDir(), OPEN_Z_DATA_DIR_NAME, "cli");
 }
 
 const MIGRATION_RECEIPT = ".data-directory-migration.jsonl";
@@ -367,7 +368,7 @@ async function canonicalPath(path: string): Promise<string> {
 }
 
 function appConfigPath(base: string): Promise<string> {
-  return canonicalPath(resolve(base, ".zcode", "v2"));
+  return canonicalPath(resolve(base, OPEN_Z_DATA_DIR_NAME, "v2"));
 }
 
 async function readDataDirectorySelection(bootstrap: string) {

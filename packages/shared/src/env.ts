@@ -1,3 +1,9 @@
+/**
+ * FORK(open_z): 用户级数据根目录名（位于用户 home / dataBaseDir 下）。
+ * Fork 与上游 ZCode 的 `~/.zcode` 完全隔离，避免共享缓存、凭据、日志与任务库。
+ */
+export const OPEN_Z_DATA_DIR_NAME = ".open-z-code";
+
 export type ZCodeEnv = "test" | "production";
 /** 安装包身份：决定应用名、app id、Electron 数据目录与更新策略；与后端环境 `ZCodeEnv` 是两个轴。 */
 export type ZCodeProductFlavor = "production" | "preview";
@@ -35,6 +41,12 @@ export const ZCODE_PRODUCT_FLAVOR = normalizeZCodeProductFlavor(
   typeof __ZCODE_PRODUCT_FLAVOR__ !== "undefined" ? __ZCODE_PRODUCT_FLAVOR__ : undefined,
   ZCODE_ENV,
 );
+/**
+ * FORK(open_z): 禁用上游 z.ai 自动下载/安装通道，改为只读检查
+ * Standardvibeware/open_z 的 GitHub Releases，发现新版本时仅通知用户手动升级。
+ */
+export const OPEN_Z_UPDATE_NOTIFICATION_ONLY = true;
+
 export const ZCODE_APP_VERSION_ENV = "ZCODE_APP_VERSION" as const;
 export const ZCODE_BUILD_COMMIT_ID_ENV = "ZCODE_BUILD_COMMIT_ID" as const;
 /**

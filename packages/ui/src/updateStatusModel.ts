@@ -18,6 +18,9 @@ export type UpdateStatusViewModel = {
   progressLabel: string | null;
   progressValue: number;
   releaseNotesPayload: PostUpdateReleaseNotesPayload | undefined;
+  /** FORK(open_z): GitHub Releases 通知模式，只展示版本与发布页入口，不下载/安装。 */
+  notificationOnly: boolean;
+  releaseUrl: string | null;
   skippableVersion: string | null;
   updateChannel: ElectronReleaseChannel | undefined;
 };
@@ -53,6 +56,10 @@ export function deriveUpdateStatusViewModel({
     progressLabel: getUpdateDownloadProgressLabel(updateState),
     progressValue: getUpdateDownloadProgressValue(updateState),
     releaseNotesPayload: getUpdateReleaseNotesPayload(updateState),
+    notificationOnly:
+      updateState?.kind === "update-available" && updateState.notificationOnly === true,
+    releaseUrl:
+      updateState?.kind === "update-available" ? (updateState.releaseUrl ?? null) : null,
     skippableVersion:
       updateState?.kind === "update-available" || updateState?.kind === "download-progress"
         ? (updateState.version ?? null)

@@ -1,9 +1,11 @@
 /* eslint-disable max-lines -- autoUpdater 需要集中维护 Electron 事件、菜单状态与 IPC 交互，过度拆分会让更新状态流更难追踪 */
 import { execFile } from "node:child_process";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { app, BrowserWindow, dialog, ipcMain, Menu } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, Menu, net } from "electron";
 import type { ISettingService } from "@zcode/services";
+import { getDataBaseDir } from "@zcode/services/node";
 import pkg, { CancellationToken } from "electron-updater";
 import semver from "semver";
 const { autoUpdater } = pkg;
@@ -12,6 +14,8 @@ const LINUX_SUDO_PROBE_TIMEOUT_MS = 3_000;
 import {
   DEFAULT_LOCALE,
   DEFAULT_ZCODE_ENDPOINT_ORIGIN,
+  OPEN_Z_DATA_DIR_NAME,
+  OPEN_Z_UPDATE_NOTIFICATION_ONLY,
   TEST_ZCODE_ENDPOINT_ORIGIN,
   PlatformChannels,
   ZCODE_VERSION,
@@ -38,6 +42,19 @@ const DEV_AUTO_UPDATE_ENV = "ZCODE_AUTO_UPDATE_DEV";
 const DEV_AUTO_UPDATE_SWITCH = "--zcode-auto-update-dev";
 const DEV_AUTO_UPDATE_VERSION_ENV = "ZCODE_AUTO_UPDATE_DEV_VERSION";
 const DEV_AUTO_UPDATE_VERSION_SWITCH = "--zcode-auto-update-dev-version";
+// FORK(open_z)：更新只读取 fork 的 GitHub Releases，仅做通知，不下载安装包。
+const FORK_UPDATE_RELEASES_API_URL =
+  "https://api.github.com/repos/Standardvibeware/open_z/releases/latest";
+const FORK_UPDATE_ROOT_URL = "https://github.com/Standardvibeware/open_z/releases/tag/";
+const FORK_UPDATE_GITHUB_TOKEN_ENV = "ZCODE_UPDATE_GITHUB_TOKEN";
+interface ForkGitHubRelease {
+  version: string;
+  releaseUrl: string;
+  releaseNotes?: PostUpdateReleaseNotesPayload;
+}
+let forkUpdateNotificationMode = false;
+let forkUpdateCheckInFlight = false;
+let forkUpdateCheckGeneration = 0;
 let readyUpdateVersion: string | null = null;
 let readyUpdateReleaseNotes: PostUpdateReleaseNotesPayload | null = null;
 let readyUpdateRestoredFromPendingReleaseNotes = false;
@@ -120,6 +137,8 @@ let forceAutoUpdateLastLoggedProgressBucket: number | null = null;
 
 interface InitAutoUpdaterOptions {
   enabled?: boolean;
+  /** FORK(open_z)：只检查 GitHub Releases 并通知，不调用 z.ai 更新器或下载安装包。 */
+  githubNotificationOnly?: boolean;
   onBeforeQuitAndInstall?: () => void | boolean | Promise<void | boolean>;
   onInstallVerificationFailed?: () => void;
   settingService?: SettingServiceLike;
@@ -261,6 +280,9 @@ function hasVisibleUpdateTarget(state: AutoUpdaterMenuState): boolean {
 }
 
 function resolveAutoUpdatePollInterval(state: AutoUpdaterMenuState): number {
+  if (forkUpdateNotificationMode) {
+    return AUTO_UPDATE_POLL_INTERVAL_MS;
+  }
   return hasVisibleUpdateTarget(state)
     ? AUTO_UPDATE_VISIBLE_POLL_INTERVAL_MS
     : AUTO_UPDATE_POLL_INTERVAL_MS;
@@ -405,6 +427,183 @@ function buildUpdateAvailableState(
     channel,
     ...(releaseNotes ? { releaseNotes } : {}),
   };
+}
+
+function buildForkUpdateAvailableState(release: ForkGitHubRelease): AutoUpdaterMenuState {
+  return {
+    kind: "update-available",
+    enabled: true,
+    version: release.version,
+    notificationOnly: true,
+    releaseUrl: release.releaseUrl,
+    ...(release.releaseNotes ? { releaseNotes: release.releaseNotes } : {}),
+  };
+}
+
+function parseForkGitHubRelease(raw: unknown): ForkGitHubRelease {
+  if (!isRecord(raw)) {
+    throw new Error("Invalid GitHub release response");
+  }
+  if (raw.draft === true || raw.prerelease === true) {
+    throw new Error("GitHub latest release is a draft or prerelease");
+  }
+  const tagName = typeof raw.tag_name === "string" ? raw.tag_name.trim() : "";
+  const coerced = tagName ? semver.coerce(tagName) : null;
+  if (!coerced) {
+    throw new Error(`Cannot parse GitHub release tag: ${tagName || "<missing>"}`);
+  }
+  const version = coerced.version;
+  const releaseUrl =
+    typeof raw.html_url === "string" &&
+    raw.html_url.trim().startsWith("https://github.com/")
+      ? raw.html_url.trim()
+      : `${FORK_UPDATE_ROOT_URL}${encodeURIComponent(tagName)}`;
+  const markdown = typeof raw.body === "string" ? raw.body.trim() : "";
+  const title =
+    typeof raw.name === "string" && raw.name.trim()
+      ? raw.name.trim()
+      : deriveReleaseNotesTitle(markdown, version);
+  const releaseDate = typeof raw.published_at === "string" ? raw.published_at : undefined;
+  return {
+    version,
+    releaseUrl,
+    ...(markdown
+      ? {
+          releaseNotes: {
+            version,
+            title,
+            markdown,
+            ...(releaseDate ? { releaseDate } : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+async function resolveForkUpdateGitHubToken(): Promise<string | undefined> {
+  const envToken = process.env[FORK_UPDATE_GITHUB_TOKEN_ENV]?.trim();
+  if (envToken) return envToken;
+  try {
+    const fileToken = (
+      await readFile(
+        join(getDataBaseDir(), OPEN_Z_DATA_DIR_NAME, "update-github-token"),
+        "utf8",
+      )
+    ).trim();
+    return fileToken || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+async function fetchForkLatestRelease(): Promise<ForkGitHubRelease> {
+  const headers: Record<string, string> = {
+    accept: "application/vnd.github+json",
+    "user-agent": `OpenZCode/${getCurrentAppVersionForUpdate()}`,
+  };
+  const token = await resolveForkUpdateGitHubToken();
+  if (token) {
+    headers.authorization = `Bearer ${token}`;
+  }
+  const response = await net.fetch(FORK_UPDATE_RELEASES_API_URL, { headers });
+  if (response.status === 404) {
+    throw new Error(
+      token
+        ? "GitHub release not found (check update token access to Standardvibeware/open_z)"
+        : "GitHub release check returned 404: Standardvibeware/open_z is private. Configure ZCODE_UPDATE_GITHUB_TOKEN or ~/.open-z-code/update-github-token, or publish the release.",
+    );
+  }
+  if (!response.ok) {
+    throw new Error(`GitHub release check failed (HTTP ${response.status})`);
+  }
+  return parseForkGitHubRelease(await response.json());
+}
+
+async function runForkUpdateCheck(reason: string): Promise<void> {
+  if (forkUpdateCheckInFlight) {
+    if (manualCheckWebContentsId != null) {
+      sendManualCheckResult({
+        kind: "error",
+        message: "Update check already in progress.",
+      });
+    }
+    return;
+  }
+  forkUpdateCheckInFlight = true;
+  const generation = ++forkUpdateCheckGeneration;
+  const hadVisibleUpdate = hasVisibleUpdateTarget(menuState);
+  if (!hadVisibleUpdate) {
+    setAutoUpdaterMenuState({ kind: "checking", enabled: false });
+  }
+  try {
+    logger.info(`[fork-update] ${reason}: checking GitHub Releases`);
+    const release = await fetchForkLatestRelease();
+    if (generation !== forkUpdateCheckGeneration) return;
+    const currentVersion = getCurrentAppVersionForUpdate();
+    if (isVersionGreaterThan(release.version, currentVersion)) {
+      setAutoUpdaterMenuState(buildForkUpdateAvailableState(release));
+      logger.info(
+        `[fork-update] update available current=${currentVersion} latest=${release.version}`,
+      );
+      sendManualCheckResult({
+        kind: "available",
+        version: release.version,
+        notificationOnly: true,
+        releaseUrl: release.releaseUrl,
+        ...(release.releaseNotes ? { releaseNotes: release.releaseNotes } : {}),
+      });
+      return;
+    }
+    setAutoUpdaterMenuState({ kind: "idle", enabled: true });
+    logger.info(`[fork-update] up to date current=${currentVersion} latest=${release.version}`);
+    sendManualCheckResult({ kind: "up-to-date", currentVersion });
+  } catch (error) {
+    if (generation !== forkUpdateCheckGeneration) return;
+    const message = error instanceof Error ? error.message : String(error);
+    logger.warn(`[fork-update] ${reason} check failed: ${message}`);
+    if (!hasVisibleUpdateTarget(menuState)) {
+      setAutoUpdaterMenuState({ kind: "idle", enabled: true });
+    }
+    sendManualCheckResult({ kind: "error", message });
+  } finally {
+    if (generation === forkUpdateCheckGeneration) {
+      forkUpdateCheckInFlight = false;
+    }
+  }
+}
+
+function initForkUpdateNotificationUpdater(options: InitAutoUpdaterOptions): void {
+  forkUpdateNotificationMode = true;
+  autoUpdaterDisabledForProductFlavor = false;
+  if (autoUpdatePollTimer) {
+    clearInterval(autoUpdatePollTimer);
+    autoUpdatePollTimer = null;
+    autoUpdatePollIntervalMs = null;
+  }
+  checkForUpdatesInFlight = false;
+  forkUpdateCheckInFlight = false;
+  forkUpdateCheckGeneration += 1;
+  if (options.locale) {
+    menuLocale = options.locale;
+  }
+  autoUpdaterSettingService = options.settingService;
+  availableUpdateChannel = "stable";
+  availableUpdateReleaseNotes = null;
+  logger.info("[fork-update] GitHub release notification checker initialized");
+  recheckAfterDownload = (reason) => {
+    void runForkUpdateCheck(reason);
+  };
+  menuState = { kind: "idle", enabled: true };
+  if (!canUseAutoUpdaterInCurrentRuntime()) {
+    logger.info("[fork-update] skip checks: not packaged");
+    syncMenuItemState();
+    broadcastAutoUpdaterState();
+    return;
+  }
+  syncMenuItemState();
+  broadcastAutoUpdaterState();
+  void runForkUpdateCheck("startup");
+  ensureAutoUpdatePollInterval();
 }
 
 function notifyForceAutoUpdate(state: ForceAutoUpdateState) {
@@ -610,6 +809,13 @@ function reportInstallVerificationFailure(
 }
 
 async function quitAndInstallUpdate(rejectUnavailable = false, showLinuxAuthorization = true) {
+  if (forkUpdateNotificationMode) {
+    logger.info("[fork-update] ignore quitAndInstall: notification-only mode");
+    if (rejectUnavailable) {
+      throw new Error("Updates are notification-only; install the release manually from GitHub");
+    }
+    return;
+  }
   if (quitAndInstallState !== "idle") {
     logger.info("[auto-update] quitAndInstall already in flight");
     if (rejectUnavailable && process.platform === "win32" && app.isPackaged) {
@@ -837,6 +1043,8 @@ function isSameAutoUpdaterMenuState(left: AutoUpdaterMenuState, right: AutoUpdat
         right.kind === left.kind &&
         right.version === left.version &&
         right.channel === left.channel &&
+        right.notificationOnly === left.notificationOnly &&
+        right.releaseUrl === left.releaseUrl &&
         JSON.stringify(right.releaseNotes ?? null) === JSON.stringify(left.releaseNotes ?? null)
       );
     case "update-downloaded":
@@ -1447,6 +1655,10 @@ export async function skipAvailableUpdateVersion(
   version: string,
   settingService: SettingServiceLike | undefined,
 ): Promise<void> {
+  if (forkUpdateNotificationMode) {
+    logger.info(`[fork-update] skip version=${version} ignored: notification-only mode`);
+    return;
+  }
   if (activeForceAutoUpdateListener) {
     logger.info(`[auto-update] ignore skip version=${version}: force update active`);
     return;
@@ -1576,6 +1788,10 @@ function publishDownloadedUpdate(info: UpdateDownloadedInfoLike): void {
 
 export function downloadAvailableUpdate(reason = "renderer") {
   if (isUpdateTargetLocked()) return;
+  if (forkUpdateNotificationMode) {
+    logger.info(`[fork-update] skip ${reason} download: notification-only mode`);
+    return;
+  }
   if (!canUseAutoUpdaterInCurrentRuntime()) {
     logger.info(`[auto-update] skip ${reason} download: not packaged`);
     return;
@@ -1650,6 +1866,10 @@ export function downloadAvailableUpdate(reason = "renderer") {
 }
 
 export function cancelDownloadingUpdate(reason = "renderer") {
+  if (forkUpdateNotificationMode) {
+    logger.info(`[fork-update] skip ${reason} cancel download: notification-only mode`);
+    return;
+  }
   if (activeForceAutoUpdateListener) {
     logger.info(`[auto-update] skip ${reason} cancel download: force update active`);
     return;
@@ -1762,6 +1982,7 @@ export function refreshAutoUpdaterReleaseChannel(
   receivePreviewUpdates: boolean,
   reason = "settings receivePreviewUpdates changed",
 ) {
+  if (forkUpdateNotificationMode) return;
   if (quitAndInstallState !== "idle") return;
   const nextChannel: ElectronReleaseChannel = receivePreviewUpdates ? "preview" : "stable";
 
@@ -1871,6 +2092,10 @@ export async function acknowledgePostUpdateReleaseNotes(
 }
 
 export async function initAutoUpdater(options: InitAutoUpdaterOptions = {}): Promise<void> {
+  if (OPEN_Z_UPDATE_NOTIFICATION_ONLY && options.githubNotificationOnly && options.enabled !== false) {
+    initForkUpdateNotificationUpdater(options);
+    return;
+  }
   if (options.enabled === false) {
     autoUpdaterDisabledForProductFlavor = true;
     if (autoUpdatePollTimer) {
@@ -2239,6 +2464,11 @@ export function requestForceAutoUpdate(
   activeForceAutoUpdateListener = onStateChange;
   forceAutoUpdateLastLoggedProgressBucket = null;
   logger.info(`[force-update] 自动升级开始 reason=${reason}`);
+  if (forkUpdateNotificationMode) {
+    logger.info("[fork-update] skip force update: notification-only mode");
+    onStateChange({ kind: "dev-skipped", message: "notification-only" });
+    return dispose;
+  }
   if (quitAndInstallState !== "idle") {
     onStateChange({ kind: "installing" });
     return dispose;
@@ -2307,6 +2537,10 @@ export function requestAutoUpdateCheckWithoutWindow(reason = "force-update") {
   if (quitAndInstallState !== "idle") return;
   logger.info(`[auto-update] ${reason}: user requested update check without renderer window`);
 
+  if (forkUpdateNotificationMode) {
+    void runForkUpdateCheck(reason);
+    return;
+  }
   if (!canUseAutoUpdaterInCurrentRuntime()) {
     logger.info(`[auto-update] skip ${reason}: not packaged`);
     return;
@@ -2360,6 +2594,27 @@ export function checkForUpdateMenuClick(originWindow?: BrowserWindow | null) {
 
   if (!targetWindow) {
     logger.warn("[auto-update] manual check: no target window to report to");
+    return;
+  }
+
+  if (forkUpdateNotificationMode) {
+    if (!canUseAutoUpdaterInCurrentRuntime()) {
+      logger.info("[fork-update] skip manual check: not packaged");
+      targetWindow.webContents.send(PlatformChannels.UpdateCheckResult, {
+        kind: "dev-skipped",
+      } satisfies UpdateCheckResultPayload);
+      return;
+    }
+    if (forkUpdateCheckInFlight) {
+      logger.info("[fork-update] skip manual check: check already in flight");
+      targetWindow.webContents.send(PlatformChannels.UpdateCheckResult, {
+        kind: "error",
+        message: "Update check already in progress.",
+      } satisfies UpdateCheckResultPayload);
+      return;
+    }
+    manualCheckWebContentsId = targetWindow.webContents.id;
+    void runForkUpdateCheck("manual check");
     return;
   }
 

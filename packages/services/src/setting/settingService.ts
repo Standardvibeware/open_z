@@ -7,6 +7,7 @@ import type {
   ProviderFamilyConnectionSelectionSettings,
 } from "@zcode/shared";
 import {
+  OPEN_Z_DATA_DIR_NAME,
   appSettingsPatchSchema,
   appSettingsSchema,
   DATA_BASE_DIR_MIGRATION_CORRUPT_ERROR_CODE,
@@ -71,7 +72,7 @@ function resolveUserHomeDir() {
 }
 
 function bootstrapSettingsFile(): string {
-  return join(resolveUserHomeDir(), ".zcode", "v2", "setting.json");
+  return join(resolveUserHomeDir(), OPEN_Z_DATA_DIR_NAME, "v2", "setting.json");
 }
 
 export function verifyConfiguredDataDirectoryMigrationOnStartup(

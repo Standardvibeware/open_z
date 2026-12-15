@@ -54,6 +54,7 @@ export type {
 } from "./locale.js";
 export { ZCODE_VERSION, ZCODE_COMMIT, ZCODE_BUILD_TIME } from "./version.js";
 export type { HelloMessage, HelloAckMessage } from "./handshake.js";
+export { OPEN_Z_DATA_DIR_NAME, OPEN_Z_UPDATE_NOTIFICATION_ONLY } from "./env.js";
 export type { ZCodeEnv, ZCodeProductFlavor } from "./env.js";
 export type { RemoteAssetInstallMode } from "./remoteAssetInstallMode.js";
 export type {

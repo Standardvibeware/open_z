@@ -3036,6 +3036,7 @@ const esES: Record<string, string> = {
   "updateDialog.releaseNotesExpand": "Mostrar",
   "updateDialog.releaseNotesCollapse": "Ocultar",
   "updateDialog.downloadAndUpdate": "Descargar actualización",
+  "updateDialog.viewRelease": "Ver versión",
   "updateDialog.cancelDownload": "Cancelar descarga",
   "updateDialog.autoDownloadAndInstall":
     "Descargar e instalar actualizaciones automáticamente la próxima vez",
@@ -3509,7 +3510,7 @@ const esES: Record<string, string> = {
   "remote.connectingConfirmTitle": "¿Detener la conexión actual?",
   "remote.sourceServerInstallTitle": "Es necesario instalar ZCode Server",
   "remote.sourceServerInstallDescription":
-    "ZCode subirá la versión correspondiente, la instalará en ~/.zcode/server e iniciará el servicio remoto. Se conservarán los archivos remotos heredados existentes.",
+    "ZCode subirá la versión correspondiente, la instalará en ~/.open-z-code/server e iniciará el servicio remoto. Se conservarán los archivos remotos heredados existentes.",
   "remote.sourceServerInstallConfirm": "Instalar y continuar",
   "remote.installTarget": "Cuenta de destino",
   "remote.installVersion": "Versión a instalar",
@@ -4326,7 +4327,7 @@ const esES: Record<string, string> = {
   "settings.taskAutoArchiveDays.option.30": "Archivar tras 30 días",
   "settings.dataBaseDir": "Ruta de almacenamiento de datos",
   "settings.dataBaseDirDescription":
-    "Directorio raíz de los datos de la app (por defecto, el directorio personal del usuario). Los datos existentes se copiarán a la nueva ubicación. El sufijo .zcode/v2 no se puede cambiar.",
+    "Directorio raíz de los datos de la app (por defecto, el directorio personal del usuario). Los datos existentes se copiarán a la nueva ubicación. El sufijo .open-z-code/v2 no se puede cambiar.",
   "settings.dataBaseDirPlaceholder": "Predeterminado: directorio personal del usuario",
   "settings.dataBaseDirBrowse": "Elegir carpeta",
   "settings.dataBaseDirSave": "Guardar",
@@ -9376,7 +9377,7 @@ const esES: Record<string, string> = {
   "remoteSync.device.status.online": "Conectado",
   "remoteSync.empty.title": "No hay dispositivos conectados",
   "remoteSync.empty.description":
-    "Conecta un dispositivo SSH, WSL o Docker para enviar la configuración de este dispositivo a su directorio ~/.zcode.",
+    "Conecta un dispositivo SSH, WSL o Docker para enviar la configuración de este dispositivo a su directorio ~/.open-z-code.",
   "remoteSync.empty.connect": "Conectar dispositivo remoto",
   "remoteSync.device.neverSynced": "Aún no sincronizado",
   "remoteSync.device.lastSynced.today": "Sincronizado hoy a las {time}",
@@ -9443,7 +9444,7 @@ const esES: Record<string, string> = {
   "remoteSync.blocked.compatDirectory":
     "El elemento remoto está en el directorio de compatibilidad ~/.agents y no se puede sobrescribir",
   "remoteSync.blocked.externalDirectory":
-    "El plugin remoto con el mismo nombre está fuera de ~/.zcode/plugins (por ejemplo, un checkout de desarrollo) y no se puede actualizar",
+    "El plugin remoto con el mismo nombre está fuera de ~/.open-z-code/plugins (por ejemplo, un checkout de desarrollo) y no se puede actualizar",
   "remoteSync.blocked.targetCompatConfig":
     "El dispositivo remoto usa la configuración de compatibilidad ~/.agents; el envío la desactivaría",
   "remoteSync.blocked.sourceRemoved": "El origen se eliminó y no se puede sincronizar",

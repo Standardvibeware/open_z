@@ -2876,6 +2876,7 @@ const hiIN: Record<string, string> = {
   "updateDialog.releaseNotesExpand": "दिखाएँ",
   "updateDialog.releaseNotesCollapse": "छिपाएँ",
   "updateDialog.downloadAndUpdate": "अपडेट डाउनलोड करें",
+  "updateDialog.viewRelease": "रिलीज़ देखें",
   "updateDialog.cancelDownload": "डाउनलोड रद्द करें",
   "updateDialog.autoDownloadAndInstall": "अगली बार से अपडेट अपने आप डाउनलोड और इंस्टॉल करें",
   "updateDialog.downloadingAction": "डाउनलोड हो रहा है",
@@ -3337,7 +3338,7 @@ const hiIN: Record<string, string> = {
   "remote.connectingConfirmTitle": "मौजूदा कनेक्शन रोकें?",
   "remote.sourceServerInstallTitle": "ZCode Server इंस्टॉल करना ज़रूरी है",
   "remote.sourceServerInstallDescription":
-    "ZCode संगत रिलीज़ अपलोड करेगा, उसे ~/.zcode/server में इंस्टॉल करेगा और रिमोट सेवा शुरू करेगा। रिमोट डिवाइस पर मौजूद पुराने वर्शन की फ़ाइलें बनी रहेंगी।",
+    "ZCode संगत रिलीज़ अपलोड करेगा, उसे ~/.open-z-code/server में इंस्टॉल करेगा और रिमोट सेवा शुरू करेगा। रिमोट डिवाइस पर मौजूद पुराने वर्शन की फ़ाइलें बनी रहेंगी।",
   "remote.sourceServerInstallConfirm": "इंस्टॉल करें और जारी रखें",
   "remote.installTarget": "टारगेट खाता",
   "remote.installVersion": "इंस्टॉल होने वाला वर्शन",
@@ -4122,7 +4123,7 @@ const hiIN: Record<string, string> = {
   "settings.taskAutoArchiveDays.option.30": "30 दिन बाद आर्काइव करें",
   "settings.dataBaseDir": "डेटा स्टोरेज पाथ",
   "settings.dataBaseDirDescription":
-    "ऐप डेटा की रूट डायरेक्टरी (डिफ़ॉल्ट रूप से यूज़र की होम डायरेक्टरी)। मौजूदा डेटा नई जगह पर कॉपी किया जाएगा। पाथ के अंत में .zcode/v2 को बदला नहीं जा सकता।",
+    "ऐप डेटा की रूट डायरेक्टरी (डिफ़ॉल्ट रूप से यूज़र की होम डायरेक्टरी)। मौजूदा डेटा नई जगह पर कॉपी किया जाएगा। पाथ के अंत में .open-z-code/v2 को बदला नहीं जा सकता।",
   "settings.dataBaseDirPlaceholder": "डिफ़ॉल्ट: यूज़र की होम डायरेक्टरी",
   "settings.dataBaseDirBrowse": "फ़ोल्डर चुनें",
   "settings.dataBaseDirSave": "सहेजें",
@@ -8925,7 +8926,7 @@ const hiIN: Record<string, string> = {
   "remoteSync.device.status.online": "कनेक्टेड",
   "remoteSync.empty.title": "कोई डिवाइस कनेक्टेड नहीं है",
   "remoteSync.empty.description":
-    "इस डिवाइस का कॉन्फ़िगरेशन किसी SSH, WSL या Docker डिवाइस की ~/.zcode डायरेक्टरी में भेजने के लिए उस डिवाइस को कनेक्ट करें।",
+    "इस डिवाइस का कॉन्फ़िगरेशन किसी SSH, WSL या Docker डिवाइस की ~/.open-z-code डायरेक्टरी में भेजने के लिए उस डिवाइस को कनेक्ट करें।",
   "remoteSync.empty.connect": "रिमोट डिवाइस कनेक्ट करें",
   "remoteSync.device.neverSynced": "अभी तक सिंक नहीं हुआ",
   "remoteSync.device.lastSynced.today": "आज {time} पर सिंक हुआ",
@@ -8991,7 +8992,7 @@ const hiIN: Record<string, string> = {
   "remoteSync.blocked.compatDirectory":
     "रिमोट आइटम ~/.agents कम्पैटिबिलिटी डायरेक्टरी में है, इसलिए इसे ओवरराइट नहीं किया जा सकता",
   "remoteSync.blocked.externalDirectory":
-    "इसी नाम का रिमोट प्लगइन ~/.zcode/plugins के बाहर है (जैसे किसी डेवलपमेंट चेकआउट में), इसलिए इसे अपडेट नहीं किया जा सकता",
+    "इसी नाम का रिमोट प्लगइन ~/.open-z-code/plugins के बाहर है (जैसे किसी डेवलपमेंट चेकआउट में), इसलिए इसे अपडेट नहीं किया जा सकता",
   "remoteSync.blocked.targetCompatConfig":
     "रिमोट डिवाइस ~/.agents कम्पैटिबिलिटी कॉन्फ़िगरेशन इस्तेमाल करता है। पुश करने से यह निष्क्रिय हो जाएगा",
   "remoteSync.blocked.sourceRemoved": "स्रोत हटा दिया गया है, इसलिए इसे सिंक नहीं किया जा सकता",

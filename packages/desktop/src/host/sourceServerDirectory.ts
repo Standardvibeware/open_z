@@ -18,6 +18,7 @@ import {
   type RemoteTarget,
   type SourceServerDeclaredWorkspaceWire,
 } from "@zcode/shared";
+import { OPEN_Z_DATA_DIR_NAME } from "@zcode/shared";
 import type {
   ICredentialService,
   ISettingService,
@@ -170,7 +171,7 @@ export class SourceServerDirectory {
       options.migrateControllerIdentity ??
       (async (input) =>
         await migrateControllerRemoteWorkspaceIdentity({
-          dbPath: join(getDataBaseDir(), ".zcode", "v2", "tasks-index.sqlite"),
+          dbPath: join(getDataBaseDir(), OPEN_Z_DATA_DIR_NAME, "v2", "tasks-index.sqlite"),
           ...input,
         }));
   }

@@ -33,6 +33,7 @@ desktop tsup（main、host、preload）与 desktop vite（renderer）的 define
 
 - 未注入 define 的环境（测试、其他 bundle）得到关闭值；vitest 为测试注入固定的事件上报端点，以便验证上报链路。
 - 自动更新在 Desktop Main 启动时判定：`ZCODE_PRODUCT_FLAVOR === "production" && ZCODE_AUTO_UPDATE_ENABLED`。
+- FORK(open_z)：`OPEN_Z_UPDATE_NOTIFICATION_ONLY` 恒为 `true`，桌面端不再调用 z.ai manifest 更新/下载/安装链路，改为只检查 `Standardvibeware/open_z` 的 GitHub Releases，发现新版本时仅通知并在更新弹窗提供“查看发布页”外链；fork 安装包通过 GitHub Releases 手动升级。私有仓库需提供 `ZCODE_UPDATE_GITHUB_TOKEN` 或 `~/.open-z-code/update-github-token`（只读 token）。
 - Agent 的 OTLP 遥测沿用既有机制，由打包环境的 `ZCODE_PACKAGED_AGENT_OTEL_*` 注入，不在本文件范围内。
 
 ## 验收

@@ -45,6 +45,7 @@ import {
   migrateSubagentStateFile,
   scanOfficialPluginCacheRoots,
 } from "@zcode/shared/node";
+import { OPEN_Z_DATA_DIR_NAME } from "@zcode/shared";
 import { createServiceLogger } from "#src/logger/serviceLogger.js";
 
 import { createSubagentRuntimeConfigCache } from "./subagentRuntimeConfig.js";
@@ -430,7 +431,7 @@ async function discoverPluginAgents(params: {
 
 async function readPluginConfig(options?: SubagentStorageOptions): Promise<PluginConfigSummary> {
   try {
-    const configPath = join(resolveUserHomeDir(options), ".zcode", "cli", "config.json");
+    const configPath = join(resolveUserHomeDir(options), OPEN_Z_DATA_DIR_NAME, "cli", "config.json");
     const raw = await readFile(configPath, "utf-8");
     const parsed = JSON.parse(raw) as unknown;
     if (!isRecord(parsed)) return { enabledPlugins: {}, suppressedBuiltins: [] };

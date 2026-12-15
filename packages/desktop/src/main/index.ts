@@ -1,4 +1,5 @@
 import { resolvePreinstalledToolsRelease } from "@zcode/shared/preinstalled-tools";
+import { OPEN_Z_DATA_DIR_NAME, OPEN_Z_UPDATE_NOTIFICATION_ONLY } from "@zcode/shared";
 import {
   spawnPreinstalledToolsProcess,
   loadPreinstalledToolsCatalog,
@@ -666,7 +667,7 @@ async function runBrowserCommandOnView(params: {
 let currentDesktopZoomLevel = 0;
 let currentDesktopWindowSize: DesktopWindowSize | undefined;
 const preloadPath = join(import.meta.dirname, "../preload/index.cjs");
-const settingsFile = join(homedir(), ".zcode", "v2", "setting.json");
+const settingsFile = join(homedir(), OPEN_Z_DATA_DIR_NAME, "v2", "setting.json");
 let activeAppShutdownPolicy = resolveAppShutdownPolicy("normal", process.platform);
 let activeAppShutdownKind: AppShutdownKind | null = null;
 const WINDOWS_AGENT_FORCE_KILL_TIMEOUT_MS = 2_000;
@@ -2627,7 +2628,10 @@ app.whenReady().then(async () => {
   // 不向 Preview 渠道提供更新。构建期未启用自动更新时同样不更新
   // （见 docs/desktop/build-time-optional-capabilities.md）。
   void initAutoUpdater({
-    enabled: ZCODE_PRODUCT_FLAVOR === "production" && ZCODE_AUTO_UPDATE_ENABLED,
+    enabled:
+      ZCODE_PRODUCT_FLAVOR === "production" &&
+      (ZCODE_AUTO_UPDATE_ENABLED || OPEN_Z_UPDATE_NOTIFICATION_ONLY),
+    githubNotificationOnly: OPEN_Z_UPDATE_NOTIFICATION_ONLY,
     onInstallVerificationFailed: () => openUpdateStatusWindow(),
     onBeforeQuitAndInstall: async () => {
       // 更新安装不弹第二个退出框。若迁移先获准，保留已下载更新，等用户稍后重试。
@@ -2886,8 +2890,12 @@ app.whenReady().then(async () => {
   // 是面向打包发布客户端的安全门，对未打包 dev 运行时无意义。打包版 app.isPackaged === true，
   // gate 照常生效，对真实用户零影响。
   const skipForceUpdateForLocalDevRuntime = !app.isPackaged;
+  // FORK(open_z)：不再读取 z.ai 的远端强制升级配置；版本通知只走 GitHub Releases 检查。
+  const skipForceUpdateForFork = OPEN_Z_UPDATE_NOTIFICATION_ONLY;
   const forceUpdateGuardResult =
-    ZCODE_PRODUCT_FLAVOR === "production" && !skipForceUpdateForLocalDevRuntime
+    ZCODE_PRODUCT_FLAVOR === "production" &&
+    !skipForceUpdateForLocalDevRuntime &&
+    !skipForceUpdateForFork
       ? await maybeBlockStartupForForceUpdate({
           resolveZcodeJwtToken: () => autoUpdateCredentialService.load("zcodejwttoken"),
           locale: currentApplicationLocale,
@@ -2902,6 +2910,8 @@ app.whenReady().then(async () => {
     logger.info("[force-update] Preview 跳过远端强制升级检查");
   } else if (skipForceUpdateForLocalDevRuntime) {
     logger.info("[force-update] 本地 dev 构建（未打包）跳过远端强制升级检查");
+  } else if (skipForceUpdateForFork) {
+    logger.info("[force-update] fork 跳过 z.ai 远端强制升级检查");
   }
   if (forceUpdateGuardResult.blocked) {
     return;

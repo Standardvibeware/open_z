@@ -1,3 +1,4 @@
+import { OPEN_Z_DATA_DIR_NAME } from "@zcode/shared";
 import { createWorkspaceMcpTrust } from "../workspace-mcp-trust/index.js";
 import { createAppMcpConfigurationSource } from "./dynamic-mcp-config.js";
 import { createAppSkillPort } from "./dynamic-skill-catalog.js";
@@ -557,7 +558,8 @@ export async function createZCodeApp(options: ZCodeAppOptions): Promise<ZCodeApp
       (messageEnabled
         ? createNodeSessionMailboxAdapter({
             rootDir: resolvePath(
-              (options.env ?? process.env).ZCODE_MAILBOX_ROOT ?? "~/.zcode/mailbox",
+              (options.env ?? process.env).ZCODE_MAILBOX_ROOT ??
+                `~/${OPEN_Z_DATA_DIR_NAME}/mailbox`,
             ),
           })
         : undefined);

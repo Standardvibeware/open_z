@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — Fork-isolated data root and GitHub release update notifications
+
+- Moved all user-level fork data from `~/.zcode` to `~/.open-z-code` (shared constant `OPEN_Z_DATA_DIR_NAME`), covering desktop `v2/`, CLI `cli/`, credentials, logs, tasks/session DBs, skills/commands/plugins, workflows, memories, worktrees, remote prompt attachments, docs and i18n strings. Workspace-local project config remains `<workspace>/.zcode/`. This prevents a fork install from reading upstream ZCode cached credentials/sessions (the old login-screen issue) or sharing its caches.
+- Replaced upstream z.ai auto-update with notification-only GitHub Releases checks (`OPEN_Z_UPDATE_NOTIFICATION_ONLY = true`): electron-updater and z.ai manifest/CDN download paths are never initialized, the z.ai force-update startup gate is skipped, and the updater checks `Standardvibeware/open_z` releases instead. A newer release shows the existing update indicator/menu/dialog with release notes and a "View release" button that opens the GitHub release page (no download/install). Private-repo access uses `ZCODE_UPDATE_GITHUB_TOKEN` or `~/.open-z-code/update-github-token`.
+- Updated data-directory/storage/tmpdir specs and build-time capability docs; verified typecheck, lint (0 errors), architecture checks, `verify:desktop` boot gate (`.open-z-code/workspace/default` + splash), and engineering tests (1095 passed / 26 skipped).
+
 ## 2026-12-14 — Open Z Code Rust port evaluation and provider smoke
 
 - Configured scratch Open Z test data (`~/.zcode-open-z-test`) with `opencode-go` / `opencode-go-chat` (`deepseek-v4.1-flash`, reasoning high) and verified CLI prompt `OK`.
