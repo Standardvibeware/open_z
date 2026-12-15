@@ -1,5 +1,12 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — v4.2.1 release published (workflow in progress)
+
+- Bumped root `package.json` version to `4.2.1`; updated `.github/workflows/release-desktop.yml` to check out and upload to `v4.2.1-open_z`.
+- Committed `600e9be4` (`feat: isolate fork data and notify GitHub releases instead of z.ai updates`) on `main` and pushed to `Standardvibeware/open_z`; created tag `v4.2.1-open_z` and GitHub release id `483733073` (`open_z v4.2.1`).
+- Built and uploaded Linux AppImage `Open.Z.Code-4.2.1-linux-x86_64.AppImage` (sha256 `2ea641d4695fc2b4f2d114bef746626e630e25700b7e684791cf391eeb185443`) plus `.sha256`.
+- Dispatched release workflow run `49621854213`; macos-x64, windows-x64, windows-arm64 in progress; macos-arm64 job cancelled while queued (rerun needed). Combined `SHA256SUMS` to be finalized from release asset digests after mac/win uploads complete.
+
 ## 2026-12-15 — Fork-isolated data root and GitHub release update notifications
 
 - Moved all user-level fork data from `~/.zcode` to `~/.open-z-code` (shared constant `OPEN_Z_DATA_DIR_NAME`), covering desktop `v2/`, CLI `cli/`, credentials, logs, tasks/session DBs, skills/commands/plugins, workflows, memories, worktrees, remote prompt attachments, docs and i18n strings. Workspace-local project config remains `<workspace>/.zcode/`. This prevents a fork install from reading upstream ZCode cached credentials/sessions (the old login-screen issue) or sharing its caches.
