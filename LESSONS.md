@@ -103,3 +103,15 @@ Symptom: Release workflow `49621854213` macos-arm64 job stayed queued with steps
 Root cause: `macos-26` arm64 hosted runner capacity/label availability was not fulfilling queued jobs on the private repo, while `macos-15-intel`/Windows completed normally. No error annotation was returned.
 Fix: Switched the arm64 matrix runner to `macos-15` (GA arm64 label) in commit `af561c40`; replacement workflow run `49633852793` completed macos-arm64 successfully in ~8 min.
 Prevent: For GitHub-hosted macOS arm64 on this repo use `macos-15`; if a job ends `cancelled` with no steps/runner, check runner label availability instead of assuming code/build failure. Also note workflow checksums job required an existing SHA256SUMS asset; fixed to tolerate missing file.
+
+## [2026-12-15] Bumping root version missed package-lock.json
+Symptom: After bumping root `package.json` to 4.2.1, full engineering suite failed `desktopProductIdentity.test.ts`: `expect(lock.packages[""].version).toBe(version)` with lock 4.2.0.
+Root cause: Version manifests include both `package.json` and `package-lock.json` root `version` + `packages[""].version` (the test reads package-lock, not pnpm-lock). The 4.2.1 bump only edited package.json.
+Fix: Updated `package-lock.json` root version fields to 4.2.2 along with package.json/workflow; re-ran engineering suite 1095 passed / 26 skipped.
+Prevent: When bumping open_z version, update root `package.json`, `package-lock.json` (`version` and `packages[""].version`), and `.github/workflows/release-desktop.yml` tag together; run `pnpm test:engineering` before releasing.
+
+## [2026-12-15] Release workflow checksums job fails on v4.2.2 too
+Symptom: All four build jobs succeeded in workflow `49666393727`, but `checksums` job failed at `Merge release SHA256SUMS`; combined checksums missing until manual finalizer upload.
+Root cause: Not yet verified from job log (tolerance for missing SHA256SUMS already added in `be9d67aa7`, so another failure exists in download/sort/upload step; need inspect job log next time).
+Fix: Ran `/tmp/finalize_release_422.mjs` to compute combined SHA256SUMS from GitHub asset digests and upload it.
+Prevent: Inspect checksums job log and fix workflow; keep manual finalize step after every release.
