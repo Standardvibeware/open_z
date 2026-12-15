@@ -1560,13 +1560,13 @@ const ruRU: Record<string, string> = {
   "bots.deleteFailed": "Не удалось удалить бота: {error}",
 
   // Welcome / Login
-  "welcome.title": "Добро пожаловать в ZCode",
+  "welcome.title": "Добро пожаловать в Open Z Code",
   "welcome.username": "Имя пользователя",
   "welcome.password": "Пароль",
   "welcome.login": "Войти",
   "welcome.loggingIn": "Вход...",
   "welcome.loginFailed": "Не удалось войти",
-  "login.title": "Добро пожаловать в ZCode",
+  "login.title": "Добро пожаловать в Open Z Code",
   "login.description": "Подключите аккаунт, чтобы начать работу с ZCode",
   "login.oauth.activeProviderHint":
     "Текущий провайдер: {provider}. Повторный вход заменит текущую учётную запись.",
@@ -1613,7 +1613,7 @@ const ruRU: Record<string, string> = {
   "app.currentTheme": "Текущая: {theme}",
   "app.login": "Подключиться",
   "app.logout": "Отключиться",
-  "logout.confirm.title": "Отключиться и перезапустить ZCode?",
+  "logout.confirm.title": "Отключиться и перезапустить Open Z Code?",
   "logout.confirm.descriptionWithRunningSessions":
     "Запущено сеансов: {count}. Отключение прервёт их и перезапустит приложение.",
   "logout.confirm.descriptionDefault":
@@ -2488,7 +2488,7 @@ const ruRU: Record<string, string> = {
   "titleBar.menu.view.actualSize": "Фактический размер",
   "titleBar.menu.view.zoomIn": "Увеличить",
   "titleBar.menu.view.zoomOut": "Уменьшить",
-  "titleBar.menu.help.about": "О ZCode",
+  "titleBar.menu.help.about": "О Open Z Code",
   "titleBar.menu.help.checkForUpdates": "Проверить обновления",
   "titleBar.menu.help.feedback": "Обратная связь",
   "sidebar.menu.community": "Сообщество",
@@ -2553,7 +2553,7 @@ const ruRU: Record<string, string> = {
   "update.toast.ready": "v{version} загружена, перезапустите для установки",
   "update.toast.devSkipped": "Обновления отключены в dev-сборках",
   "update.toast.error": "Не удалось проверить обновления: {error}",
-  "forceUpdate.title": "Обновите ZCode, чтобы продолжить",
+  "forceUpdate.title": "Обновите Open Z Code, чтобы продолжить",
   "forceUpdate.description":
     "Текущая версия v{currentVersion} ниже минимально поддерживаемой v{minimalVersion}. Обновите клиент, чтобы продолжить работу.",
   "forceUpdate.currentVersion": "Текущая версия",
@@ -7902,7 +7902,7 @@ const ruRU: Record<string, string> = {
   "resourceManager.network.empty": "Ожидание новых сетевых запросов…",
   "resourceManager.network.noMatches": "Нет подходящих запросов",
   "resourceManager.storage": "Хранилище",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "Open Z Code",
   "resourceManager.systemUsage": "Система",
   "resourceManager.category.base": "Базовые службы",
   "resourceManager.category.task": "Процессы задач",

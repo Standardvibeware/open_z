@@ -26,7 +26,7 @@ describe("desktop product identity", () => {
     expect(resolveDesktopProductIdentity({ ZCODE_ENV: "test" })).toEqual({
       flavor: "preview",
       appId: "dev.zcode.app.preview",
-      productName: "ZCode Preview",
+      productName: "Open Z Code Preview",
       linuxExecutableName: "zcode-preview",
       linuxPackageName: "zcode-preview",
       cuaHelperInstallVariant: "preview",
@@ -81,7 +81,7 @@ describe("desktop product identity", () => {
     expect(desktopProductIdentities.production).toEqual({
       flavor: "production",
       appId: "dev.zcode.app",
-      productName: "ZCode",
+      productName: "Open Z Code",
       linuxExecutableName: "zcode",
       linuxPackageName: "zcode",
       cuaHelperInstallVariant: null,

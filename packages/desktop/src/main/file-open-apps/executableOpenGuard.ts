@@ -182,7 +182,7 @@ export function createExecutableFileOpenConfirmer(
     const messages = MESSAGES[getLocale()];
     const options = {
       type: "warning" as const,
-      title: "ZCode",
+      title: "Open Z Code",
       message: messages.message,
       detail: messages.detail(win32.basename(basename(path))),
       buttons: [messages.cancel, messages.open],

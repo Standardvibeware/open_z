@@ -1527,13 +1527,13 @@ const koKR: Record<string, string> = {
   "bots.unbindFailed": "봇 바인딩을 해제하지 못했습니다: {error}",
   "bots.deleteFailed": "봇을 삭제하지 못했습니다: {error}",
   // Welcome / Login
-  "welcome.title": "ZCode에 오신 것을 환영합니다",
+  "welcome.title": "Open Z Code에 오신 것을 환영합니다",
   "welcome.username": "사용자 이름",
   "welcome.password": "비밀번호",
   "welcome.login": "로그인",
   "welcome.loggingIn": "로그인 중...",
   "welcome.loginFailed": "로그인 실패",
-  "login.title": "ZCode에 오신 것을 환영합니다",
+  "login.title": "Open Z Code에 오신 것을 환영합니다",
   "login.description": "계정을 연결하여 ZCode 사용을 시작하세요",
   "login.oauth.activeProviderHint":
     "현재 활성 공급자: {provider}. 다시 로그인하면 현재 ID가 대체됩니다.",
@@ -1579,7 +1579,7 @@ const koKR: Record<string, string> = {
   "app.currentTheme": "현재: {theme}",
   "app.login": "연결",
   "app.logout": "연결 해제",
-  "logout.confirm.title": "연결을 해제하고 ZCode를 다시 시작하시겠습니까?",
+  "logout.confirm.title": "연결을 해제하고 Open Z Code를 다시 시작하시겠습니까?",
   "logout.confirm.descriptionWithRunningSessions":
     "현재 세션 {count}개가 실행 중입니다. 연결을 해제하면 세션이 중단되고 앱이 다시 시작됩니다.",
   "logout.confirm.descriptionDefault":
@@ -2445,7 +2445,7 @@ const koKR: Record<string, string> = {
   "titleBar.menu.view.actualSize": "실제 크기",
   "titleBar.menu.view.zoomIn": "확대",
   "titleBar.menu.view.zoomOut": "축소",
-  "titleBar.menu.help.about": "ZCode 정보",
+  "titleBar.menu.help.about": "Open Z Code 정보",
   "titleBar.menu.help.checkForUpdates": "업데이트 확인",
   "titleBar.menu.help.feedback": "피드백",
   "sidebar.menu.community": "커뮤니티",
@@ -2506,7 +2506,7 @@ const koKR: Record<string, string> = {
   "update.toast.ready": "v{version} 다운로드 완료, 다시 시작하여 설치하세요",
   "update.toast.devSkipped": "개발 빌드에서는 업데이트가 비활성화됩니다",
   "update.toast.error": "업데이트 확인 실패: {error}",
-  "forceUpdate.title": "계속하려면 ZCode를 업데이트하세요",
+  "forceUpdate.title": "계속하려면 Open Z Code를 업데이트하세요",
   "forceUpdate.description":
     "현재 버전 v{currentVersion}은(는) 지원되는 최소 버전 v{minimalVersion}보다 낮습니다. 이 클라이언트를 계속 사용하려면 먼저 업데이트하세요.",
   "forceUpdate.currentVersion": "현재 버전",
@@ -7743,7 +7743,7 @@ const koKR: Record<string, string> = {
   "resourceManager.network.empty": "새 네트워크 요청 대기 중…",
   "resourceManager.network.noMatches": "일치하는 요청이 없습니다",
   "resourceManager.storage": "저장 공간",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "Open Z Code",
   "resourceManager.systemUsage": "시스템",
   "resourceManager.category.base": "기본 서비스",
   "resourceManager.category.task": "작업 프로세스",

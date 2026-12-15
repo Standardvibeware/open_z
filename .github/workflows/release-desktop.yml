@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
           cd packages/desktop/dist
           shopt -s nullglob
-          files=(ZCode-*.dmg ZCode-*.zip ZCode-*.exe)
+          files=("Open Z Code-"*.dmg "Open Z Code-"*.zip "Open Z Code-"*.exe)
           if [ ${#files[@]} -eq 0 ]; then
             echo "No desktop release artifacts found"
             exit 1

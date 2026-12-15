@@ -49,7 +49,7 @@ export function formatZCodeHostProcessName(label?: string): string {
 
 export function formatZCodeRendererProcessName(windowTitle?: string): string {
   const normalizedTitle = windowTitle?.trim();
-  if (!normalizedTitle || normalizedTitle === "ZCode") {
+  if (!normalizedTitle || normalizedTitle === "Open Z Code" || normalizedTitle === "ZCode") {
     return joinZCodeProcessName("renderer", "main");
   }
 
@@ -57,13 +57,14 @@ export function formatZCodeRendererProcessName(windowTitle?: string): string {
     return joinZCodeProcessName("renderer", "resource-manager");
   }
 
-  const remoteWindowPrefix = "ZCode - ";
-  if (normalizedTitle.startsWith(remoteWindowPrefix)) {
-    return joinZCodeProcessName(
-      "renderer",
-      "remote",
-      normalizedTitle.slice(remoteWindowPrefix.length),
-    );
+  for (const remoteWindowPrefix of ["Open Z Code - ", "ZCode - "]) {
+    if (normalizedTitle.startsWith(remoteWindowPrefix)) {
+      return joinZCodeProcessName(
+        "renderer",
+        "remote",
+        normalizedTitle.slice(remoteWindowPrefix.length),
+      );
+    }
   }
 
   return joinZCodeProcessName("renderer", normalizedTitle);

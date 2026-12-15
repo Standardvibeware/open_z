@@ -2,7 +2,7 @@
   "name": "@zcode/desktop",
   "version": "3.18.2",
   "private": true,
-  "description": "ZCode Desktop App",
+  "description": "Open Z Code Desktop App",
   "author": "ZCode",
   "type": "module",
   "main": "out/main/index.js",

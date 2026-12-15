@@ -1580,13 +1580,13 @@ const jaJP: Record<string, string> = {
   "bots.deleteFailed": "ボットを削除できませんでした: {error}",
 
   // Welcome / Login
-  "welcome.title": "ZCode へようこそ",
+  "welcome.title": "Open Z Code へようこそ",
   "welcome.username": "ユーザー名",
   "welcome.password": "パスワード",
   "welcome.login": "サインイン",
   "welcome.loggingIn": "サインイン中...",
   "welcome.loginFailed": "サインインに失敗しました",
-  "login.title": "ZCode へようこそ",
+  "login.title": "Open Z Code へようこそ",
   "login.description": "アカウントを接続して ZCode を使い始めましょう",
   "login.oauth.activeProviderHint":
     "現在のプロバイダー: {provider}。再度サインインすると現在の ID が置き換えられます。",
@@ -1635,7 +1635,7 @@ const jaJP: Record<string, string> = {
   "app.currentTheme": "現在: {theme}",
   "app.login": "接続",
   "app.logout": "接続を解除",
-  "logout.confirm.title": "接続を解除して ZCode を再起動しますか？",
+  "logout.confirm.title": "接続を解除して Open Z Code を再起動しますか？",
   "logout.confirm.descriptionWithRunningSessions":
     "現在 {count} 件のセッションが実行中です。接続を解除するとそれらは中断され、アプリが再起動します。",
   "logout.confirm.descriptionDefault":
@@ -2518,7 +2518,7 @@ const jaJP: Record<string, string> = {
   "titleBar.menu.view.actualSize": "実際のサイズ",
   "titleBar.menu.view.zoomIn": "拡大",
   "titleBar.menu.view.zoomOut": "縮小",
-  "titleBar.menu.help.about": "ZCode について",
+  "titleBar.menu.help.about": "Open Z Code について",
   "titleBar.menu.help.checkForUpdates": "アップデートを確認",
   "titleBar.menu.help.feedback": "フィードバック",
   "sidebar.menu.community": "コミュニティ",
@@ -2583,7 +2583,7 @@ const jaJP: Record<string, string> = {
   "update.toast.ready": "v{version}をダウンロードしました。再起動してインストールしてください",
   "update.toast.devSkipped": "開発ビルドではアップデートは無効です",
   "update.toast.error": "アップデートの確認に失敗しました: {error}",
-  "forceUpdate.title": "続行するには ZCode をアップデートしてください",
+  "forceUpdate.title": "続行するには Open Z Code をアップデートしてください",
   "forceUpdate.description":
     "現在のバージョン v{currentVersion}は、サポートされる最低バージョン v{minimalVersion}を下回っています。このクライアントを引き続き使用するには、先にアップデートしてください。",
   "forceUpdate.currentVersion": "現在のバージョン",
@@ -7937,7 +7937,7 @@ const jaJP: Record<string, string> = {
   "resourceManager.network.empty": "新しいネットワークリクエストを待っています…",
   "resourceManager.network.noMatches": "一致するリクエストはありません",
   "resourceManager.storage": "ストレージ",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "Open Z Code",
   "resourceManager.systemUsage": "システム",
   "resourceManager.category.base": "基本サービス",
   "resourceManager.category.task": "タスクプロセス",
