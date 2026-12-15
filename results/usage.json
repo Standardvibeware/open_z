@@ -203,8 +203,43 @@
         "reasoningTokens": 4698
       },
       "logPath": "/mnt/data/projects/open_z_eval/results/raw-logs/05-head.log"
+    },
+    {
+      "taskId": "06-factor",
+      "note": "optimized-prompt",
+      "startedAt": "2026-12-15T02:57:02.885Z",
+      "endedAt": "2026-12-15T02:58:53.238Z",
+      "cliExit": 0,
+      "cliSignal": null,
+      "testsIntact": true,
+      "verifyPassed": true,
+      "verifyOutput": "",
+      "sessions": [
+        {
+          "file": "model-io-sess_1ba7954f-c35e-4759-be48-ecf0d0227b2f.jsonl",
+          "sessionId": "sess_1ba7954f-c35e-4759-be48-ecf0d0227b2f",
+          "model": "deepseek-v4.1-flash",
+          "provider": "opencode-go",
+          "turns": 2,
+          "usage": {
+            "inputTokens": 26945,
+            "outputTokens": 10501,
+            "totalTokens": 37446,
+            "cacheReadTokens": 8576,
+            "reasoningTokens": 9163
+          }
+        }
+      ],
+      "usage": {
+        "inputTokens": 26945,
+        "outputTokens": 10501,
+        "totalTokens": 37446,
+        "cacheReadTokens": 8576,
+        "reasoningTokens": 9163
+      },
+      "logPath": "/mnt/data/projects/open_z_eval/results/raw-logs/06-factor.log"
     }
   ],
-  "usedTokens": 271416,
-  "remainingTokens": 728584
+  "usedTokens": 308862,
+  "remainingTokens": 691138
 }
