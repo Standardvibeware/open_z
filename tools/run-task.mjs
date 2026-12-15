@@ -57,8 +57,16 @@ const minimalEnv = (extra = {}) => ({
 const readme = readFileSync(join(taskDir, "README.md"), "utf8");
 const verifyText = readFileSync(join(taskDir, "verify.sh"), "utf8");
 const disabledTools = JSON.parse(readFileSync(join(evalRoot, "tools/disabled-tools.json"), "utf8"));
+const isFix = process.env.EVAL_FIX === "1";
+const previousSource = isFix && existsSync(join(taskDir, "src/main.rs"))
+  ? readFileSync(join(taskDir, "src/main.rs"), "utf8")
+  : "";
+const feedbackFile = process.env.EVAL_FEEDBACK_FILE;
+const feedback = feedbackFile && existsSync(feedbackFile) ? readFileSync(feedbackFile, "utf8") : "";
 const prompt = [
-  "Create src/main.rs for this task using the Write tool in a single call. Do not call Read, Bash, or any other tool.",
+  isFix
+    ? "Rewrite src/main.rs for this task using the Write tool in a single call to fix the failing verification. Do not call Read, Bash, or any other tool."
+    : "Create src/main.rs for this task using the Write tool in a single call. Do not call Read, Bash, or any other tool.",
   "The specification and verification script are included below. Use only the Rust standard library, add no crates, edit only src/main.rs, and do not modify tests or run git.",
   "Write complete, compile-ready Rust code carefully, then finish without further tool calls.",
   "",
@@ -66,6 +74,8 @@ const prompt = [
   readme,
   "--- verify.sh ---",
   verifyText,
+  ...(isFix && previousSource ? ["--- previous src/main.rs ---", previousSource] : []),
+  ...(isFix && feedback ? ["--- failing verification output ---", feedback] : []),
 ].join("\n");
 
 // Ensure Write creates a fresh file, avoiding a preliminary Read tool call.

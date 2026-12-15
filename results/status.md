@@ -2,8 +2,8 @@
 
 Model: `opencode-go/deepseek-v4.1-flash` via Open Z Code CLI
 Budget cap: 1,000,000 tokens
-Tokens used: 409,003
-Remaining: 590,997
+Tokens used: 466,548
+Remaining: 533,452
 
 ## Tasks
 
@@ -18,7 +18,7 @@ Remaining: 590,997
 | 07 | sort | PASS | 2 | 34,426 | optimized-prompt |
 | 08 | calculator | PASS | 2 | 31,472 | optimized-prompt |
 | 09 | tr | PASS | 2 | 34,243 | optimized-prompt |
-| 10 | checkers | pending | - | - | |
+| 10 | checkers | PASS | 2 | 25,959 | retry-1-fix-borrow |
 
 ## Provider credential tests
 
