@@ -15,7 +15,7 @@ jobs:
       matrix:
         include:
           - label: macos-arm64
-            runner: macos-26
+            runner: macos-15
             os: mac
             arch: arm64
           - label: macos-x64
