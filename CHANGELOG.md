@@ -6,6 +6,7 @@
 - Restored `NOTICE.md` byte-identical to upstream `zai-org/ZCode` v4.2.0 (reverted the fork's README-link edit).
 - Added a dated fork-modification notice (`Modified by the Open Z Code fork (open_z) from upstream ZCode on YYYY-MM-DD; see FORK.md.`) to the commentable upstream files modified by the fork; non-commentable JSON/lock files are listed with dates in `FORK.md`.
 - Updated `FORK.md` License section; engineering suite remains 175 files / 1102 tests passed, 26 skipped.
+- Release assets: Linux `Open.Z.Code-4.2.6-linux-x86_64.AppImage` published (`245329062` bytes, sha256 `c48fa2adaa2ebca31acef403a89b1bb0e1575b5bee218b39db597e5d5186bfdc`) plus `.sha256` and combined `SHA256SUMS` (digest `d31406232580946ea74a0ea167b5b531b472ba4aa19330280349a6a65469c9c7`); verified packaged `resources/LICENSE` and `resources/NOTICE.md` match root hashes. macOS/Windows GitHub Actions run `49714587496` failed before starting jobs.
 
 ## 2026-12-15 — v4.2.5 per-project and global default model assignments
 
