@@ -6,6 +6,7 @@
 - Fixes: `NodeZCodeBuiltinProviderConfigSource.#ensureWatcher` treats watcher creation failure as non-fatal (Active materialization continues; hot-reload is simply unavailable); `#readAndMaterializeLocked` reads the existing Active file for signature comparison even when `bundledAuthoritative` is enabled, preventing an endless rewrite/watch loop; Desktop host spawn env now also passes `ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE` so CLI agents can fall back to the bundled provider config if the Active cache is missing.
 - Added engineering regression test `packages/provider-node/tests/zcode-builtin-provider-config-source.test.ts` simulating `fs.watch` ENOSPC and verifying the Active cache is still materialized. Engineering suite: 173 passed / 3 skipped files, 1096 passed / 26 skipped tests.
 - The startup splash and Settings → General now display the installed app version (`ZCODE_VERSION`, matching the AppImage/package version), including a searchable Settings version row and localized labels across all 10 locales.
+- Release assets: Linux `Open Z Code-4.2.3-linux-x86_64.AppImage` published (sha256 `943cef7a2ea553ebf4cade4cc6ac837bcc45972a36db567874a904f0adfb08b3`); macOS/Windows GitHub Actions jobs failed before starting (runs `49679741190`, `49683182523`) so those assets are not present on v4.2.3.
 
 ## 2026-12-15 — v4.2.2 onboarding back/details and provider filters
 
