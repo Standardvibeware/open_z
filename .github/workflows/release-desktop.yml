@@ -41,6 +41,7 @@ jobs:
             arch: arm64
     steps:
       - name: Validate release tag
+        shell: bash
         run: |
           set -euo pipefail
           if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-open_z$ ]]; then
