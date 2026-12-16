@@ -2976,6 +2976,8 @@ const ptBR: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "Gostaria de sugerir: ",
   "workspaceHeader.help.community": "Comunidade de usuários",
   "workspaceHeader.help.docs": "Documentação do produto",
+  "workspaceHeader.help.openZCodeDocs": "Documentação do Open Z Code",
+  "workspaceHeader.help.upstreamDocs": "Documentação do ZCode (z.ai)",
   "titleBar.menu.file": "Arquivo",
   "titleBar.menu.view": "Exibir",
   "titleBar.menu.help": "Ajuda",

@@ -2943,6 +2943,8 @@ const idID: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "Saya ingin mengusulkan: ",
   "workspaceHeader.help.community": "Komunitas pengguna",
   "workspaceHeader.help.docs": "Dokumentasi produk",
+  "workspaceHeader.help.openZCodeDocs": "Dokumentasi Open Z Code",
+  "workspaceHeader.help.upstreamDocs": "Dokumentasi ZCode (z.ai)",
   "titleBar.menu.file": "File",
   "titleBar.menu.view": "Tampilan",
   "titleBar.menu.help": "Bantuan",

@@ -1,7 +1,7 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import { DesktopCommandIds } from "@zcode/shared";
 import type { UpdateStatePayload } from "@zcode/shared";
 import { useCallback, useEffect, useState } from "react";
-import { useFeedbackStore } from "@/feedback/feedbackStore.js";
 import { usePlatform } from "@/hooks/usePlatform.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import { createHelpMenuActionHandlers } from "@/lib/helpMenuActions.js";
@@ -17,6 +17,9 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu.js";
 import { WINDOWS_CAPTION_CONTROL_CLASS } from "@/windowCaptionControls.js";
@@ -58,12 +61,9 @@ export function WindowsCaptionMenuButton({
   const { intl, locale } = useZCodeIntl();
   const newTaskShortcutLabel = useShortcutCommandLabel("newTask");
   const openWorkspaceShortcutLabel = useShortcutCommandLabel("openWorkspace");
-  const openFeedbackSubmit = useFeedbackStore((state) => state.openSubmit);
-  const openFeatureRequest = useFeedbackStore((state) => state.openFeatureRequest);
   const helpMenuActions = createHelpMenuActionHandlers({
     platform,
     intl,
-    openSubmit: openFeedbackSubmit,
   });
   const [updateState, setUpdateState] = useState<UpdateStatePayload | null>(null);
   const [stdioTapDevState, setStdioTapDevState] = useState({
@@ -265,7 +265,7 @@ export function WindowsCaptionMenuButton({
         <DropdownMenuItem onSelect={helpMenuActions.openIssueReport}>
           {intl.formatMessage({ id: "titleBar.menu.help.feedback" })}
         </DropdownMenuItem>
-        <DropdownMenuItem onSelect={openFeatureRequest}>
+        <DropdownMenuItem onSelect={helpMenuActions.openProductRequest}>
           {intl.formatMessage({ id: "workspaceHeader.help.productRequest" })}
         </DropdownMenuItem>
         {showCommunityMenuItem ? (
@@ -275,9 +275,19 @@ export function WindowsCaptionMenuButton({
             {intl.formatMessage({ id: "sidebar.menu.community" })}
           </DropdownMenuItem>
         ) : null}
-        <DropdownMenuItem onSelect={helpMenuActions.openProductDocs}>
-          {intl.formatMessage({ id: "workspaceHeader.help.docs" })}
-        </DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            {intl.formatMessage({ id: "workspaceHeader.help.docs" })}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem onSelect={helpMenuActions.openOpenZDocs}>
+              {intl.formatMessage({ id: "workspaceHeader.help.openZCodeDocs" })}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={helpMenuActions.openUpstreamDocs}>
+              {intl.formatMessage({ id: "workspaceHeader.help.upstreamDocs" })}
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
         <DropdownMenuItem onSelect={helpMenuActions.exportLogs}>
           {intl.formatMessage({ id: "titleBar.menu.help.exportLogs" })}
         </DropdownMenuItem>

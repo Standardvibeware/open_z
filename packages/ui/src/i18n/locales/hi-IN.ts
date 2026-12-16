@@ -2844,6 +2844,8 @@ const hiIN: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "मेरा सुझाव है: ",
   "workspaceHeader.help.community": "उपयोगकर्ता समुदाय",
   "workspaceHeader.help.docs": "प्रोडक्ट दस्तावेज़",
+  "workspaceHeader.help.openZCodeDocs": "Open Z Code दस्तावेज़",
+  "workspaceHeader.help.upstreamDocs": "ZCode दस्तावेज़ (z.ai)",
   "titleBar.menu.file": "फ़ाइल",
   "titleBar.menu.view": "व्यू",
   "titleBar.menu.help": "सहायता",

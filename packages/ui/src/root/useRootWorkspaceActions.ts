@@ -408,6 +408,9 @@ export function useRootWorkspaceActions({
           addTab(target.workspacePath, {
             workspacePurpose: target.projectId ? "project" : "conversation",
             ...(target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : {}),
+            // 原因：启动期目录不可用会把 tab 标成 unavailable-local-directory；目录恢复后
+            // 新建任务时 prepareSession 已确认目录可用，必须清掉旧只读标记，否则同路径 tab 仍显示只读提示。
+            availability: "available",
           });
         startDraftInWorkspace(target.workspacePath, target.workspaceIdentity, {
           ...(typeof request === "string" ? { provider: request } : request),
@@ -636,7 +639,9 @@ export function useRootWorkspaceActions({
         }
 
         // 新增 tab（如果已在本窗口打开则激活它）
-        addTab(path);
+        // 原因：saveProject 已确认所选目录存在；若该路径在启动期被标成不可用，重新显式打开时
+        // 必须清除旧的 unavailable-local-directory 标记，避免目录恢复后仍停留只读提示。
+        addTab(path, { availability: "available" });
         // 打开 workspace 是 workspace-only 意图，不是“继续上次会话”。
         // 即使命中已存在 tab，也必须清掉该 workspace 的 activeTaskId 并回到单 pane 草稿。
         startDraftInWorkspace(path, undefined, projectId ? { projectId } : undefined);

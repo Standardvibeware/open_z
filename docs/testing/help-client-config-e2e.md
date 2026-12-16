@@ -23,7 +23,7 @@ Todo103 复验修正：`setApplicationLocale` 是 Main 原生菜单状态，不�
 | 问号菜单社群                         | WorkspaceHelpMenuButton → platform → desktopHelpConfig | 当前语言远端→内置                   | shell.openExternal         | Desktop / Web 平台分别打开；不改会话 |
 | 原生菜单 / 命令面板反馈              | desktopCommandHandlers → helpAppConfig                 | false→内置弹窗；true→远端或内置地址 | OpenFeedbackDialog / shell | Web 平台始终打开地址                 |
 | Windows caption / 命令候选社群可见性 | canOpenCommunity                                       | 同语言无远端及默认值则 false        | 只读                       | 不把显示状态当成已打开链接           |
-| 问号菜单问题上报                     | helpMenuActions / feedbackStore                        | 不读取反馈开关                      | 内置 Dialog                | 与平台反馈模式保持独立               |
+| 问号菜单问题上报                     | helpMenuActions → openExternal                         | 静态 Open Z Code GitHub 链接        | 系统浏览器（fork 调整）    | 不再打开内置 z.ai 反馈弹窗           |
 | 浏览器配置读取                       | resolveWebHelpConfig / readHelpConfig                  | envelope、同语言默认值              | fetch + 内存 Map           | Web 省略 platform；无远控 Host 新增  |
 
 ## Shared And Divergent Behavior / State Owners

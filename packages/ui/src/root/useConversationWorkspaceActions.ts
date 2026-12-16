@@ -19,7 +19,8 @@ export function useConversationWorkspaceActions({
       // 对话工作区是 app 管理的独立 cwd，不属于用户项目：不走跨窗口项目激活，
       // 也不写 recentProjects，只用 purpose 让展示层把它归到“对话”。
       logger.info("[Root] select conversation workspace", { path });
-      addTab(path, { workspacePurpose: "conversation" });
+      // 对话目录由 ensureConversationWorkspace 确保存在；复用 tab 时清除启动期遗留的只读标记。
+      addTab(path, { workspacePurpose: "conversation", availability: "available" });
       setWorkspaceActionError(null);
     },
     [addTab, setWorkspaceActionError],

@@ -2525,6 +2525,8 @@ const jaJP: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "提案したいこと: ",
   "workspaceHeader.help.community": "ユーザーコミュニティ",
   "workspaceHeader.help.docs": "製品ドキュメント",
+  "workspaceHeader.help.openZCodeDocs": "Open Z Code ドキュメント",
+  "workspaceHeader.help.upstreamDocs": "ZCode ドキュメント (z.ai)",
   "titleBar.menu.file": "ファイル",
   "titleBar.menu.view": "表示",
   "titleBar.menu.help": "ヘルプ",

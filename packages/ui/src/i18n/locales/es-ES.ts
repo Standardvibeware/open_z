@@ -3003,6 +3003,8 @@ const esES: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "Me gustaría sugerir: ",
   "workspaceHeader.help.community": "Comunidad de usuarios",
   "workspaceHeader.help.docs": "Documentación del producto",
+  "workspaceHeader.help.openZCodeDocs": "Documentación de Open Z Code",
+  "workspaceHeader.help.upstreamDocs": "Documentación de ZCode (z.ai)",
   "titleBar.menu.file": "Archivo",
   "titleBar.menu.view": "Ver",
   "titleBar.menu.help": "Ayuda",

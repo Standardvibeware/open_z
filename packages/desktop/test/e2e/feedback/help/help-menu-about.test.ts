@@ -192,10 +192,11 @@ describe(`问号菜单应用入口（${expectedFlavor}）`, () => {
       "Product docs",
       "User community",
       "Report an issue",
+      "Report a vulnerability",
       "Request a feature",
       "Export logs",
-      "Copy device MID",
       "Resource manager",
+      "Preinstalled tools",
       ...(production ? ["Check for updates"] : []),
       "About Open Z Code",
     ]);
@@ -305,18 +306,19 @@ describe(`问号菜单应用入口（${expectedFlavor}）`, () => {
       "产品文档",
       "用户社群",
       "问题上报",
+      "提交漏洞",
       "给产品提需求",
       "导出日志",
-      "复制设备 MID",
       "资源管理器",
+      "预装工具",
       ...(production ? ["检查更新"] : []),
-      "关于 ZCode",
+      "关于 Open Z Code",
     ]);
     expect(await $$('[role="menu"] [role="separator"]')).toHaveLength(1);
     await browser.saveScreenshot(join(tmpdir(), "zcode-help-export-zh-dark.png"));
     await assertLogExport("导出日志", "正在导出日志中");
     await openMenu();
-    await $('[role="menuitem"]*=关于 ZCode').click();
+    await $('[role="menuitem"]*=关于 Open Z Code').click();
     await assertAboutWindow();
   });
 });

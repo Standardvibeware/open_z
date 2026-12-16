@@ -2736,6 +2736,8 @@ const zhCN: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "我想建议：",
   "workspaceHeader.help.community": "用户社群",
   "workspaceHeader.help.docs": "产品文档",
+  "workspaceHeader.help.openZCodeDocs": "Open Z Code 文档",
+  "workspaceHeader.help.upstreamDocs": "ZCode 文档（z.ai）",
   "titleBar.menu.file": "文件",
   "titleBar.menu.view": "视图",
   "titleBar.menu.help": "帮助",

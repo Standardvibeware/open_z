@@ -2961,6 +2961,8 @@ const trTR: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "Şunu önermek istiyorum: ",
   "workspaceHeader.help.community": "Kullanıcı topluluğu",
   "workspaceHeader.help.docs": "Ürün belgeleri",
+  "workspaceHeader.help.openZCodeDocs": "Open Z Code belgeleri",
+  "workspaceHeader.help.upstreamDocs": "ZCode belgeleri (z.ai)",
   "titleBar.menu.file": "Dosya",
   "titleBar.menu.view": "Görünüm",
   "titleBar.menu.help": "Yardım",

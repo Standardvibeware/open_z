@@ -2452,6 +2452,8 @@ const koKR: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "다음을 제안하고 싶습니다: ",
   "workspaceHeader.help.community": "사용자 커뮤니티",
   "workspaceHeader.help.docs": "제품 문서",
+  "workspaceHeader.help.openZCodeDocs": "Open Z Code 문서",
+  "workspaceHeader.help.upstreamDocs": "ZCode 문서 (z.ai)",
   "titleBar.menu.file": "파일",
   "titleBar.menu.view": "보기",
   "titleBar.menu.help": "도움말",

@@ -1,5 +1,7 @@
 # Workspace Header Help Menu
 
+> **FORK(open_z) 2026-12-16**：帮助菜单的产品文档改为同时提供 Open Z Code 与上游 ZCode 两个入口；问题上报、提交漏洞和给产品提需求改为打开 Open Z Code GitHub（issues / security advisories）而不是 z.ai 反馈后端或 zcode.z.ai 配置地址。用户社群与预装工具入口保持不变。下文属于上游历史设计与验收记录的部分不作为当前行为的证明。
+
 Workspace header action 区在终端按钮左侧提供轻量帮助菜单，作为用户在主工作区内获取支持、反馈和文档的固定入口。
 
 ## 布局
@@ -16,12 +18,13 @@ Workspace header action 区在终端按钮左侧提供轻量帮助菜单，作�
 
 第一组从上到下：
 
-1. 产品文档：打开 `https://zcode.z.ai/docs`。
-2. 用户社群：走 `IPlatformService.openCommunity()`。
-3. 问题上报：打开内置反馈表单，保持 `type=bug`、`module=其它`、`includeLogs=true` 和截图行为。
-4. 给产品提需求：打开独立需求弹窗，保持 `type=feature`、`includeLogs=false`。
+1. 产品文档：子菜单提供两个 `platform.openExternal` 入口——`Open Z Code docs` 打开 `https://github.com/Standardvibeware/open_z#readme`，`ZCode docs (z.ai)` 打开上游 `https://zcode.z.ai/docs`。
+2. 用户社群：走 `IPlatformService.openCommunity()`，继续使用当前 endpoint 的 `feedbackUrl.community_urls` 与内置 `config/default.json` 回退。
+3. 问题上报：在系统浏览器打开 Open Z Code GitHub 新建 issue（`https://github.com/Standardvibeware/open_z/issues/new?labels=bug`），不再打开内置反馈表单或提交到 z.ai 反馈后端。
+4. 提交漏洞：在系统浏览器打开 Open Z Code GitHub 安全公告新建页（`https://github.com/Standardvibeware/open_z/security/advisories/new`）；入口始终显示，不再读取 `client/configs` 的 `zsrc` 地址。该链接依赖仓库开启 Private vulnerability reporting。
+5. 给产品提需求：在系统浏览器打开 Open Z Code GitHub 新建 issue（`https://github.com/Standardvibeware/open_z/issues/new?labels=enhancement`），不再打开内置需求弹窗或提交到 z.ai 反馈后端。
 
-第二组仅桌面端展示，从上到下：导出日志、复制设备 MID、资源管理器、检查更新、关于 ZCode。复制设备 MID 读取 `IPlatformService.getDeviceId()` 的当前设备标识，并通过标准剪贴板 API 写入文本；成功或失败均显示本地化提示。检查更新仅 production 显示，保留已有动态文案及禁用状态；Preview 隐藏。关于始终为最后一项。
+第二组仅桌面端展示，从上到下：导出日志、资源管理器、预装工具、检查更新、关于 Open Z Code。检查更新仅 production 显示，保留已有动态文案及禁用状态；Preview 隐藏。关于始终为最后一项。资源管理器、导出日志与预装工具行为保持不变（预装工具仍从既有 CDN 下载）。
 
 “导出日志”复用 `titleBar.menu.help.exportLogs` 文案和 `createHelpMenuActionHandlers().exportLogs`，经 `IPlatformService.exportLogs()` 调用系统菜单使用的同一个主进程导出函数。沿用正在导出的 toast、失败提示及完成后在系统文件浏览器中定位日志包的行为，不新增导出实现。Web（含手机远控）没有本地导出能力，只保留第一组，不渲染导出日志或多余分隔线。
 
@@ -46,13 +49,16 @@ Workspace header action 区在终端按钮左侧提供轻量帮助菜单，作�
 
 所有可见文案必须走 i18n；菜单项使用 lucide 图标，不硬编码中文到组件内。
 
-## 给产品提需求弹窗
+## 给产品提需求入口
+
+> **FORK(open_z) 2026-12-16**：帮助菜单的“给产品提需求”改为在系统浏览器打开 Open Z Code GitHub 新建 issue（`?labels=enhancement`）。旧的独立需求弹窗组件及其 feedback service 提交逻辑保留在 FeedbackCenter 代码中，但不再由帮助菜单打开；其它反馈入口的页面反馈流程见 [feedback-simplified-flow](../feedback-simplified-flow.md)。
+
+上游历史行为记录（不再代表帮助菜单当前入口）：
 
 - 不复用通用问题上报表单，避免截图、日志、问题描述等 bug 语义干扰用户。
 - 弹窗包含引导文案、必填的“需求描述”和“期望的解决方案”、可选联系方式。
 - 必填标题的红色 `*` 与问题上报复用同一标记组件，使用 `aria-hidden`，避免读屏将装饰符号读入标题。
 - 两个必填输入框通过 `required`、`aria-required` 和本地化可访问名称表达字段语义，不依赖读出星号。
-- FB-REQ-A11Y-01：`feedback-upload-privacy.test.ts` 的真实帮助菜单用例覆盖中英文、宽窄窗口、深浅主题，检查两个星号可见且对辅助技术隐藏、空表单禁止提交；不提交真实需求工单。
 - “重置内容”位于底部左侧；“取消”和“提交需求”位于底部右侧。
 - 两个必填字段都有内容后才允许提交。
 - 提交时把两个字段组织成结构化 Markdown description，并通过 feedback service 创建 `feature` 类型工单。

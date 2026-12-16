@@ -86,10 +86,32 @@ describe("反馈上传授权（manual review）", () => {
       await waitForDefaultWorkspaceReady(30000);
       // 帮助按钮的 aria-label 跟随 renderer 语言；settings 写入不会改已加载的 renderer。
       await pinE2ELocale(locale);
+      const external = await browser.electron.mock("shell", "openExternal");
+      await external.mockResolvedValue(undefined);
       const help = $(`button[aria-label="${helpLabel}"]`);
       await help.waitForDisplayed({ timeout: 10000 });
       await help.click();
       await $(`//*[@role="menuitem" and contains(.,"${reportLabel}")]`).click();
+      await browser.waitUntil(
+        async () => {
+          try {
+            await expect(external).toHaveBeenCalledWith(
+              "https://github.com/Standardvibeware/open_z/issues/new?labels=bug",
+            );
+            return true;
+          } catch {
+            return false;
+          }
+        },
+        { timeout: 10000, timeoutMsg: "问题上报没有打开 fork GitHub issue" },
+      );
+      await browser.electron.restoreAllMocks();
+      // 帮助菜单已改为外部 GitHub 链接；隐私表单仍覆盖平台反馈入口打开的内置弹窗。
+      await browser.execute(async () => {
+        await (
+          window as unknown as { zcode: { executeDesktopCommand(command: string): Promise<void> } }
+        ).zcode.executeDesktopCommand("openFeedback");
+      });
       const dialog = $('[role="dialog"]');
       await dialog.waitForDisplayed({ timeout: 10000 });
       const description = dialog.$("textarea");
@@ -129,44 +151,28 @@ describe("反馈上传授权（manual review）", () => {
         );
       }
       await browser.keys("Escape");
-      await help.click();
-      const requestLabel = locale === "zh-CN" ? "给产品提需求" : "Request a feature";
-      await $(`//*[@role="menuitem" and contains(.,"${requestLabel}")]`).click();
-      await dialog.waitForDisplayed({ timeout: 10000 });
-      const requiredMarkers = await dialog.$$("section h3 span");
-      expect(requiredMarkers.length).toBe(2);
-      for (const marker of requiredMarkers) {
-        await expect(marker).toHaveText("*");
-        await expect(marker).toHaveAttribute("aria-hidden", "true");
-      }
-      const requestFields = await dialog.$$("textarea");
-      expect(requestFields.length).toBe(2);
-      const fieldLabels =
-        locale === "zh-CN"
-          ? ["需求描述", "期望的解决方案"]
-          : ["Request description", "Expected solution"];
-      for await (const [index, field] of requestFields.entries()) {
-        await expect(field).toHaveAttribute("required");
-        await expect(field).toHaveAttribute("aria-required", "true");
-        await expect(field).toHaveAttribute("aria-label", fieldLabels[index]);
-      }
-      await expect(
-        dialog.$(`button=${locale === "zh-CN" ? "提交需求" : "Submit request"}`),
-      ).toBeDisabled();
-      for (const theme of ["light", "dark"] as const) {
-        await browser.execute((value) => {
-          const actions = (
-            window as typeof window & { __testActions?: { setTheme?: (theme: string) => void } }
-          ).__testActions;
-          if (!actions?.setTheme) throw new Error("缺少主题测试入口");
-          actions.setTheme(value);
-        }, theme);
-        for (const marker of requiredMarkers) await expect(marker).toBeDisplayed();
-        await browser.saveScreenshot(
-          join(screenshotDirectory, `zcode-feature-request-${locale}-${theme}.png`),
+      const featureExternal = await browser.electron.mock("shell", "openExternal");
+      await featureExternal.mockResolvedValue(undefined);
+      try {
+        await help.click();
+        const requestLabel = locale === "zh-CN" ? "给产品提需求" : "Request a feature";
+        await $(`//*[@role="menuitem" and contains(.,"${requestLabel}")]`).click();
+        await browser.waitUntil(
+          async () => {
+            try {
+              await expect(featureExternal).toHaveBeenCalledWith(
+                "https://github.com/Standardvibeware/open_z/issues/new?labels=enhancement",
+              );
+              return true;
+            } catch {
+              return false;
+            }
+          },
+          { timeout: 10000, timeoutMsg: "给产品提需求没有打开 fork GitHub issue" },
         );
+      } finally {
+        await browser.electron.restoreAllMocks();
       }
-      await browser.keys("Escape");
     });
   }
 });

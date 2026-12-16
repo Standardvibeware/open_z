@@ -1,36 +1,46 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import type { IPlatformService } from "@zcode/shared";
 import type { IntlInstance } from "@/i18n/IntlProvider.js";
-import type { FeedbackSubmitDraft } from "@/feedback/feedbackStore.js";
 import { runExportLogsAction } from "@/lib/exportLogsAction.js";
-import { ZCODE_PRODUCT_DOCS_URL } from "@/lib/productDocs.js";
+import {
+  OPEN_Z_BUG_REPORT_URL,
+  OPEN_Z_DOCS_URL,
+  OPEN_Z_FEATURE_REQUEST_URL,
+  OPEN_Z_VULNERABILITY_REPORT_URL,
+  ZCODE_PRODUCT_DOCS_URL,
+} from "@/lib/productDocs.js";
 
 export interface HelpMenuActionHandlers {
-  openIssueReport: () => Promise<void>;
-  openProductDocs: () => void;
+  openOpenZDocs: () => void;
+  openUpstreamDocs: () => void;
+  openIssueReport: () => void;
+  openProductRequest: () => void;
+  openVulnerabilityReport: () => void;
   exportLogs: () => void;
 }
 
 export function createHelpMenuActionHandlers({
   platform,
   intl,
-  openSubmit,
 }: {
-  platform: Pick<IPlatformService, "captureWindowScreenshot" | "exportLogs" | "openExternal">;
+  platform: Pick<IPlatformService, "exportLogs" | "openExternal">;
   intl: IntlInstance;
-  openSubmit: (draft?: FeedbackSubmitDraft) => void;
 }): HelpMenuActionHandlers {
   return {
-    openIssueReport: async () => {
-      openSubmit({
-        type: "bug",
-        module: "其它",
-        severity: "P2-中",
-        includeLogs: true,
-        screenshots: [],
-      });
+    openOpenZDocs: () => {
+      platform.openExternal(OPEN_Z_DOCS_URL);
     },
-    openProductDocs: () => {
+    openUpstreamDocs: () => {
       platform.openExternal(ZCODE_PRODUCT_DOCS_URL);
+    },
+    openIssueReport: () => {
+      platform.openExternal(OPEN_Z_BUG_REPORT_URL);
+    },
+    openProductRequest: () => {
+      platform.openExternal(OPEN_Z_FEATURE_REQUEST_URL);
+    },
+    openVulnerabilityReport: () => {
+      platform.openExternal(OPEN_Z_VULNERABILITY_REPORT_URL);
     },
     exportLogs: () => {
       void runExportLogsAction(platform, intl);

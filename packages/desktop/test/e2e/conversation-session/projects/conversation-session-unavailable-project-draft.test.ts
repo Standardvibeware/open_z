@@ -1,6 +1,6 @@
 import { access, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { TID_V4_COMPOSER_INPUT } from "@zcode/shared/test-ids";
+import { TID_COMPOSER_WORKSPACE_TRIGGER, TID_V4_COMPOSER_INPUT } from "@zcode/shared/test-ids";
 import {
   clearAppData,
   getE2EAppDataPaths,
@@ -8,6 +8,7 @@ import {
   waitForDefaultWorkspaceReady,
 } from "#e2e/helpers/desktop-app";
 import { reloadElectronSessionPreservingBrowserProfile } from "#e2e/helpers/e2e-electron-reload";
+import { selectNativeProjectDirectories } from "#e2e/helpers/project-sidebar";
 import {
   getV4PaneSnapshot,
   waitForV4ComposerText,
@@ -95,5 +96,31 @@ describe("TSL08: unavailable startup project opens an unclassified draft", () =>
       join(artifactDir, "unavailable-project-draft.json"),
       JSON.stringify(target, null, 2),
     );
+
+    // 回归：目录恢复后显式创建项目并新建任务，必须清除启动期遗留的只读标记，不能要求再重启一次。
+    await rename(movedPath, workspacePath);
+    await $(`[data-testid="${TID_COMPOSER_WORKSPACE_TRIGGER}"]`).click();
+    await $('[data-testid="composer-create-project"]').click();
+    await $('[data-testid="virtual-project-name"]').setValue("E2E_RESTORED_PROJECT");
+    await selectNativeProjectDirectories([workspacePath]);
+    await $('[data-testid="virtual-project-save"]').click();
+    await $('[data-testid="project-folder-trust-confirm"]').waitForDisplayed();
+    await $('[data-testid="project-folder-trust-confirm"]').click();
+    await browser.waitUntil(
+      async () =>
+        (await browser.execute(
+          () =>
+            (
+              window as Window & {
+                __zcodeTabStoreE2E?: {
+                  getState(): { activeWorkspacePath: string | null };
+                };
+              }
+            ).__zcodeTabStoreE2E?.getState().activeWorkspacePath,
+        )) === workspacePath,
+      { timeout: 30000, timeoutMsg: "恢复目录后新建任务没有切到目标 workspace" },
+    );
+    await expect($('[data-testid="v4-workspace-readonly-notice"]')).not.toExist();
+    await $(`[data-testid="${TID_V4_COMPOSER_INPUT}"]`).waitForDisplayed({ timeout: 30000 });
   });
 });

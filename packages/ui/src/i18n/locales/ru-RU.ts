@@ -2495,6 +2495,8 @@ const ruRU: Record<string, string> = {
   "workspaceHeader.help.productRequestDraft": "Хочу предложить: ",
   "workspaceHeader.help.community": "Сообщество пользователей",
   "workspaceHeader.help.docs": "Документация",
+  "workspaceHeader.help.openZCodeDocs": "Документация Open Z Code",
+  "workspaceHeader.help.upstreamDocs": "Документация ZCode (z.ai)",
   "titleBar.menu.file": "Файл",
   "titleBar.menu.view": "Вид",
   "titleBar.menu.help": "Справка",
