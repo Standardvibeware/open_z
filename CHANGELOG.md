@@ -9,6 +9,7 @@
 - Updated `docs/ui/onboarding-migration-flow.md` and the migration E2E target assertion to `.open-z-code/skills`.
 - Fixed Settings → Data sync / Remote devices missing the **Connect remote device** and add-connection actions: the desktop renderer now passes `allowRemoteWorkspace` to `Root`, and the standalone Settings page receives `onOpenRemoteWorkspace` so the connection dialog is available. Data Sync still shows the **Migrate data** button (import from other AI tools); Data Sync’s device list/empty state now offers the connection flow required by `docs/remote/data-sync.md`.
 - Added a dedicated **Settings → About** tab (`docs/ui/settings-about.md`) with the app version, original z.ai ZCode and Open Z Code GitHub repository/release-notes links, and a **How to contribute** section with a copyable LLM prompt plus issue and pull-request links. Removed the duplicate Version card from Settings → General (the `settings.version` search entry now targets About).
+- Release assets: Linux `Open.Z.Code-4.2.4-linux-x86_64.AppImage` published (`245316052` bytes, sha256 `0acea69bd00e521d1a4bc968b6691a13273e874a8a7175a7c48a2a70d1b43ec7`) plus `.sha256` and combined `SHA256SUMS` (digest `fb83bbaf946b3808d8a0b8d519a98e32d0b116f943184b9d9c70d2d724a5ab25`); macOS/Windows GitHub Actions jobs failed before starting (run `49698436342`) so those assets are not present.
 
 ## 2026-12-15 — v4.2.3 fix agent startup when file watchers are exhausted
 
