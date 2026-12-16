@@ -1,5 +1,10 @@
 # open_z CHANGELOG
 
+## 2026-12-16 — v4.2.10 worktree tasks on Git < 2.36
+
+- Fixed managed worktree detection on Git versions that reject `git worktree list --porcelain -z` (`unknown switch 'z'`, e.g. Git 2.34 on lan-124): `readWorktreeListPorcelain` now falls back to line-delimited `git worktree list --porcelain` output. Previously every managed worktree resolved as missing, so new worktree tasks showed the read-only “workspace directory does not exist…” notice and the worktree inventory was empty. Updated `docs/git/worktree.md` §6.5 and added a unit test simulating the unsupported `-z` flag.
+- Version bump to 4.2.10.
+
 ## 2026-12-16 — v4.2.9 help menu fork links + stale workspace read-only fix
 
 - Published `v4.2.9-open_z` (release id `485422945`, tag/commit `fc3f3ce1`): Linux AppImage `Open.Z.Code-4.2.9-linux-x86_64.AppImage` (`244,796,441` bytes, sha256 `5cad8118565ee0d344ca07cdc050ecf1548b4acbb8a2c3d803d17e27d298bf83`) + `.sha256` uploaded; release workflow run `49898474223` dispatched for macOS/Windows assets and combined `SHA256SUMS`. Added explicit project-rule authorization for publishing on `Standardvibeware/open_z` in `AGENTS.md`.
