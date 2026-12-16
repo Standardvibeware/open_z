@@ -1614,7 +1614,7 @@ const ruRU: Record<string, string> = {
   "settings.about.original.title": "Оригинальный ZCode (z.ai)",
   "settings.about.original.description": "Исходный проект ZCode от z.ai. Откройте репозиторий или примечания к выпускам.",
   "settings.about.openZCode.title": "Open Z Code (этот форк)",
-  "settings.about.openZCode.description": "Форк, поддерживаемый Standardvibeware. Репозиторий приватный; для открытия ссылок нужен доступ к GitHub.",
+  "settings.about.openZCode.description": "Независимый форк, поддерживаемый Standardvibeware; не связан с z.ai и не одобрен ею. Репозиторий и примечания к выпускам на GitHub.",
   "settings.about.repository": "Репозиторий",
   "settings.about.releaseNotes": "Примечания к выпускам",
   "settings.about.contributing.title": "Как внести вклад",

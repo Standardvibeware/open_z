@@ -2081,7 +2081,7 @@ const ptBR: Record<string, string> = {
   "settings.about.original.title": "ZCode original (z.ai)",
   "settings.about.original.description": "Projeto upstream do ZCode da z.ai. Abra o repositório ou as notas de versão.",
   "settings.about.openZCode.title": "Open Z Code (este fork)",
-  "settings.about.openZCode.description": "Fork mantido pela Standardvibeware. O repositório é privado; os links exigem acesso ao GitHub.",
+  "settings.about.openZCode.description": "Fork independente mantido pela Standardvibeware, sem afiliação ou endosso da z.ai. Repositório e notas de versão no GitHub.",
   "settings.about.repository": "Repositório",
   "settings.about.releaseNotes": "Notas de versão",
   "settings.about.contributing.title": "Como contribuir",

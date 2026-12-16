@@ -29,7 +29,7 @@
 
 ## 2026-12-15 — v4.2.3 fix agent startup when file watchers are exhausted
 
-- Root cause of `ZCode agent transport closed: stdout_closed` / `ZCode Protocol client is disposed` on plugin store, hooks, and other agent-backed actions: on lan-124 the user inotify watch limit was exhausted (`ENOSPC: System limit for number of file watchers reached`). `NodeZCodeBuiltinProviderConfigSource.read()` aborted before writing the Active builtin provider config because `fs.watch()` threw; the host then passed a nonexistent Active path to spawned agent CLIs, whose startup failed with `Bundled 与 Active ZCode Built-in Release 均不可用` and exited with code 1. Every agent-backed RPC then failed with the closed transport errors.
+- Root cause of `ZCode agent transport closed: stdout_closed` / `ZCode Protocol client is disposed` on plugin store, hooks, and other agent-backed actions: on a test Linux machine the user inotify watch limit was exhausted (`ENOSPC: System limit for number of file watchers reached`). `NodeZCodeBuiltinProviderConfigSource.read()` aborted before writing the Active builtin provider config because `fs.watch()` threw; the host then passed a nonexistent Active path to spawned agent CLIs, whose startup failed with `Bundled 与 Active ZCode Built-in Release 均不可用` and exited with code 1. Every agent-backed RPC then failed with the closed transport errors.
 - Fixes: `NodeZCodeBuiltinProviderConfigSource.#ensureWatcher` treats watcher creation failure as non-fatal (Active materialization continues; hot-reload is simply unavailable); `#readAndMaterializeLocked` reads the existing Active file for signature comparison even when `bundledAuthoritative` is enabled, preventing an endless rewrite/watch loop; Desktop host spawn env now also passes `ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE` so CLI agents can fall back to the bundled provider config if the Active cache is missing.
 - Added engineering regression test `packages/provider-node/tests/zcode-builtin-provider-config-source.test.ts` simulating `fs.watch` ENOSPC and verifying the Active cache is still materialized. Engineering suite: 173 passed / 3 skipped files, 1096 passed / 26 skipped tests.
 - The startup splash and Settings → General now display the installed app version (`ZCODE_VERSION`, matching the AppImage/package version), including a searchable Settings version row and localized labels across all 10 locales.
@@ -71,7 +71,7 @@
 
 ## 2026-12-14 — GitHub release and desktop release workflow
 
-- Published private GitHub Release `v4.2.0-open_z` (`open_z v4.2.0`, release id `482461465`) on `Standardvibeware/open_z`; tag `v4.2.0-open_z` was moved to `b41081c3`.
+- Published GitHub Release `v4.2.0-open_z` (`open_z v4.2.0`, release id `482461465`) on `Standardvibeware/open_z`; tag `v4.2.0-open_z` was moved to `b41081c3`.
 - Added `.github/workflows/release-desktop.yml` (`workflow_dispatch`, contents: write): builds macOS arm64 (`macos-26`), macOS x64 (`macos-15-intel`), Windows x64/arm64 (`windows-2022`), uploads DMG/ZIP/EXE assets, then merges per-asset checksums into `SHA256SUMS`.
 - Fixed clean-clone/CI bootstrap build by declaring `@zcode/telemetry` as a workspace dependency of `@zcode/bootstrap` and updating `pnpm-lock.yaml` (`5314f986`); local stale node_modules symlink had hidden the missing dependency.
 - Fixed Windows native-search extraction to use `C:\Windows\System32\tar.exe` (bsdtar) before PowerShell `Expand-Archive` (`d2d4216e`); hardened macOS packaging with Spotlight indexing disabled and `macos-15-intel` for x64 after `hdiutil couldn't eject` busy failures (`49432631648`).
@@ -92,14 +92,14 @@
 
 ## 2026-12-14 — repository moved to Standardvibeware account
 
-- Created private repository `Standardvibeware/open_z` and switched `origin` from the mistakenly created `altpersona/open_z` remote.
-- Updated clone URL and repository references in READMEs, DEV_NOTES, design/plan docs to the Standardvibeware URL.
-- Configured a repo-local credential helper selecting the stored Standardvibeware GitHub credential (global `gh` auth remains `altpersona`).
+- Created repository `Standardvibeware/open_z` and switched `origin` from a mistakenly created temporary remote.
+- Updated clone URL and repository references in READMEs, and repository docs to the Standardvibeware URL.
+- Configured a repo-local credential helper for the Standardvibeware GitHub account.
 
 ## 2026-12-14 — README refresh
 
 - Made `README.md` the English primary GitHub README with a custom `docs/assets/readme-banner.svg` hero, technology/provider badges, accurate fork positioning, provider catalog (revision 56, 52 templates), Mermaid component map, repository map, configuration/packaging commands, verification gates, and documentation index.
-- Moved the Chinese README to `README.zh-CN.md`, removed the redundant `README.en.md`, and updated the `NOTICE.md` link and `DEV_NOTES.md` docs note.
+- Moved the Chinese README to `README.zh-CN.md`, removed the redundant `README.en.md`, and updated the `NOTICE.md` link.
 
 ## 2026-12-14 — local Ollama provider template (provider config rev 56)
 
@@ -109,7 +109,7 @@
 ## 2026-12-14 — common provider templates (provider config rev 55)
 
 - Added thirteen API-key provider templates to `config/provider/zcode-builtin.json` and `.test.json` (revision 54 → 55, 39 → 51 templates, 571 template model rules): Groq, Mistral, Together AI, Fireworks AI, Cerebras, Perplexity, Cohere, DeepInfra, Hugging Face, Ollama Cloud, NVIDIA NIM, Novita AI, and Vercel AI Gateway. All use `openai-chat-completions` with verified base URLs, curated models.dev membership/metadata (85 explicit rules), conservative reasoning maps, and disabled native JSON Schema output.
-- Extended `apps/zcode-cli/packages/bootstrap/tests/openrouter-builtin-templates.test.ts` to verify common provider endpoints, member counts, enabled counts, explicit rules, and formal/test parity at revision 55. Updated `FORK.md`, `DEV_NOTES.md`, `LESSONS.md`, and added a fork note to `docs/builtin-provider-maintenance/current-state.md`.
+- Extended `apps/zcode-cli/packages/bootstrap/tests/openrouter-builtin-templates.test.ts` to verify common provider endpoints, member counts, enabled counts, explicit rules, and formal/test parity at revision 55. Updated `FORK.md` and added a fork note to `docs/builtin-provider-maintenance/current-state.md`.
 - Azure OpenAI, Amazon Bedrock, Google Vertex and local Ollama/LM Studio remain custom-provider configurations because they need deployment names or non-API-key cloud credentials.
 
 ## 2026-12-14 — cleanup pass + E2E telemetry pruning
@@ -125,7 +125,7 @@
 
 ## 2026-12-14
 
-- Synced fork from upstream ZCode v3.18.2 to **v4.2.0** (`9289fa31`; follow-ups `e3cbdf71`, `cd234842`, `a5ea18c1`), pushed to private `origin/main`.
+- Synced fork from upstream ZCode v3.18.2 to **v4.2.0** (`9289fa31`; follow-ups `e3cbdf71`, `cd234842`, `a5ea18c1`), pushed to `origin/main`.
   - Resolved 28 content conflicts + 235 total conflict paths; kept culled web/server/web-share/zcode-server-cli dirs deleted and removed upstream-new files in them.
   - Re-applied telemetry cull: dropped upstream conversation-telemetry modules/services/tests, ARMS/OTLP/deviceMid wiring, locale keys, desktopResourceTelemetry/desktopStabilityTelemetry; restored no-op shims for SessionPane/V4InteractionDialogs; added full no-op telemetry port writers in CLI shim.
   - Rebuilt provider configs (`config/provider/zcode-builtin.json`, `.test.json`) from upstream revision 53: stripped excluded vendor entries from all templates (including OpenCode Go/Zen), rebuilt OpenRouter Responses/Messages/Chat siblings with 71 curated members / 17 enabled, added 4 disabled Google Gemini rules, bumped revision to **54**; provider config test updated (71 members, revision 54). Bundled-authoritative + remote CDN refresh disabled retained.
@@ -140,4 +140,4 @@
 
 ## Earlier history
 
-- 2026-11-22 → 2026-12-11: Tasks 1–4 of fork plan completed (repo bootstrap, toolchain, surface cull, telemetry removal) — detailed in `.superpowers/sdd/2026-11-22-open-z-fork/progress.md`.
+- 2026-11-22 → 2026-12-11: Tasks 1–4 of fork plan completed (repo bootstrap, toolchain, surface cull, telemetry removal).

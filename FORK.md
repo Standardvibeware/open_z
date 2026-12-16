@@ -1,13 +1,13 @@
 # open_z — fork charter
 
-This is a private fork of [zai-org/ZCode](https://github.com/zai-org/ZCode).
+This is an independent community fork of [zai-org/ZCode](https://github.com/zai-org/ZCode). Open Z Code is not affiliated with, endorsed by, or sponsored by z.ai or the upstream ZCode project; ZCode and z.ai names and marks belong to their respective owners.
 
 - **Upstream:** https://github.com/zai-org/ZCode
 - **Baseline tag:** `fork-baseline` (upstream `v3.18.2`)
 - **Upstream sync:** merged upstream `v4.2.0` (`82a618d4`, 2026-12-14) on top of v3.18.2; root version `4.2.0`, CLI `0.18.4`
 - **License:** Apache-2.0 — see [LICENSE](LICENSE). This fork retains upstream's Apache-2.0 license and attribution. Modifications to the upstream codebase are recorded below.
 
-**This is a private fork; modifications are listed below.**
+**This is an independent fork; modifications are listed below.**
 
 ## Culled
 
@@ -16,7 +16,7 @@ Removed `packages/web`, `packages/server`, `packages/web-share`, `packages/zcode
 ## Data isolation and updates
 
 - User-level data root is `~/.open-z-code/` (or `{dataBaseDir}/.open-z-code/` when the configurable data directory is set), via `OPEN_Z_DATA_DIR_NAME` in `packages/shared/src/env.ts`. Desktop `v2/`, CLI `cli/`, credentials, logs, task/session databases, skills, commands, plugins, workflows, memories, worktrees, and remote prompt attachments all live there; upstream `~/.zcode/` is neither read nor written. Workspace-local project config remains `<workspace>/.zcode/` (`.zcode/config.json`, `.zcode/AGENTS.md`, `.zcode/skills`, `.zcode/workflows`, etc.).
-- Upstream auto-update is replaced by notification-only GitHub Releases checks (`OPEN_Z_UPDATE_NOTIFICATION_ONLY = true`): desktop `initAutoUpdater` never initializes electron-updater or the z.ai manifest/CDN, and the z.ai force-update startup gate is skipped. Instead it queries `Standardvibeware/open_z` GitHub Releases, shows the existing update indicator/menu/dialog for a newer version, and the dialog only offers “View release” (opens the GitHub release page) — no download or install. Because the repository is private, set a read-only token in `ZCODE_UPDATE_GITHUB_TOKEN` or `~/.open-z-code/update-github-token` (or make releases public); fork installers are upgraded manually from GitHub Releases.
+- Upstream auto-update is replaced by notification-only GitHub Releases checks (`OPEN_Z_UPDATE_NOTIFICATION_ONLY = true`): desktop `initAutoUpdater` never initializes electron-updater or the z.ai manifest/CDN, and the z.ai force-update startup gate is skipped. Instead it queries `Standardvibeware/open_z` GitHub Releases, shows the existing update indicator/menu/dialog for a newer version, and the dialog only offers “View release” (opens the GitHub release page) — no download or install. The GitHub Releases API is public and requires no token for normal access; optional authenticated access remains available via `ZCODE_UPDATE_GITHUB_TOKEN` or `~/.open-z-code/update-github-token`. Fork installers are upgraded manually from GitHub Releases.
 
 ### Vendored desktop helpers
 

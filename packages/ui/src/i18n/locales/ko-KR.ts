@@ -1581,7 +1581,7 @@ const koKR: Record<string, string> = {
   "settings.about.original.title": "원본 ZCode (z.ai)",
   "settings.about.original.description": "z.ai의 업스트림 ZCode 프로젝트입니다. 저장소 또는 릴리스 노트를 엽니다.",
   "settings.about.openZCode.title": "Open Z Code (이 포크)",
-  "settings.about.openZCode.description": "Standardvibeware가 관리하는 포크입니다. 저장소는 비공개이며 링크를 열려면 GitHub 액세스 권한이 필요합니다.",
+  "settings.about.openZCode.description": "Standardvibeware가 관리하는 독립 포크이며 z.ai와 제휴하거나 승인받지 않았습니다. 저장소와 릴리스 노트는 GitHub에 있습니다.",
   "settings.about.repository": "저장소",
   "settings.about.releaseNotes": "릴리스 노트",
   "settings.about.contributing.title": "기여 방법",

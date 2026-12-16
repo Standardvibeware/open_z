@@ -10,9 +10,7 @@ const SCAN_ROOTS = ["docs", "apps/zcode-cli/docs"];
 const EXCLUDED_PREFIXES = [
   "docs/plans/",
   "docs/v4-refactor/",
-  "docs/superpowers/plans/2026-11-22-open-z-fork.md",
-  "docs/superpowers/specs/2026-11-22-open-z-fork-design.md",
-];
+  ];
 
 const STALE_PHRASES = [
   {

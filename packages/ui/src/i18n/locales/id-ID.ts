@@ -2051,7 +2051,7 @@ const idID: Record<string, string> = {
   "settings.about.original.title": "ZCode Asli (z.ai)",
   "settings.about.original.description": "Proyek ZCode upstream oleh z.ai. Buka repositori atau catatan rilisnya.",
   "settings.about.openZCode.title": "Open Z Code (fork ini)",
-  "settings.about.openZCode.description": "Fork yang dikelola Standardvibeware. Repositori bersifat privat; tautan memerlukan akses GitHub.",
+  "settings.about.openZCode.description": "Fork independen yang dikelola Standardvibeware, tidak berafiliasi dengan atau didukung oleh z.ai. Repositori dan catatan rilis ada di GitHub.",
   "settings.about.repository": "Repositori",
   "settings.about.releaseNotes": "Catatan rilis",
   "settings.about.contributing.title": "Cara berkontribusi",

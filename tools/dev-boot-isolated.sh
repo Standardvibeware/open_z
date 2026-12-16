@@ -20,7 +20,7 @@
 set -euo pipefail
 
 REPO_ROOT="${OPENZ_REPO_ROOT:-/mnt/data/projects/open_z}"
-WS="$REPO_ROOT/.superpowers/sdd/2026-11-22-open-z-fork"
+WS="${OPENZ_DEV_BOOT_DIR:-${TMPDIR:-/tmp}/open-z-dev-boot}"
 LOG="$WS/logs/dev-boot.log"
 MARKER="ZCODE_DESKTOP_APPLICATION_NAME=ZCode OpenZ Check"
 CDP="http://127.0.0.1:9229"

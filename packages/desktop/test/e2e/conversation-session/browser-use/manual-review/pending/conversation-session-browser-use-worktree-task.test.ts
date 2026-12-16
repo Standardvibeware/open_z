@@ -39,7 +39,7 @@ const TOOL_NAME = "mcp__node_repl__js";
 const OPEN_TOOL_CALL_ID = "toolu_e2e_worktree_browser_use_open";
 const CASE_TIMEOUT_MS = 300_000;
 const MAX_WARMUP_TURNS = 5;
-const MANAGED_ROOT = join(dirname(DEFAULT_WORKSPACE), ".zcode", "worktrees");
+const MANAGED_ROOT = join(dirname(DEFAULT_WORKSPACE), ".open-z-code", "worktrees");
 const BASELINE_FILE = join(".zcode-e2e", "browser-use-worktree", "baseline.md");
 
 let fixtureServer: Server | null = null;

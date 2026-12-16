@@ -2101,7 +2101,7 @@ const esES: Record<string, string> = {
   "settings.about.original.title": "ZCode original (z.ai)",
   "settings.about.original.description": "Proyecto upstream de ZCode de z.ai. Abre su repositorio o notas de versión.",
   "settings.about.openZCode.title": "Open Z Code (este fork)",
-  "settings.about.openZCode.description": "Fork mantenido por Standardvibeware. El repositorio es privado; los enlaces requieren acceso a GitHub.",
+  "settings.about.openZCode.description": "Fork independiente mantenido por Standardvibeware, no afiliado ni respaldado por z.ai. Repositorio y notas de versión en GitHub.",
   "settings.about.repository": "Repositorio",
   "settings.about.releaseNotes": "Notas de versión",
   "settings.about.contributing.title": "Cómo contribuir",

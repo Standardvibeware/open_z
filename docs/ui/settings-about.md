@@ -9,7 +9,7 @@ The `About` settings tab (`settingsSection = "about"`, under `Data and statistic
 - **Version**: displays `v{ZCODE_VERSION}` (matching the package/AppImage version) in a `SettingsGroupCard` row (`data-testid="settings-app-version"`).
 - **Repositories and release notes**:
   - Original ZCode (z.ai): repository `https://github.com/zai-org/ZCode`, releases `https://github.com/zai-org/ZCode/releases`.
-  - Open Z Code (this fork): repository `https://github.com/Standardvibeware/open_z`, releases `https://github.com/Standardvibeware/open_z/releases`. The repository is private; links open in the system browser via `IPlatformService.openExternal`.
+  - Open Z Code (this fork): repository `https://github.com/Standardvibeware/open_z`, releases `https://github.com/Standardvibeware/open_z/releases`. It is an independent community fork and is not affiliated with, endorsed by, or sponsored by z.ai or the upstream ZCode project. Links open in the system browser via `IPlatformService.openExternal`.
   - Each row has `Repository` and `Release notes` buttons.
 - **How to contribute**:
   - A copyable prompt instructs a coding LLM to clone the fork, read `FORK.md`, `AGENTS.md`, and relevant docs, reproduce the issue, then draft a GitHub issue or prepare a minimal fix with regression tests and a pull request while following verification/pre-push rules.

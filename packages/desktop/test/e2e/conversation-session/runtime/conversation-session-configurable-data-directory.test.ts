@@ -54,12 +54,12 @@ const APP_CANARY_CONTENT = "CDD01_APP_DATA_CANARY\n";
 const PROJECT_CANARY_CONTENT = "CDD01_PROJECT_DATA_CANARY\n";
 const paths = getE2EAppDataPaths();
 const customDataBaseDir = join(paths.homeDir, "cdd01-custom-data-root");
-const customAppDataDir = join(customDataBaseDir, ".zcode", "v2");
+const customAppDataDir = join(customDataBaseDir, ".open-z-code", "v2");
 const oldTasksIndex = join(paths.appDataDir, "tasks-index.sqlite");
 const customTasksIndex = join(customAppDataDir, "tasks-index.sqlite");
 const bootstrapSettingsFile = join(paths.appDataDir, "setting.json");
-const cliDatabase = join(paths.homeDir, ".zcode", "cli", "db", "db.sqlite");
-const customCliRoot = join(customDataBaseDir, ".zcode", "cli");
+const cliDatabase = join(paths.homeDir, ".open-z-code", "cli", "db", "db.sqlite");
+const customCliRoot = join(customDataBaseDir, ".open-z-code", "cli");
 const projectCanary = join(paths.workspace, ".zcode", "e2e-cdd01-project-canary.txt");
 
 describe("CDD06：迁移前校验目标任务库且不覆盖、不重复复制", () => {
@@ -419,7 +419,7 @@ async function verifyProjectMemoryAfterDataDirectoryChange(): Promise<void> {
   const homeFile = "cdd01-home-memory.md";
   const appFile = "cdd01-app-memory.md";
   for (const [cliRoot, file] of [
-    [join(paths.homeDir, ".zcode", "cli"), homeFile],
+    [join(paths.homeDir, ".open-z-code", "cli"), homeFile],
     [customCliRoot, appFile],
   ] as const) {
     const directory = join(cliRoot, memoryDirectory);
@@ -602,7 +602,7 @@ async function waitForDataBaseDirResult(): Promise<string | null> {
 async function createMigrationTarget(prefix: string) {
   // 按 E2E 冷重启约定放在隔离 HOME 内，交给 runner 在进程退出后清理。
   const targetRoot = await mkdtemp(join(paths.homeDir, prefix));
-  const targetAppDataDir = join(targetRoot, ".zcode", "v2");
+  const targetAppDataDir = join(targetRoot, ".open-z-code", "v2");
   await mkdir(targetAppDataDir, { recursive: true });
   return {
     targetRoot,

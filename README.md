@@ -5,7 +5,7 @@
   <img src="public/logo/icons/1024x1024.png" alt="ZCode" width="128" height="128" />
 </p>
 <p align="center">
-  Private <a href="https://github.com/zai-org/ZCode">ZCode</a> fork for desktop and terminal.
+  Independent <a href="https://github.com/zai-org/ZCode">ZCode</a> fork for desktop and terminal.
 </p>
 <p align="center">
   ZCode 4.2.0 · Node 24.14.0 · pnpm 10.33.2 · 52 provider templates · Apache-2.0
@@ -17,7 +17,7 @@
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-open_z is a private fork of [ZCode](https://github.com/zai-org/ZCode), synced to v4.2.0. It keeps two surfaces: the Electron desktop workspace and the terminal Agent CLI/TUI. The browser client, HTTP/WebSocket server, web-share package, remote-control entry points, and upstream telemetry reporting are removed. The agent runtime, provider layer, plugins, and tools remain.
+open_z is an independent fork of [ZCode](https://github.com/zai-org/ZCode), synced to v4.2.0. It keeps two surfaces: the Electron desktop workspace and the terminal Agent CLI/TUI. The browser client, HTTP/WebSocket server, web-share package, remote-control entry points, and upstream telemetry reporting are removed. The agent runtime, provider layer, plugins, and tools remain.
 
 ## What changed
 
@@ -150,7 +150,6 @@ pnpm verify:pre-push
 | --- | --- |
 | [FORK.md](FORK.md) | Fork charter, culled surfaces, provider policy, telemetry decisions, upstream sync procedure |
 | [CHANGELOG.md](CHANGELOG.md) | Fork changes and upstream sync milestones |
-| [DEV_NOTES.md](DEV_NOTES.md) | Current state, verification commands, environment gotchas |
 | [CLI usage guide](apps/zcode-cli/docs/usage/README.md) | Model config, non-interactive runs, tools, extensions, evaluation, trajectories |
 | [config/README.md](config/README.md) | Bundled provider configuration |
 | [UI_PLUGIN.md](UI_PLUGIN.md) / [UI_PLUGIN.en.md](UI_PLUGIN.en.md) | UI plugin API and development workflow |
@@ -177,5 +176,7 @@ pnpm verify:pre-push
 </details>
 
 <p align="center">
-  Based on <a href="https://github.com/zai-org/ZCode">ZCode</a> v4.2.0 · <a href="LICENSE">Apache-2.0</a> · <a href="FORK.md">Fork notes</a>
+  Based on <a href="https://github.com/zai-org/ZCode">ZCode</a> v4.2.0 · <a href="LICENSE">Apache-2.0</a> · <a href="NOTICE.md">NOTICE</a> · <a href="FORK.md">Fork notes</a>
 </p>
+
+Open Z Code is an independent community fork and is not affiliated with, endorsed by, or sponsored by z.ai or the upstream ZCode project. ZCode and z.ai names and marks belong to their respective owners.

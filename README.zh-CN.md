@@ -4,7 +4,7 @@
   <img src="public/logo/icons/1024x1024.png" alt="ZCode" width="128" height="128" />
 </p>
 <p align="center">
-  <a href="https://github.com/zai-org/ZCode">ZCode</a> 的私有分支，面向桌面与终端。
+  <a href="https://github.com/zai-org/ZCode">ZCode</a> 的独立分支，面向桌面与终端。
 </p>
 <p align="center">
   ZCode 4.2.0 · Node 24.14.0 · pnpm 10.33.2 · 52 个 Provider 模板 · Apache-2.0
@@ -16,7 +16,7 @@
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-open_z 是 [ZCode](https://github.com/zai-org/ZCode) 的私有分支，当前同步到 v4.2.0。本分支只保留两个使用入口：Electron 桌面工作台，以及终端 Agent CLI/TUI。浏览器客户端、HTTP/WebSocket 服务端、web-share 包、远程控制入口和上游遥测上报均已移除；Agent 运行时、Provider 层、插件和工具保留。
+open_z 是 [ZCode](https://github.com/zai-org/ZCode) 的独立分支，当前同步到 v4.2.0。本分支只保留两个使用入口：Electron 桌面工作台，以及终端 Agent CLI/TUI。浏览器客户端、HTTP/WebSocket 服务端、web-share 包、远程控制入口和上游遥测上报均已移除；Agent 运行时、Provider 层、插件和工具保留。
 
 ## 本分支的变化
 
@@ -166,7 +166,6 @@ pnpm verify:pre-push
 | --- | --- |
 | [FORK.md](FORK.md) | 分支章程、移除范围、Provider 策略、遥测决策与上游同步流程 |
 | [CHANGELOG.md](CHANGELOG.md) | 分支变更与上游同步记录 |
-| [DEV_NOTES.md](DEV_NOTES.md) | 当前状态、验证命令与环境注意事项 |
 | [CLI 使用指南](apps/zcode-cli/docs/usage/README.md) | 模型配置、非交互调用、工具、扩展、评测与轨迹 |
 | [config/README.md](config/README.md) | 内置 Provider 配置说明 |
 | [UI_PLUGIN.md](UI_PLUGIN.md) / [UI_PLUGIN.en.md](UI_PLUGIN.en.md) | UI Plugin API 与开发流程 |
@@ -193,5 +192,7 @@ pnpm verify:pre-push
 </details>
 
 <p align="center">
-  基于 <a href="https://github.com/zai-org/ZCode">ZCode</a> v4.2.0 · <a href="LICENSE">Apache-2.0</a> · <a href="FORK.md">分支说明</a>
+  基于 <a href="https://github.com/zai-org/ZCode">ZCode</a> v4.2.0 · <a href="LICENSE">Apache-2.0</a> · <a href="NOTICE.md">NOTICE</a> · <a href="FORK.md">分支说明</a>
 </p>
+
+Open Z Code 是独立社区分支，与 z.ai 或上游 ZCode 项目无关联，亦未获其背书或赞助。ZCode 与 z.ai 名称及相关标识归其各自权利人所有。

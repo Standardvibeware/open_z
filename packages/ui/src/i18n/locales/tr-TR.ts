@@ -2076,7 +2076,7 @@ const trTR: Record<string, string> = {
   "settings.about.original.title": "Orijinal ZCode (z.ai)",
   "settings.about.original.description": "z.ai tarafından geliştirilen upstream ZCode projesi. Depoyu veya sürüm notlarını açın.",
   "settings.about.openZCode.title": "Open Z Code (bu fork)",
-  "settings.about.openZCode.description": "Standardvibeware tarafından sürdürülen fork. Depo özeldir; bağlantılar GitHub erişimi gerektirir.",
+  "settings.about.openZCode.description": "Standardvibeware tarafından sürdürülen bağımsız fork; z.ai ile bağlantılı değildir veya onaylanmamıştır. Depo ve sürüm notları GitHub'da.",
   "settings.about.repository": "Depo",
   "settings.about.releaseNotes": "Sürüm notları",
   "settings.about.contributing.title": "Nasıl katkıda bulunulur",

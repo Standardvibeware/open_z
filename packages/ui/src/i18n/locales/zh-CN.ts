@@ -1903,7 +1903,7 @@ const zhCN: Record<string, string> = {
   "settings.about.original.title": "原始 ZCode（z.ai）",
   "settings.about.original.description": "z.ai 的上游 ZCode 项目。打开其仓库或发布说明。",
   "settings.about.openZCode.title": "Open Z Code（本分支）",
-  "settings.about.openZCode.description": "由 Standardvibeware 维护的分支。仓库为私有，打开链接需要 GitHub 访问权限。",
+  "settings.about.openZCode.description": "由 Standardvibeware 维护的独立分支，与 z.ai 无关联亦未获其背书。仓库和发布说明位于 GitHub。",
   "settings.about.repository": "仓库",
   "settings.about.releaseNotes": "发布说明",
   "settings.about.contributing.title": "如何贡献",

@@ -1983,7 +1983,7 @@ const hiIN: Record<string, string> = {
   "settings.about.original.title": "मूल ZCode (z.ai)",
   "settings.about.original.description": "z.ai का अपस्ट्रीम ZCode प्रोजेक्ट। इसकी रेपोज़िटरी या रिलीज़ नोट्स खोलें।",
   "settings.about.openZCode.title": "Open Z Code (यह फ़ॉर्क)",
-  "settings.about.openZCode.description": "Standardvibeware द्वारा अनुरक्षित फ़ॉर्क। रेपोज़िटरी निजी है; लिंक खोलने के लिए GitHub एक्सेस चाहिए।",
+  "settings.about.openZCode.description": "Standardvibeware द्वारा अनुरक्षित स्वतंत्र फ़ॉर्क, z.ai से संबद्ध या समर्थित नहीं। रेपोज़िटरी और रिलीज़ नोट्स GitHub पर हैं।",
   "settings.about.repository": "रेपोज़िटरी",
   "settings.about.releaseNotes": "रिलीज़ नोट्स",
   "settings.about.contributing.title": "योगदान कैसे करें",

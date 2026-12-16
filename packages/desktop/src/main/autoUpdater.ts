@@ -510,7 +510,7 @@ async function fetchForkLatestRelease(): Promise<ForkGitHubRelease> {
     throw new Error(
       token
         ? "GitHub release not found (check update token access to Standardvibeware/open_z)"
-        : "GitHub release check returned 404: Standardvibeware/open_z is private. Configure ZCODE_UPDATE_GITHUB_TOKEN or ~/.open-z-code/update-github-token, or publish the release.",
+        : "GitHub release check returned 404: no published release found. Verify the release exists, or configure ZCODE_UPDATE_GITHUB_TOKEN / ~/.open-z-code/update-github-token if access is restricted.",
     );
   }
   if (!response.ok) {

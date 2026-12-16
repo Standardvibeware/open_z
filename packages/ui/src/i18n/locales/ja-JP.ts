@@ -1636,7 +1636,7 @@ const jaJP: Record<string, string> = {
   "settings.about.original.title": "オリジナル ZCode (z.ai)",
   "settings.about.original.description": "z.ai による上流の ZCode プロジェクト。リポジトリまたはリリースノートを開きます。",
   "settings.about.openZCode.title": "Open Z Code（このフォーク）",
-  "settings.about.openZCode.description": "Standardvibeware が管理するフォーク。リポジトリは非公開で、リンクを開くには GitHub へのアクセスが必要です。",
+  "settings.about.openZCode.description": "Standardvibeware が管理する独立したフォークで、z.ai とは提携しておらず承認も受けていません。リポジトリとリリースノートは GitHub にあります。",
   "settings.about.repository": "リポジトリ",
   "settings.about.releaseNotes": "リリースノート",
   "settings.about.contributing.title": "コントリビューション方法",

@@ -75,7 +75,7 @@ export async function seedProviderReadinessHistoryFixture(
     windowsHide: true,
   });
 
-  const databasePath = join(options.e2eHomeDir, ".zcode", "cli", "db", "db.sqlite");
+  const databasePath = join(options.e2eHomeDir, ".open-z-code", "cli", "db", "db.sqlite");
   if (!existsSync(databasePath)) {
     throw new Error(`provider readiness history fixture 没有初始化 CLI DB: ${databasePath}`);
   }
@@ -217,7 +217,7 @@ function writeTaskIndex(
   timestamps: ProviderReadinessHistoryTimestamps,
   history: ProviderReadinessHistoryFixture,
 ): void {
-  const appConfigDir = join(options.e2eHomeDir, ".zcode", "v2");
+  const appConfigDir = join(options.e2eHomeDir, ".open-z-code", "v2");
   mkdirSync(appConfigDir, { recursive: true });
   const database = new DatabaseSync(join(appConfigDir, "tasks-index.sqlite"));
   const meta = {

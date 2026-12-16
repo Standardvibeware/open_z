@@ -85,3 +85,8 @@ packages/desktop/build/generated/
 
 # Claude Code session state — never enter the fork tree
 .claude/
+
+# Local continuity/planning notes (not part of the public repository)
+/DEV_NOTES.md
+/LESSONS.md
+/TODO.md
