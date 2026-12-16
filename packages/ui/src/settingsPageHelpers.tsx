@@ -12,6 +12,7 @@ import {
   LOCALE_NATIVE_NAMES,
   REPLY_LANGUAGE_MAX_LENGTH,
   SUPPORTED_LOCALES,
+  ZCODE_VERSION,
 } from "@zcode/shared";
 import {
   TID_SETTINGS_ASK_USER_QUESTION_AUTO_RESOLUTION_SWITCH,
@@ -790,6 +791,22 @@ export function GeneralSectionContent({
             <Button type="button" size="lg" variant="outline" onClick={onOpenOnboardingDialog}>
               {intl.formatMessage({ id: "settings.onboardingOpen" })}
             </Button>
+          }
+        />
+      </SettingsGroupCard>
+
+      <SettingsGroupCard>
+        <SettingsRow
+          searchId="settings.version"
+          label={intl.formatMessage({ id: "settings.version" })}
+          description={intl.formatMessage({ id: "settings.versionDescription" })}
+          control={
+            <span
+              data-testid="settings-app-version"
+              className="font-mono text-ui-base text-foreground"
+            >
+              v{ZCODE_VERSION}
+            </span>
           }
         />
       </SettingsGroupCard>

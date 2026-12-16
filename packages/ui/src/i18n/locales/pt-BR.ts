@@ -2075,6 +2075,8 @@ const ptBR: Record<string, string> = {
   "settings.onboardingDescription":
     "Escolha novamente sua função, o modo de interface e suas preferências. Use as configurações de Migração para importar dados.",
   "settings.onboardingOpen": "Abrir introdução",
+  "settings.version": "Versão",
+  "settings.versionDescription": "Versão do app desktop Open Z Code instalado",
   "app.currentTheme": "Atual: {theme}",
   "app.login": "Conectar",
   "app.logout": "Desconectar",

@@ -133,6 +133,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     visibility: "all",
   },
   {
+    id: "settings.version",
+    section: "general",
+    description: "settings.versionDescription",
+    visibility: "all",
+  },
+  {
     id: "settings.toolSearch",
     section: "agentBehavior",
     description: "settings.toolSearchDescription",

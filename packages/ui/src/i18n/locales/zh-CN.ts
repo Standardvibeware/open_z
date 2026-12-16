@@ -1897,6 +1897,8 @@ const zhCN: Record<string, string> = {
   "settings.onboardingDescription":
     "重新选择职业、界面模式和使用偏好。数据迁移可在迁移设置中操作。",
   "settings.onboardingOpen": "打开引导",
+  "settings.version": "版本",
+  "settings.versionDescription": "当前安装的 Open Z Code 桌面应用版本",
 
   // 应用头部
   "app.currentTheme": "当前: {theme}",

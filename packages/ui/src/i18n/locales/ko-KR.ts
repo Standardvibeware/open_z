@@ -1575,6 +1575,8 @@ const koKR: Record<string, string> = {
   "settings.onboardingDescription":
     "역할, 인터페이스 모드, 환경설정을 다시 선택합니다. 데이터를 가져오려면 마이그레이션 설정을 사용하세요.",
   "settings.onboardingOpen": "온보딩 열기",
+  "settings.version": "버전",
+  "settings.versionDescription": "설치된 Open Z Code 데스크톱 앱 버전",
   // App header
   "app.currentTheme": "현재: {theme}",
   "app.login": "연결",

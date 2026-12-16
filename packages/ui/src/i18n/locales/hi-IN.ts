@@ -1977,6 +1977,8 @@ const hiIN: Record<string, string> = {
   "settings.onboardingDescription":
     "अपनी भूमिका, इंटरफ़ेस मोड और प्राथमिकताएँ फिर से चुनें। डेटा इम्पोर्ट करने के लिए माइग्रेशन सेटिंग्स का इस्तेमाल करें।",
   "settings.onboardingOpen": "शुरुआती सेटअप खोलें",
+  "settings.version": "वर्शन",
+  "settings.versionDescription": "इंस्टॉल किया गया Open Z Code डेस्कटॉप ऐप वर्शन",
   "app.currentTheme": "मौजूदा थीम: {theme}",
   "app.login": "कनेक्ट करें",
   "app.logout": "डिस्कनेक्ट करें",

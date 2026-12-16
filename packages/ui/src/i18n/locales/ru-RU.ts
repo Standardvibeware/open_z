@@ -1608,6 +1608,8 @@ const ruRU: Record<string, string> = {
   "settings.onboardingDescription":
     "Заново выбрать роль, режим интерфейса и предпочтения. Для импорта данных используйте настройки миграции.",
   "settings.onboardingOpen": "Открыть мастер",
+  "settings.version": "Версия",
+  "settings.versionDescription": "Установленная версия настольного приложения Open Z Code",
 
   // App header
   "app.currentTheme": "Текущая: {theme}",

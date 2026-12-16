@@ -2082,6 +2082,8 @@ const enUS: Record<string, string> = {
   "settings.onboardingDescription":
     "Choose your role, interface mode, and preferences again. Use Migration settings to import data.",
   "settings.onboardingOpen": "Open onboarding",
+  "settings.version": "Version",
+  "settings.versionDescription": "Installed Open Z Code desktop app version",
 
   // App header
   "app.currentTheme": "Current: {theme}",

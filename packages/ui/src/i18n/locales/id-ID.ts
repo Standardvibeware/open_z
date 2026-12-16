@@ -2045,6 +2045,8 @@ const idID: Record<string, string> = {
   "settings.onboardingDescription":
     "Pilih kembali peran, mode antarmuka, dan preferensi Anda. Gunakan pengaturan Migrasi untuk mengimpor data.",
   "settings.onboardingOpen": "Buka panduan awal",
+  "settings.version": "Versi",
+  "settings.versionDescription": "Versi aplikasi desktop Open Z Code yang terpasang",
   "app.currentTheme": "Saat ini: {theme}",
   "app.login": "Hubungkan",
   "app.logout": "Putuskan koneksi",

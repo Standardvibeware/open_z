@@ -11,6 +11,7 @@ import {
   BIGMODEL_PROVIDER_ID,
   ZAI_PROVIDER_ID,
   ZAI_CN_PROVIDER_ID,
+  ZCODE_VERSION,
   toZhOrEnLocale,
 } from "@zcode/shared";
 import {
@@ -765,6 +766,7 @@ const STARTUP_SPLASH_MESSAGES = {
   "zh-CN": {
     title: "Open Z Code",
     tagline: "桌面端 Agent 工作台",
+    versionPrefix: "版本",
     configureTitle: "开始前先配置模型",
     configureBody: "无需登录。打开设置 → 模型 Provider 即可添加 API Key、OpenRouter 或本地 Ollama。",
     changesTitle: "近期变化",
@@ -779,6 +781,7 @@ const STARTUP_SPLASH_MESSAGES = {
   "en-US": {
     title: "Open Z Code",
     tagline: "Desktop agent workspace",
+    versionPrefix: "Version",
     configureTitle: "Configure a model provider first",
     configureBody:
       "No account needed. Open Settings → Model Provider to add an API key, OpenRouter, or local Ollama.",
@@ -845,6 +848,12 @@ export function StartupSplash({
                   {messages.title}
                 </h1>
                 <p className="text-ui-base/relaxed text-foreground-subtle">{messages.tagline}</p>
+                <p
+                  data-testid="startup-splash-version"
+                  className="font-mono text-ui-sm text-foreground-subtle"
+                >
+                  {messages.versionPrefix} {ZCODE_VERSION}
+                </p>
               </div>
             </header>
 

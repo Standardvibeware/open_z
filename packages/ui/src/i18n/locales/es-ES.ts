@@ -2095,6 +2095,8 @@ const esES: Record<string, string> = {
   "settings.onboardingDescription":
     "Vuelve a elegir tu rol, el modo de interfaz y tus preferencias. Para importar datos, usa la configuración de Migración.",
   "settings.onboardingOpen": "Abrir introducción",
+  "settings.version": "Versión",
+  "settings.versionDescription": "Versión de la app de escritorio Open Z Code instalada",
   "app.currentTheme": "Actual: {theme}",
   "app.login": "Conectar",
   "app.logout": "Desconectar",

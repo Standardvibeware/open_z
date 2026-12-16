@@ -2070,6 +2070,8 @@ const trTR: Record<string, string> = {
   "settings.onboardingDescription":
     "Rolünüzü, arayüz modunu ve tercihlerinizi yeniden seçin. Verileri içe aktarmak için taşıma ayarlarını kullanın.",
   "settings.onboardingOpen": "Başlangıç sihirbazını aç",
+  "settings.version": "Sürüm",
+  "settings.versionDescription": "Yüklü Open Z Code masaüstü uygulaması sürümü",
   "app.currentTheme": "Geçerli tema: {theme}",
   "app.login": "Bağlan",
   "app.logout": "Bağlantıyı kes",

@@ -1630,6 +1630,8 @@ const jaJP: Record<string, string> = {
   "settings.onboardingDescription":
     "役割、インターフェースモード、各種設定を選び直します。データのインポートには移行設定を使用してください。",
   "settings.onboardingOpen": "オンボーディングを開く",
+  "settings.version": "バージョン",
+  "settings.versionDescription": "インストールされている Open Z Code デスクトップアプリのバージョン",
 
   // App header
   "app.currentTheme": "現在: {theme}",
