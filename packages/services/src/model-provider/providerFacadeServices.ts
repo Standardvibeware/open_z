@@ -1,5 +1,5 @@
 import type { Event } from "@zcode/rpc";
-import { ServiceChannels } from "@zcode/shared";
+import { resolveWorkspaceModelAssignmentKey, ServiceChannels } from "@zcode/shared";
 import {
   type ModelConfigObject,
   type ModelId,
@@ -95,10 +95,23 @@ export type ProviderSettingsConnectivityTester = (
 export interface IModelSelectionService {
   readonly onDidChange: Event<ModelSelectionView>;
   getView(input?: ModelSelectionViewInput): Promise<ModelSelectionView>;
+  setGlobalDefaultSelection(selection: ModelSelection | undefined): Promise<void>;
+  setProjectDefaultSelection(input: {
+    workspacePath?: string;
+    workspaceIdentity?: string;
+    selection: ModelSelection | undefined;
+  }): Promise<void>;
 }
 
 export interface ModelSelectionConfiguredDefaultSource {
   read(): Promise<ModelSelection | undefined>;
+  saveConfiguredDefault?(selection: ModelSelection | undefined): Promise<ModelSelection | undefined>;
+  onDidChange?(listener: () => void): () => void;
+}
+
+export interface ModelSelectionProjectAssignmentSource {
+  read(workspaceKey: string): Promise<ModelSelection | undefined>;
+  save?(workspaceKey: string, selection: ModelSelection | undefined): Promise<void>;
   onDidChange?(listener: () => void): () => void;
 }
 
@@ -213,6 +226,7 @@ export function createModelSelectionService(
   facade: ModelSelectionFacade,
   ensureReady: () => Promise<void> = async () => {},
   configuredDefaultSource?: ModelSelectionConfiguredDefaultSource,
+  projectAssignmentSource?: ModelSelectionProjectAssignmentSource,
 ): IModelSelectionService & { dispose(): void } {
   const log = createServiceLogger("model-selection");
   let revision = 0;
@@ -221,11 +235,23 @@ export function createModelSelectionService(
   const getView = async (input?: ModelSelectionViewInput): Promise<ModelSelectionView> => {
     await ensureReady();
     if (disposed) throw new Error("ModelSelectionService 已 dispose");
-    const configuredDefault = await configuredDefaultSource?.read();
+    const workspaceKey = input
+      ? resolveWorkspaceModelAssignmentKey(input.workspacePath, input.workspaceIdentity)
+      : undefined;
+    const [configuredDefault, projectAssignment] = await Promise.all([
+      configuredDefaultSource?.read(),
+      workspaceKey ? projectAssignmentSource?.read(workspaceKey) : Promise.resolve(undefined),
+    ]);
     if (disposed) throw new Error("ModelSelectionService 已 dispose");
+    const requestInput = input
+      ? {
+          ...input,
+          ...(projectAssignment !== undefined ? { projectAssignment } : {}),
+        }
+      : undefined;
     const base = facade.getView(configuredDefault);
     if (revision < base.revision) revision = base.revision;
-    return facade.getView(configuredDefault, revision, input);
+    return facade.getView(configuredDefault, revision, requestInput);
   };
   const emit = (): void => {
     if (disposed) return;
@@ -246,6 +272,7 @@ export function createModelSelectionService(
   };
   const disposeFacade = facade.onDidChange(emit);
   const disposeConfiguredDefault = configuredDefaultSource?.onDidChange?.(emit);
+  const disposeProjectAssignment = projectAssignmentSource?.onDidChange?.(emit);
 
   return {
     onDidChange: (listener) => {
@@ -253,11 +280,28 @@ export function createModelSelectionService(
       return { dispose: () => listeners.delete(listener) };
     },
     getView,
+    async setGlobalDefaultSelection(selection) {
+      if (!configuredDefaultSource?.saveConfiguredDefault) {
+        throw new Error("Global default model selection is unavailable");
+      }
+      await configuredDefaultSource.saveConfiguredDefault(selection);
+      emit();
+    },
+    async setProjectDefaultSelection({ workspacePath, workspaceIdentity, selection }) {
+      const workspaceKey = resolveWorkspaceModelAssignmentKey(workspacePath, workspaceIdentity);
+      if (!workspaceKey) throw new Error("workspacePath or workspaceIdentity is required");
+      if (!projectAssignmentSource?.save) {
+        throw new Error("Project default model selection is unavailable");
+      }
+      await projectAssignmentSource.save(workspaceKey, selection);
+      emit();
+    },
     dispose() {
       if (disposed) return;
       disposed = true;
       disposeFacade();
       disposeConfiguredDefault?.();
+      disposeProjectAssignment?.();
       listeners.clear();
     },
   };

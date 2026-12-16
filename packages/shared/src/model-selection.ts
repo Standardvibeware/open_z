@@ -45,6 +45,17 @@ export type EffectiveModelSelectionResolver = (
 
 export const ZCODE_MODEL_REASONING_SEPARATOR = "$";
 
+/** Canonical per-project model-assignment key: workspaceIdentity first, workspacePath fallback. */
+export function resolveWorkspaceModelAssignmentKey(
+  workspacePath?: string | null,
+  workspaceIdentity?: string | null,
+): string | undefined {
+  const identity = workspaceIdentity?.trim();
+  if (identity) return identity;
+  const path = workspacePath?.trim();
+  return path || undefined;
+}
+
 /** UI Picker/legacy CLI 的展示值；不是可逆的 ModelSelection 序列化格式。 */
 export function formatModelPickerValue(selection: ModelSelection | undefined): string {
   // 只在显示边界把未绑定表示为空；实际执行仍校验完整 ModelSelection。

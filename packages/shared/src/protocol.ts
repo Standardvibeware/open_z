@@ -8,6 +8,7 @@ import type { DynamicWorkflowMode } from "./dynamic-workflow-feature.js";
 import type { EmbeddedBrowserViewportPreference } from "./browser-use/command-metadata.js";
 import type { BrowserUseDefaultBrowser } from "./browser-use/backend.js";
 import type { AppToolSearchMode } from "./app-runtime-preferences.js";
+import type { ModelSelection } from "./model-selection.js";
 
 // ── Domain types ──
 
@@ -379,6 +380,12 @@ export interface AppSettings {
   providerFamilyDomainUpdatedAt?: number;
   /** 旧 oauth/provider 状态是否已经尝试迁移到 providerFamilyDomain。 */
   providerFamilyDomainMigrated?: boolean;
+  /**
+   * Explicit per-project default model selections, keyed by canonical workspace identity
+   * (`workspaceIdentity?.trim() || workspacePath`). Values are validated against the host's
+   * current provider registry when used; a stale assignment falls back to the global default.
+   */
+  projectModelAssignments?: Record<string, ModelSelection>;
   /** 新建或冷恢复 Session 是否为 Bash 注入 bfs/ugrep 增强；默认启用。 */
   nativeSearchEnhancementsEnabled?: boolean;
   /** 新建或冷恢复时读取；已有 Runtime 保持原策略。 */

@@ -352,6 +352,8 @@ export function useDraftConfigControl(params: {
     "remote-waiting",
     {
       selection: modelSelectionInput ?? null,
+      workspacePath,
+      ...(workspaceIdentity ? { workspaceIdentity } : {}),
     },
   );
   const modelSelectionView =

@@ -255,10 +255,18 @@ export function useModelSelectionView(
     remoteTarget,
   );
   const remoteWaiting = resolution.connectionKind === "remote-waiting";
+  const workspaceInput =
+    input || workspacePath || workspaceIdentity
+      ? {
+          ...(input ?? { selection: null }),
+          ...(workspacePath ? { workspacePath } : {}),
+          ...(workspaceIdentity ? { workspaceIdentity } : {}),
+        }
+      : undefined;
   return useModelSelectionServiceView(
     resolution.services.modelSelectionService,
     hasTarget && !remoteWaiting,
     hasTarget ? "remote-waiting" : "missing-target",
-    input,
+    workspaceInput,
   );
 }

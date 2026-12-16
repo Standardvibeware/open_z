@@ -216,6 +216,8 @@ interface ModelConfigSelectProps {
   leadingItems?: readonly ModelSelectGroupItem[];
   /** 触发器里标签之后的小徽标（如「会话模型」「不可用」）；缺省即无。 */
   triggerBadge?: ReactNode;
+  /** Composer 菜单底部附加提示（项目默认模型状态等）。 */
+  composerFooterNotice?: ReactNode;
 }
 
 export const ModelConfigSelect = memo(function ModelConfigSelectComponent({
@@ -259,6 +261,7 @@ export const ModelConfigSelect = memo(function ModelConfigSelectComponent({
   contentAlign = "start",
   leadingItems,
   triggerBadge,
+  composerFooterNotice,
 }: ModelConfigSelectProps) {
   const presentation = useRef({ composerOptions, modelGroups, normalizedValue, triggerLabel });
   if (
@@ -831,19 +834,41 @@ export const ModelConfigSelect = memo(function ModelConfigSelectComponent({
               renderItems={renderModelItems}
               renderConnection={renderProviderConnectionHeader}
               providerFooter={
-                showManageModelsAction && manageModelsLabel ? (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    className="w-full min-h-8 justify-start gap-2 px-2"
-                    data-model-footer-action="manage-models"
-                    onClick={() => {
-                      handlePopoverOpenChange(false);
-                      onManageModels?.();
-                    }}
-                  >
-                    {manageModelsLabel}
-                  </Button>
+                (showManageModelsAction && manageModelsLabel) ||
+                composerFooterNotice ||
+                footerActions.length > 0 ? (
+                  <div className="flex flex-col py-0.5">
+                    {showManageModelsAction && manageModelsLabel ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        className="w-full min-h-8 justify-start gap-2 px-2"
+                        data-model-footer-action="manage-models"
+                        onClick={() => {
+                          handlePopoverOpenChange(false);
+                          onManageModels?.();
+                        }}
+                      >
+                        {manageModelsLabel}
+                      </Button>
+                    ) : null}
+                    {composerFooterNotice}
+                    {footerActions.map((action) => (
+                      <Button
+                        key={action.key}
+                        type="button"
+                        variant="ghost"
+                        className="w-full min-h-8 justify-start gap-2 px-2 text-ui-sm"
+                        data-model-footer-action={action.key}
+                        onClick={() => {
+                          handlePopoverOpenChange(false);
+                          action.onSelect?.();
+                        }}
+                      >
+                        {action.label}
+                      </Button>
+                    ))}
+                  </div>
                 ) : null
               }
             />

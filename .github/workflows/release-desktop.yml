@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v4.2.4-open_z
+          ref: v4.2.5-open_z
 
       - uses: actions/setup-node@v4
         with:
@@ -83,7 +83,7 @@ jobs:
             else
               shasum -a 256 "$file" > "$file.sha256"
             fi
-            gh release upload v4.2.4-open_z "$file" "$file.sha256" --clobber
+            gh release upload v4.2.5-open_z "$file" "$file.sha256" --clobber
           done
 
   checksums:
@@ -97,8 +97,8 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release-sums
           cd /tmp/release-sums
-          gh release download v4.2.4-open_z --repo "$GITHUB_REPOSITORY" --pattern '*.sha256' --clobber
-          gh release download v4.2.4-open_z --repo "$GITHUB_REPOSITORY" --pattern 'SHA256SUMS' --clobber || true
+          gh release download v4.2.5-open_z --repo "$GITHUB_REPOSITORY" --pattern '*.sha256' --clobber
+          gh release download v4.2.5-open_z --repo "$GITHUB_REPOSITORY" --pattern 'SHA256SUMS' --clobber || true
           if [ ! -f SHA256SUMS ]; then
             : > SHA256SUMS
           fi
@@ -110,4 +110,4 @@ jobs:
           fi
           cat SHA256SUMS "${sums[@]}" | sort -u -k2 > SHA256SUMS.merged
           mv SHA256SUMS.merged SHA256SUMS
-          gh release upload v4.2.4-open_z SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload v4.2.5-open_z SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber

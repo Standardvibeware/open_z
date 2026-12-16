@@ -7,6 +7,7 @@ import {
   readComposerRecent,
   resolveDraftInitialModelSelection,
 } from "@/lib/composerRecent.js";
+// Project assignments are explicit user intent and outrank the implicit Recent model.
 import { logger } from "@/logger.js";
 import {
   readV4ComposerDraft,
@@ -30,15 +31,23 @@ export function initializeNewTaskDraft(
   scope?: ComposerScope,
 ): { draft: V4ComposerDraft; recentModelSelection?: ModelSelection } {
   const recent = readComposerRecent(workspacePath, workspaceIdentity, undefined, scope);
-  const recentSelection = recent?.modelSelection;
+  const projectSelection =
+    view.preferredSelectionSource === "project" &&
+    view.preferredSelection &&
+    isSelectionInView(view, view.preferredSelection)
+      ? view.preferredSelection
+      : undefined;
+  const recentSelection = projectSelection ? undefined : recent?.modelSelection;
   return {
     draft: {
       ...draft,
       mode: recent?.mode === "plan" ? "build" : (recent?.mode ?? "build"),
       planEnabled: false,
-      modelSelection: recentSelection
-        ? completeRecentReasoningLevel(view, recentSelection)
-        : (resolveDraftInitialModelSelection(view, null).selection ?? undefined),
+      modelSelection: projectSelection
+        ? projectSelection
+        : recentSelection
+          ? completeRecentReasoningLevel(view, recentSelection)
+          : (resolveDraftInitialModelSelection(view, null).selection ?? undefined),
     },
     ...(recentSelection ? { recentModelSelection: recentSelection } : {}),
   };

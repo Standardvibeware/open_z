@@ -1,5 +1,12 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — v4.2.5 per-project and global default model assignments
+
+- Added host-owned per-project default model assignments (`AppSettings.projectModelAssignments`, keyed by `workspaceIdentity?.trim() || workspacePath`) with `ModelSelection` values. `ModelSelectionService` resolves the workspace assignment for `getView` requests, validates it against the current provider registry, and exposes `setProjectDefaultSelection` / `setGlobalDefaultSelection`.
+- New task draft precedence: explicit project default → per-project composer Recent → global configured default → registry fallback. Invalid/unavailable project assignments fall back and surface `projectDefaultIssue` instead of blocking drafts. Existing sessions/drafts keep their own model.
+- Composer model menu footer now offers **Set as project default**, **Clear project default**, **Set as global default**, and **Clear global default** actions with localized toasts; shows “Project default model is unavailable; using a fallback.” or “Using project default model” status.
+- Spec added at `docs/ui/project-model-assignments.md`; regression tests added in `packages/provider/tests/model-selection-config.test.ts` and `packages/services/test/modelSelectionProjectAssignments.test.ts`. Engineering suite: 175 passed / 3 skipped files, 1102 passed / 26 skipped tests.
+
 ## 2026-12-15 — v4.2.4 fix migration discovery for skills and MCP servers
 
 - MCP migration sources now include Claude Code global `~/.claude.json` `mcpServers` and legacy ZCode `~/.zcode/cli/config.json` (`mcp.servers`, new `zcodeMcpJson` source format). Previously Claude global MCP servers living in `~/.claude.json` and legacy ZCode servers were invisible to Migration, yielding zero MCP discoveries on machines that had them.

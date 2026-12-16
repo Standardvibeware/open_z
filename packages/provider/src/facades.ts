@@ -196,12 +196,27 @@ export interface ModelSelectionProviderView extends Pick<
 
 export interface ModelSelectionViewInput {
   readonly selection: ModelSelection | null;
+  /** Workspace context used by ModelSelectionService to resolve explicit project defaults. */
+  readonly workspacePath?: string;
+  readonly workspaceIdentity?: string;
+  /** Host-resolved project default for the requested workspace; callers do not set this. */
+  readonly projectAssignment?: ModelSelection;
 }
 
 export interface ModelSelectionView extends Partial<EffectiveModelSelectionResult> {
   readonly revision: number;
   readonly providers: readonly ModelSelectionProviderView[];
   readonly preferredSelection?: ModelSelection;
+  /** Which source produced preferredSelection: explicit project assignment, global default, or registry fallback. */
+  readonly preferredSelectionSource?: "project" | "configured-default" | "registry-fallback";
+  /** True when a project-level assignment exists for this workspace (even if currently invalid). */
+  readonly hasProjectDefault?: boolean;
+  /** Effective project default when the assignment is valid and selectable. */
+  readonly projectDefaultSelection?: ModelSelection;
+  /** Present when a project assignment exists but cannot be resolved against the current registry. */
+  readonly projectDefaultIssue?: EffectiveModelSelectionResult["selectionIssue"];
+  /** Current global configured default, when one is saved. */
+  readonly configuredDefaultSelection?: ModelSelection;
 }
 
 export class ProviderSettingsFacade {
@@ -538,10 +553,35 @@ export class ModelSelectionFacade {
             resolveLegacyReasoningLevel,
           }).effectiveSelection ?? undefined)
         : configuredDefault;
+    const projectResolution = input?.projectAssignment
+      ? resolveEffectiveModelSelection({
+          selection: input.projectAssignment,
+          registry,
+          accountStates: snapshot?.account.states,
+          classifyProvider: this.#classifyProvider,
+          resolveLegacyReasoningLevel,
+        })
+      : undefined;
+    const projectCandidate =
+      projectResolution?.effectiveSelection && !projectResolution.selectionIssue
+        ? projectResolution.effectiveSelection
+        : undefined;
     const initial = resolveInitialModelSelection({
       registry,
-      configuredDefault: normalizedDefault,
+      configuredDefault: projectCandidate ?? normalizedDefault,
     });
+    const projectAccepted =
+      Boolean(projectCandidate) && initial.source === "configured-default";
+    const preferredSelectionSource =
+      initial.source === "none"
+        ? undefined
+        : projectAccepted
+          ? "project"
+          : initial.source;
+    const projectDefaultIssue =
+      input?.projectAssignment && !projectAccepted
+        ? (projectResolution?.selectionIssue ?? "selection-missing")
+        : undefined;
     return Object.freeze({
       revision: revision ?? registry.revision,
       providers: Object.freeze(
@@ -550,6 +590,11 @@ export class ModelSelectionFacade {
           .map(projectModelSelectionProviderView),
       ),
       ...(initial.source === "none" ? {} : { preferredSelection: initial.selection }),
+      ...(preferredSelectionSource ? { preferredSelectionSource } : {}),
+      ...(input?.projectAssignment !== undefined ? { hasProjectDefault: true } : {}),
+      ...(projectAccepted ? { projectDefaultSelection: initial.selection } : {}),
+      ...(projectDefaultIssue ? { projectDefaultIssue } : {}),
+      ...(configuredDefault ? { configuredDefaultSelection: configuredDefault } : {}),
       ...(input
         ? resolveEffectiveModelSelection({
             selection: input.selection,

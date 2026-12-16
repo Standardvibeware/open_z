@@ -23,6 +23,7 @@ import {
   getModelProviderFamilySpec,
   resolveModelProviderFamilySpecByProviderId,
   ZCODE_AGENT_PROVIDER,
+  type ModelSelection,
   type ProviderFamilyConnectionSelection,
   type ProviderFamilyConnectionSelectionSettings,
   type ProviderFamilyDomain,
@@ -41,10 +42,12 @@ import type {
 import {
   ModelConfigSelect,
   type ModelConfigSelectGuide,
+  type ModelSelectFooterAction,
   type ModelSelectGroup,
 } from "@/ModelConfigSelect.js";
 import type { ComposerModelOptions } from "@/chat-input-toolbar/ComposerModelMenu.js";
 import { Button } from "@/components/ui/button.js";
+import { toast } from "@/components/ui/toast.js";
 import { HighspeedModelIndicator } from "@/highspeed/HighspeedModelIndicator.js";
 import { formatHighspeedRemainingTime } from "@/highspeed/highspeedTime.js";
 import { ChatContextUsage } from "@/chat-input-toolbar/display.js";
@@ -1168,6 +1171,123 @@ function V4ComposerModelControlsImpl({
       ...(contextWindow.breakdown ? { breakdown: contextWindow.breakdown } : {}),
     };
   }, [usage?.contextWindow]);
+  const currentModelSelection = useMemo<ModelSelection | undefined>(() => {
+    const providerId = effectiveConfig?.provider?.trim();
+    const modelId = effectiveConfig?.model?.trim();
+    if (!providerId || !modelId) return undefined;
+    const reasoningLevel = effectiveConfig?.thought?.trim();
+    return {
+      providerId,
+      modelId,
+      ...(reasoningLevel ? { options: { reasoningLevel } } : {}),
+    };
+  }, [effectiveConfig?.provider, effectiveConfig?.model, effectiveConfig?.thought]);
+  const modelSelectionService = baseServices.modelSelectionService;
+  const saveProjectDefault = useCallback(
+    (selection: ModelSelection | undefined) => {
+      if (!modelSelectionService?.setProjectDefaultSelection) return;
+      void modelSelectionService
+        .setProjectDefaultSelection({
+          workspacePath,
+          ...(workspaceIdentity ? { workspaceIdentity } : {}),
+          selection,
+        })
+        .then(() =>
+          toast(
+            intl.formatMessage({
+              id: selection
+                ? "chat.toolbar.model.projectDefaultSet"
+                : "chat.toolbar.model.projectDefaultCleared",
+            }),
+          ),
+        )
+        .catch((error: unknown) => {
+          logger.warn("[v4-toolbar] save project default model failed", {
+            error: error instanceof Error ? error.message : String(error),
+          });
+          toast(intl.formatMessage({ id: "chat.toolbar.model.defaultSaveFailed" }));
+        });
+    },
+    [intl, modelSelectionService, workspaceIdentity, workspacePath],
+  );
+  const saveGlobalDefault = useCallback(
+    (selection: ModelSelection | undefined) => {
+      if (!modelSelectionService?.setGlobalDefaultSelection) return;
+      void modelSelectionService
+        .setGlobalDefaultSelection(selection)
+        .then(() =>
+          toast(
+            intl.formatMessage({
+              id: selection
+                ? "chat.toolbar.model.globalDefaultSet"
+                : "chat.toolbar.model.globalDefaultCleared",
+            }),
+          ),
+        )
+        .catch((error: unknown) => {
+          logger.warn("[v4-toolbar] save global default model failed", {
+            error: error instanceof Error ? error.message : String(error),
+          });
+          toast(intl.formatMessage({ id: "chat.toolbar.model.defaultSaveFailed" }));
+        });
+    },
+    [intl, modelSelectionService],
+  );
+  const defaultModelFooterActions = useMemo<ModelSelectFooterAction[]>(() => {
+    const actions: ModelSelectFooterAction[] = [];
+    if (currentModelSelection) {
+      actions.push({
+        key: "set-project-default",
+        label: intl.formatMessage({ id: "chat.toolbar.model.setProjectDefault" }),
+        onSelect: () => saveProjectDefault(currentModelSelection),
+      });
+    }
+    if (modelSelectionView?.hasProjectDefault) {
+      actions.push({
+        key: "clear-project-default",
+        label: intl.formatMessage({ id: "chat.toolbar.model.clearProjectDefault" }),
+        onSelect: () => saveProjectDefault(undefined),
+      });
+    }
+    if (currentModelSelection) {
+      actions.push({
+        key: "set-global-default",
+        label: intl.formatMessage({ id: "chat.toolbar.model.setGlobalDefault" }),
+        onSelect: () => saveGlobalDefault(currentModelSelection),
+      });
+    }
+    if (modelSelectionView?.configuredDefaultSelection) {
+      actions.push({
+        key: "clear-global-default",
+        label: intl.formatMessage({ id: "chat.toolbar.model.clearGlobalDefault" }),
+        onSelect: () => saveGlobalDefault(undefined),
+      });
+    }
+    return actions;
+  }, [
+    currentModelSelection,
+    intl,
+    modelSelectionView?.configuredDefaultSelection,
+    modelSelectionView?.hasProjectDefault,
+    saveGlobalDefault,
+    saveProjectDefault,
+  ]);
+  const composerFooterNotice = modelSelectionView?.projectDefaultIssue ? (
+    <div
+      data-testid="composer-project-default-unavailable"
+      className="mx-1 my-1 rounded-md bg-warning/10 px-2 py-1.5 text-ui-xs text-warning"
+    >
+      {intl.formatMessage({ id: "chat.toolbar.model.projectDefaultUnavailable" })}
+    </div>
+  ) : modelSelectionView?.preferredSelectionSource === "project" ? (
+    <div
+      data-testid="composer-project-default-active"
+      className="px-2 py-1 text-ui-xs text-foreground-subtle"
+    >
+      {intl.formatMessage({ id: "chat.toolbar.model.projectDefaultActive" })}
+    </div>
+  ) : null;
+
   // 工具条热键已转正为命令表命令：tooltip 快捷键文案读生效表，
   // 改绑后按钮提示即时跟随（不能用硬编码文案）。
   const modelShortcutLabel = useShortcutCommandLabel("openModelMenu");
@@ -1369,6 +1489,8 @@ function V4ComposerModelControlsImpl({
             sessionConfigPending && !effectiveConfig?.model ? "" : modelTriggerDisplay.modelLabel
           }
           composerOptions={composerOptions}
+          footerActions={defaultModelFooterActions}
+          composerFooterNotice={composerFooterNotice}
           showManageModelsAction={showManageModelsAction}
           manageModelsLabel={manageModelsLabel}
           onManageModels={handleOpenModelProviderSettings}

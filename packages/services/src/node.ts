@@ -1719,6 +1719,23 @@ export function createLocalServices(options: {
   const modelSelectionConfiguredDefaultSource = new NodeModelSelectionConfigRepository({
     personalRepository: providerConfigRuntime.personalRepository,
   });
+  const modelSelectionProjectAssignmentSource = {
+    read: async (workspaceKey: string) =>
+      (await settingService.get()).projectModelAssignments?.[workspaceKey],
+    save: async (workspaceKey: string, selection: Parameters<
+      NodeModelSelectionConfigRepository["saveConfiguredDefault"]
+    >[0]) => {
+      const current = await settingService.get();
+      const assignments = { ...(current.projectModelAssignments ?? {}) };
+      if (selection) assignments[workspaceKey] = selection;
+      else delete assignments[workspaceKey];
+      await settingService.update({ projectModelAssignments: assignments });
+    },
+    onDidChange: (listener: () => void) =>
+      settingService.onDidUpdate((event) => {
+        if (event.keys.includes("projectModelAssignments")) listener();
+      }),
+  };
   const providerProvisioningSource = createProviderProvisioningSource({
     cipherProvider: credentialCipherProvider,
     personalRepository: providerConfigRuntime.personalRepository,
@@ -1764,6 +1781,7 @@ export function createLocalServices(options: {
     modelSelectionConfiguredDefaultSource,
     disposeModelSelectionConfiguredDefaultSource: () =>
       modelSelectionConfiguredDefaultSource.dispose(),
+    modelSelectionProjectAssignmentSource,
     testConnectivity: createProviderSettingsConnectivityTester({
       testModelConnectivity: async (input) => {
         if (!providerConnectivityAgentService) {
