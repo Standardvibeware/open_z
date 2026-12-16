@@ -84,3 +84,8 @@ App 业务单测已退役，不新增或恢复 App 业务单测 test/spec 或 `c
 - `info` 用于进程和会话生命周期、权限结果、一次性初始化等生产可用事件。
 - `warn` 用于可恢复异常；`error` 用于崩溃、握手失败、鉴权丢失等不可恢复错误。
 - 不在日志、示例或提交中写入凭据、真实用户数据和内部服务地址。
+
+## 发布与 GitHub 权限
+
+- 本仓库 `Standardvibeware/open_z` 的发布操作已由用户明确授权：允许将完成的改动提交并推送到 `main`，创建并推送版本标签（`v*-open_z`），在公开仓库 `Standardvibeware/open_z` 创建或更新 GitHub Release，上传 Linux AppImage、`SHA256SUMS` 及 macOS/Windows 构建产物，触发或重试 `.github/workflows/release-desktop.yml`，并完成校验和收尾，无需每次发布单独确认。
+- 用户明确要求暂停 GitHub 更新时，按用户指令暂停上述操作，只保留本地改动；用户恢复授权后继续按本流程发布。
