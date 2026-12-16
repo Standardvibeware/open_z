@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /** Korean translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const koKR: Record<string, string> = {
   "newTab.unavailable": "현재 환경에서는 지원되지 않습니다",

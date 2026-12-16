@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

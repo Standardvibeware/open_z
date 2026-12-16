@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-23; see FORK.md.
 import { Emitter } from "@zcode/rpc";
 import type { IRemoteBackend } from "./fork/backend.js";
 import type {

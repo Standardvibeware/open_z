@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /* eslint-disable max-lines -- Desktop renderer bridge 聚合平台、远端 attachment 与启动编排契约。 */
 import { DatabaseStartupAdmission } from "./databaseStartupAdmission.js";
 import { createRoot } from "react-dom/client";

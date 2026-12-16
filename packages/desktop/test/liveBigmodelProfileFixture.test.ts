@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { platform, tmpdir, userInfo } from "node:os";
 import { join } from "node:path";

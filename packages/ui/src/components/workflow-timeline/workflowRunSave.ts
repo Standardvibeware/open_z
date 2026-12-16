@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 // 完成卡「保存 / 再次运行」的纯逻辑（docs/dynamic-workflow/transcript-and-notifications.md
 // 「Saving the run, and running it again」）：名字规则、落点预览、交给 ZCode 的那条消息。
 //

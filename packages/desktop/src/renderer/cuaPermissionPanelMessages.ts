@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import type { CuaPermissionKind, Locale } from "@zcode/shared";
 import { toZhOrEnLocale } from "@zcode/shared";
 

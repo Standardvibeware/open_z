@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import { z } from "zod";
 /* eslint-disable max-lines -- Web 远程控制共享 App payload 与 workspace bridge 契约。 */
 import type { WebRemoteControlRelayV2PairStatus } from "#src/web-remote-relay/index.js";

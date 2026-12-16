@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 // Sync the built dev plugin into the CLI's plugin cache so the running zcode CLI
 // (which loads plugins from ~/.open-z-code/cli/plugins/cache/..., NOT from this repo)
 // picks up skill / MCP / manifest changes without a manual copy.

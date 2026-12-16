@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import { Buffer } from "node:buffer";
 import { createHmac, randomUUID } from "node:crypto";
 import type { ZCodeMcpTelemetryEvent } from "@zcode/shared";

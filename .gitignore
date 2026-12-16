@@ -1,3 +1,4 @@
+# Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-23; see FORK.md.
 node_modules/
 dist/
 # zcode-server-cli 发行包 staging 输出（spec §7.1），本地组装产物不入库。

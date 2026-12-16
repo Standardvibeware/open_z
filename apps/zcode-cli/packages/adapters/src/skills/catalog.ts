@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 // ============================================================
 // Skill 实时目录：进程级共享条目、会话 view 与读快照的 SkillPort。
 // 规则见根目录 docs/skills-live-catalog.md。

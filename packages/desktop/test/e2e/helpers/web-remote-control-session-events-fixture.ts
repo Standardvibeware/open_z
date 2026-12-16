@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { readFile, writeFile } from "node:fs/promises";
 import { createFakeRelayV2 } from "@zcode/shared/testing/fake-relay-v2";
 import { CODING_PLAN_TEAM_MOCK_BASE_URL_ENV } from "#e2e/helpers/coding-plan-mock-env";

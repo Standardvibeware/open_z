@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import type { BrowserBackendDescriptor, HostQuitBlocker } from "@zcode/shared";
 import { OPEN_Z_DATA_DIR_NAME } from "@zcode/shared";
 import {

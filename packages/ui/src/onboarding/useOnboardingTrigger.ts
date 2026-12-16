@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import { useEffect, useRef, useState } from "react";
 import type { AppSettings } from "@zcode/shared";
 import type { useOnboardingRecordService } from "@/hooks/useOnboardingRecordService.js";

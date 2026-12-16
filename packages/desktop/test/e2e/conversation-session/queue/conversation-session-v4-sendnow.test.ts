@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 // M4 门禁：sendQueuedNow（catalog B 组）。
 // 证据层 L3：running turn 期间入队一项 → 点「立即发送」→ sendQueuedNow 命令 →
 // v4-bridge：读原文 → 从 queue 移除 → stop 当前 turn → 以原文重发（stop barrier）→

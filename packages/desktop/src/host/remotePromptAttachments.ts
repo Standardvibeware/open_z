@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import type { IRemoteBackend, RemoteUploadOptions } from "./fork/backend.js";
 import { quotePosixPathArg } from "./fork/posixShell.js";
 import type { TraceId, ZCodePromptAttachment } from "@zcode/shared";

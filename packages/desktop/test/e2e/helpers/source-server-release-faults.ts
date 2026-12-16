@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-23; see FORK.md.
 import { randomUUID } from "node:crypto";
 import { rename, rm, writeFile } from "node:fs/promises";
 import type { SourceServerReleaseArchive, SourceServerReleaseDescriptor } from "@zcode/shared";

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import { mkdirSync, appendFileSync } from "node:fs";
 import { mkdir, appendFile } from "node:fs/promises";
 import { dirname, join } from "node:path";

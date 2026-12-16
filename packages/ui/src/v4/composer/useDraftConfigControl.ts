@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import { useZCodeAgentService } from "@/hooks/useZCodeAgentService.js";
 import { toast } from "@/components/ui/toast.js";

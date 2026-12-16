@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 export * from "./zcode-builtin-provider-config-source.js";
 export * from "./zcode-builtin-release.js";
 export * from "./zcode-builtin-download.js";

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-23; see FORK.md.
 import { stat } from "node:fs/promises";
 import { isAbsolute, win32 } from "node:path";
 import { execFile, spawn } from "node:child_process";

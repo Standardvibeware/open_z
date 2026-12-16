@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 // 受管 worktree 目录布局（docs/git/worktree.md §5.3）。
 // 只做纯路径计算；"是否真的是受管 worktree"还要叠加 git worktree list 与 .git 反向链接校验，
 // 由调用方（Git 服务 / Trust identity resolver）完成。

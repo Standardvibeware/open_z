@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { releaseControlledReplay } from "#e2e/helpers/controlled-replay";

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /** Hindi translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const hiIN: Record<string, string> = {
   "preinstalledTools.purpose.python":

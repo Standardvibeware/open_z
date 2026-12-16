@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import { OPEN_Z_DATA_DIR_NAME } from "@zcode/shared";
 import { createWorkspaceMcpTrust } from "../workspace-mcp-trust/index.js";
 import { createAppMcpConfigurationSource } from "./dynamic-mcp-config.js";

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /* path 规则集中维护：旧 task 快照与 provider 配置路径仍在这里收口。 */
 import { copyFile, mkdir, open, readFile, realpath, unlink } from "node:fs/promises";
 import { constants, type BigIntStats } from "node:fs";

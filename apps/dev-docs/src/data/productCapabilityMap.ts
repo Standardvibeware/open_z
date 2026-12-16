@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 // 能力群、节点与连线必须作为同一份审计数据集整体校验，避免跨文件产生悬空引用。
 /* oxlint-disable max-lines */
 export type CapabilityRelationType = "delivery" | "invariant" | "runtime" | "shared" | "state";

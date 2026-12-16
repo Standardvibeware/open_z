@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SettingsSyncSelection } from "@zcode/shared";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";

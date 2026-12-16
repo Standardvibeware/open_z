@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-23; see FORK.md.
 import { resolve } from "node:path";
 import { configDefaults, defineConfig } from "vitest/config";
 

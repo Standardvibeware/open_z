@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import { z } from "zod";
 
 /** 用户对后续模型执行的完整选择；不表达已经创建的 Active Model。 */

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import type { Locale } from "./protocol.js";
 export type FeedbackTicketType = "bug" | "usage" | "feature" | "performance";
 

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import { resolve } from "node:path";
 
 const DEFAULT_E2E_WEBDRIVER_REQUEST_TIMEOUT_MS = 30_000;

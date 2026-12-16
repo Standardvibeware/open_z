@@ -1,3 +1,4 @@
+<!-- Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md. -->
 # Chat Model Select Menu
 
 > **当前状态**：聊天侧已经迁移到 V4 composer。

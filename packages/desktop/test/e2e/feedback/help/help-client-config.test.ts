@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-24; see FORK.md.
 import type { Locale } from "@zcode/shared";
 import { readFile, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";

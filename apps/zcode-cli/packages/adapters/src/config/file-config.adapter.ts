@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 // File Config Adapter - Load and patch JSON configuration files
 
 import { existsSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";

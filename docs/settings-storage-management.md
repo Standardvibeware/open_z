@@ -1,3 +1,4 @@
+<!-- Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md. -->
 # 存储管理（Storage Management）规划
 
 > Bash 输出优先写入系统 tmp，目录不可用时复用 `cli/exec`。本页统计仍仅覆盖现有 `.zcode` 数据根：

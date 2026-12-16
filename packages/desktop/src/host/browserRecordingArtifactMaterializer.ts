@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-23; see FORK.md.
 import { copyFile, mkdir, rename, rm } from "node:fs/promises";
 import { dirname, posix, relative, resolve } from "node:path";
 import { randomUUID } from "node:crypto";

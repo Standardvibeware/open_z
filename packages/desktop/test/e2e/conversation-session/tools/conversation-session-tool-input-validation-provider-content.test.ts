@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { clearAppData, waitForDefaultWorkspaceReady } from "#e2e/helpers/desktop-app";
 import { waitForUpstreamNetworkCapture } from "#e2e/helpers/upstream-capture";
 import { reloadElectronSessionSafely } from "#e2e/helpers/e2e-electron-reload";

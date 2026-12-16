@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /**
  * MCP 用户目录模块 - 类型和常量定义
  */

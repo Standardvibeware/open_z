@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { cn } from "@/components/lib/utils.js";
 import { ZCodeStartupLogoBadge } from "@/root/RootStartupLoading.js";
 

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /* oxlint-disable eslint(max-lines) */
 /**
  * WelcomeScreen —— OAuth / API Key 登录入口

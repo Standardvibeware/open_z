@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { PreinstalledToolsDialog } from "@/preinstalled-tools/index.js";
 import { useState } from "react";
 import { DesktopCommandIds } from "@zcode/shared";

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 // PV4-21/PV4-22：editUserQuery(workspaceMode=rewind) 的文件事务与冲突降级。
 // 证据层 L3：真实 Read/Write checkpoint + 编辑态复选框与发送 + Agent preview/apply +
 // same-session branch cut。冲突路径还断言 blocked 期间文件/对话/provider request 均不变。

@@ -1,3 +1,4 @@
+<!-- Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md. -->
 # 当前配置与维护状态
 
 > **open_z fork note (2026-12-14):** bundled config is now revision 56 (`config/provider/zcode-builtin.json` / `.test.json`): upstream revision 53 plus the fork's OpenRouter sibling templates, excluded-vendor cleanup, thirteen common cloud provider templates (`groq`, `mistral`, `togetherai`, `fireworks-ai`, `cerebras`, `perplexity`, `cohere`, `deepinfra`, `huggingface`, `ollama-cloud`, `nvidia`, `novita-ai`, `vercel`), and the local Ollama template (`ollama-local`, default endpoint `http://127.0.0.1:11434/v1`). The upstream revision history below is kept for reference; see `FORK.md` for fork provider details.

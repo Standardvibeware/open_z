@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 import { readFile } from "node:fs/promises";
 import { platform, userInfo } from "node:os";
 import { resolve } from "node:path";

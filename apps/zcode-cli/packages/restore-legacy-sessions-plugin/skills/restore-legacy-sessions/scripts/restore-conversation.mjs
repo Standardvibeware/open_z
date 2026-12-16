@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /**
  * Restore a single legacy ACP-era conversation snapshot into the new ZCode stores.
  *

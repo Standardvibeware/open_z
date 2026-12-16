@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 // M4 门禁：v4 前向命令 resolveInteraction 收口反向权限请求（catalog Q 组 / permission）。
 // 证据层 L3：Write 工具在默认模式触发权限弹窗 → V4InteractionDialogs 渲染 →
 // 批准 → resolveInteraction 命令经 v4-bridge → interaction-broker race deferred 收口 →

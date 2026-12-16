@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 // 更新源回滚后 pending 包死循环的运行时夹具（ZCT-2124196508458708992）。
 //
 // 场景：客户端已下载完成 3.19.1 并持久化 pending；更新源随后回滚；用户重启后点「安装」。

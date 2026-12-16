@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 import type { SpawnOptions } from "node:child_process";
 import type { ZCodeToolExecResource } from "@zcode/shared";
 import type { BashFileOutput } from "./bash-file-output.js";

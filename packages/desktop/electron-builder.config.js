@@ -867,6 +867,9 @@ export default {
         ]
       : []),
     { from: resolve(workspaceRoot, noticesFileName), to: noticesFileName },
+    // Apache-2.0 §§4(a)/(d): every packaged distribution must include the project LICENSE and NOTICE.
+    { from: resolve(workspaceRoot, "LICENSE"), to: "LICENSE" },
+    { from: resolve(workspaceRoot, "NOTICE.md"), to: "NOTICE.md" },
     ...(targetPlatform.os === "darwin"
       ? [
           ...(shouldPackageComputerUseHelper

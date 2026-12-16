@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-10; see FORK.md.
 // 按 endpoint + workspaceKey 复用的 conversation 连接注册表（引用计数 + keep-warm）
 // ——分屏多 pane 跨 workspace 的连接层。
 // 同一 endpoint 同一 workspace 的多个 pane 共享一条 transport + 一个 SessionDataLayer

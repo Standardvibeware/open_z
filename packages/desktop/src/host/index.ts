@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { resolvePreinstalledToolsRelease } from "@zcode/shared/preinstalled-tools";
 import { resolvePreinstalledToolsBinDir } from "@zcode/shared/preinstalled-tools/node";
 import { ZCODE_PRODUCT_FLAVOR, resolveZCodeRuntimeEnv } from "@zcode/shared";

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { realpath } from "node:fs/promises";
 import { basename, win32 } from "node:path";
 import type { Locale } from "@zcode/shared";

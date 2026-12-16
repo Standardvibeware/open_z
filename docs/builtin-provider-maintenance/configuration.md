@@ -1,3 +1,4 @@
+<!-- Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md. -->
 # 模板与模型规则配置规范
 
 ## 配置怎样成为一次调用

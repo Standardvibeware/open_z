@@ -1,3 +1,4 @@
+<!-- Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md. -->
 # Restore Legacy Sessions Plugin
 
 ZCode official plugin for restoring old ACP-era ZCode session snapshots into the new task index and CLI session DB.

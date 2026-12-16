@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 // Config Port - Scoped configuration with change notification
 
 import { OPEN_Z_DATA_DIR_NAME } from "@zcode/shared";

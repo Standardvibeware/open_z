@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-14; see FORK.md.
 import { TID_CHAT_WORKFLOW_RUN_DIGEST } from "@zcode/shared";
 import { clearAppData, pinE2ELocale } from "#e2e/helpers/desktop-app";
 import {

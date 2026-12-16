@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 /*
  * 本地自测用的 fake 官方 Server MCP（Streamable HTTP）。
  *

@@ -152,4 +152,21 @@ Prefer merging upstream tags over rebasing so the fork's deletion decisions are 
 
 ## License
 
-Apache-2.0, retained from upstream. Modifications are listed in this file. `LICENSE` and `NOTICE.md` remain unchanged.
+Apache-2.0, retained from upstream. `LICENSE` and `NOTICE.md` are byte-identical to upstream `zai-org/ZCode` v4.2.0. Desktop packages stage `LICENSE`, `NOTICE.md`, `THIRD-PARTY-NOTICES.md`, and Electron/Chromium notices into application resources.
+
+All commentable upstream files modified by this fork carry a dated notice (`Modified by the Open Z Code fork (open_z) from upstream ZCode on YYYY-MM-DD; see FORK.md.`). These are the modified files whose formats cannot carry inline comments, recorded with their last modification date:
+
+- `2026-12-10` `apps/zcode-cli/packages/telemetry/package.json`
+- `2026-11-23` `apps/zcode-cli/skills-lock.json`
+- `2026-12-14` `config/provider/zcode-builtin.json`
+- `2026-12-14` `config/provider/zcode-builtin.test.json`
+- `2026-12-15` `package-lock.json`
+- `2026-12-15` `package.json`
+- `2026-12-14` `packages/desktop/package.json`
+- `2026-12-10` `packages/desktop/test/e2e/conversation-ci-spec-duration-weights.json`
+- `2026-12-10` `packages/desktop/test/e2e/spec-duration-weights.json`
+- `2026-11-23` `packages/desktop/tsconfig.e2e.json`
+- `2026-12-14` `packages/shared/package.json`
+- `2026-12-14` `pnpm-lock.yaml`
+- `2026-12-15` `scripts/engineering-test-files.json`
+- `2026-12-14` `third-party/inventory.json`

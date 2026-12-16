@@ -1,5 +1,12 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — v4.2.6 Apache-2.0 packaging and modification-notice compliance
+
+- Desktop packages now stage `LICENSE` and `NOTICE.md` alongside `THIRD-PARTY-NOTICES.md` and Electron/Chromium notices (Apache-2.0 §§4(a)/(d)).
+- Restored `NOTICE.md` byte-identical to upstream `zai-org/ZCode` v4.2.0 (reverted the fork's README-link edit).
+- Added a dated fork-modification notice (`Modified by the Open Z Code fork (open_z) from upstream ZCode on YYYY-MM-DD; see FORK.md.`) to the commentable upstream files modified by the fork; non-commentable JSON/lock files are listed with dates in `FORK.md`.
+- Updated `FORK.md` License section; engineering suite remains 175 files / 1102 tests passed, 26 skipped.
+
 ## 2026-12-15 — v4.2.5 per-project and global default model assignments
 
 - Added host-owned per-project default model assignments (`AppSettings.projectModelAssignments`, keyed by `workspaceIdentity?.trim() || workspacePath`) with `ModelSelection` values. `ModelSelectionService` resolves the workspace assignment for `getView` requests, validates it against the current provider registry, and exposes `setProjectDefaultSelection` / `setGlobalDefaultSelection`.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-11-23; see FORK.md.
 
 import process from "node:process";
 import { existsSync, readFileSync } from "node:fs";
