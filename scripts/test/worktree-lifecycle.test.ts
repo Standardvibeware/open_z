@@ -99,6 +99,54 @@ for (const mode of ["no identity", "repo identity", "author only", "committer on
   });
 }
 
+it("falls back to line porcelain when git worktree list rejects -z (Git < 2.36)", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "wt-legacy-porcelain-"));
+  try {
+    const src = join(dir, "repo");
+    execFileSync("git", ["init", "-qb", "main", src], { cwd: dir });
+    const base = createGitCommandProvider();
+    const legacyGit = {
+      resolveGitBinary: () => base.resolveGitBinary(),
+      run: (options: Parameters<typeof base.run>[0]) => {
+        if (
+          options.args[0] === "worktree" &&
+          options.args[1] === "list" &&
+          options.args.includes("-z")
+        ) {
+          return Promise.resolve({
+            binaryPath: "git",
+            cwd: options.cwd,
+            args: options.args,
+            stdout: "",
+            stderr: "error: unknown switch `z'\n",
+            exitCode: 129,
+            signal: null,
+            durationMs: 0,
+            timedOut: false,
+            outputTruncated: false,
+          });
+        }
+        return base.run(options);
+      },
+    };
+    const repo = createGitWorktreeRepo({
+      commandProvider: legacyGit,
+      dataBaseDir: () => dir,
+    });
+    const created = await repo.create({ sourcePath: src, initializeBranch: "refs/heads/main" });
+    assert.ok(created.ok, JSON.stringify(created));
+    const resolved = await repo.resolveManagedWorktree(created.worktree.path);
+    assert.deepEqual(resolved, {
+      worktreeRoot: created.worktree.path,
+      sourceRoot: src,
+    });
+    const nested = join(created.worktree.path, "sub", "dir");
+    assert.deepEqual(await repo.resolveManagedWorktree(nested), resolved);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 it(
   "the same provider discovers Git after a failed probe",
   { skip: process.platform === "win32" },

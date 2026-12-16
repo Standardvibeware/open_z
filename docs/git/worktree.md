@@ -564,7 +564,7 @@ interface HostQuitBlocker {
 - 所有 git 调用都通过现有的 `gitCommandProvider`，使用参数数组。
 - 创建：`git worktree add --detach <path> <commit>`。`<commit>` 先解析成 SHA。git 的 stdout/stderr 实时追加到创建记录。
 - 删除：`git worktree remove <path>`；仅在 §3.11 的显式丢弃确认后加 `--force`。源仓库不存在与删除未完成的条目不调用 git，按 §6.3 删除目录。
-- 设备列表：每个源仓库执行一次 `git worktree list --porcelain -z`；每个 worktree 执行 `git status --porcelain` 与 `git log -1 --format=%s`。
+- 设备列表与受管判定：每个源仓库执行一次 `git worktree list --porcelain -z`；Git < 2.36 不支持 `worktree list -z`（exit 非 0）时回退到 `git worktree list --porcelain` 逐行解析（路径中的换行符无法表达，其余判定语义不变）。每个 worktree 执行 `git status --porcelain` 与 `git log -1 --format=%s`。
 - fork 带入改动（§3.6），在父任务 cwd 执行，均为只读命令：`git rev-parse HEAD`、`git diff --cached --binary <sha>`、`git diff --binary`、`git ls-files --others --exclude-standard -z`；`diff` 的 external diff 与 textconv 禁用由 `GitCommandProvider` 统一追加，规则见 [Git 子进程安全调用约定](architecture.md#git-子进程安全调用约定)。在新 worktree 中执行 `git apply --index`（已暂存）、`git apply`（未暂存），未跟踪文件按 §3.4 的拷贝规则复制。基于同一个 SHA，补丁不会冲突。
 - 拷贝清单：`git ls-files --others --ignored --exclude-standard -z` 与 `git ls-files --others --ignored --exclude-from=.worktreeinclude -z` 取交集，在源仓库根目录执行（§3.4）。
 - `git worktree add` 使用 10 分钟超时，`remove` 使用 5 分钟超时。

@@ -48,8 +48,8 @@ import {
   errnoCode,
   existence,
   mapWithLimit,
-  parseWorktreeListPorcelain,
   pathExists,
+  readWorktreeListPorcelain,
   realpathOr,
   type PorcelainWorktree,
 } from "./worktreeSupport.js";
@@ -308,9 +308,8 @@ export function createGitWorktreeRepo(options: {
   }
 
   async function listPorcelain(sourceRoot: string): Promise<PorcelainWorktree[] | null> {
-    const result = await run(sourceRoot, ["worktree", "list", "--porcelain", "-z"]);
-    if (result.exitCode !== 0) return null;
-    return parseWorktreeListPorcelain(result.stdout);
+    // Git < 2.36 不支持 worktree list -z，readWorktreeListPorcelain 会回退到行格式。
+    return readWorktreeListPorcelain((args) => run(sourceRoot, args));
   }
 
   /** 与删除预检同一判定：有修改或未跟踪文件即为 dirty；读取失败按 null（未知）处理。 */

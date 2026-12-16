@@ -57,11 +57,10 @@ export async function realpathOr(path: string): Promise<string> {
   }
 }
 
-/** 解析 `git worktree list --porcelain -z`：字段以 NUL 分隔，记录之间多一个空字段。 */
-export function parseWorktreeListPorcelain(output: string): PorcelainWorktree[] {
+function parseWorktreeListPorcelainFields(fields: readonly string[]): PorcelainWorktree[] {
   const records: PorcelainWorktree[] = [];
   let current: PorcelainWorktree | null = null;
-  for (const field of output.split("\0")) {
+  for (const field of fields) {
     if (field === "") {
       if (current) records.push(current);
       current = null;
@@ -83,4 +82,26 @@ export function parseWorktreeListPorcelain(output: string): PorcelainWorktree[] 
   }
   if (current) records.push(current);
   return records;
+}
+
+/** 解析 `git worktree list --porcelain -z`：字段以 NUL 分隔，记录之间多一个空字段。 */
+export function parseWorktreeListPorcelain(output: string): PorcelainWorktree[] {
+  return parseWorktreeListPorcelainFields(output.split("\0"));
+}
+
+/**
+ * 解析不带 `-z` 的 `git worktree list --porcelain`。修复原因：Git < 2.36 不支持 `worktree list -z`
+ * （unknown switch `z`），只能按行解析；路径中的换行符无法表达，其余字段语义与 `-z` 相同。
+ */
+export function parseWorktreeListPorcelainLines(output: string): PorcelainWorktree[] {
+  return parseWorktreeListPorcelainFields(output.split(/\r?\n/));
+}
+
+export async function readWorktreeListPorcelain(
+  run: (args: string[]) => Promise<{ exitCode: number | null; stdout: string }>,
+): Promise<PorcelainWorktree[] | null> {
+  const zResult = await run(["worktree", "list", "--porcelain", "-z"]);
+  if (zResult.exitCode === 0) return parseWorktreeListPorcelain(zResult.stdout);
+  const legacy = await run(["worktree", "list", "--porcelain"]);
+  return legacy.exitCode === 0 ? parseWorktreeListPorcelainLines(legacy.stdout) : null;
 }
