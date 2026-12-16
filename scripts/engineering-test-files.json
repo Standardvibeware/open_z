@@ -157,6 +157,7 @@
   "packages/plugin-api/test/version.test.ts",
   "packages/provider-node/tests/openrouter-model-catalog.test.ts",
   "packages/provider-node/tests/zcode-builtin-provider-config-source.test.ts",
+  "packages/services/test/settingsSyncExternalSources.test.ts",
   "packages/provider/tests/model-selection-config.test.ts",
   "packages/desktop/test/credential-keyring-assets.test.ts",
   "packages/desktop/test/stdioTapCredentialRedaction.test.ts",

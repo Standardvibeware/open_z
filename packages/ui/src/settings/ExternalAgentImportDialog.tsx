@@ -314,9 +314,6 @@ function groupAgentsBySourceRootScope(
     rows: agents.flatMap((agent) =>
       getSourceRoots(agent, workspacePath, resourceCategory)
         .filter((sourceRoot) => sourceRoot.scope === scope)
-        .filter((sourceRoot) =>
-          getSourceRootItems(sourceRoot, resourceCategory).some((item) => item.importable),
-        )
         .map((sourceRoot) => ({ agent, sourceRoot })),
     ),
   }));
@@ -1277,8 +1274,9 @@ function ImportSelectionList({
           }
           const key = getSourceSelectionKey(agent.agent, category, sourceRoot.scope);
           const sourceKey = `${key}:${sourceRoot.path}`;
-          const items = getSourceRootItems(sourceRoot, category).filter((item) => item.importable);
-          const importableResourceKeys = items.map((item) =>
+          const items = getSourceRootItems(sourceRoot, category);
+          const importableItems = items.filter((item) => item.importable);
+          const importableResourceKeys = importableItems.map((item) =>
             getResourceSelectionKey({
               agent: agent.agent,
               category,
@@ -1408,19 +1406,27 @@ function ResourceSelectionRow({
   item: ImportItemSummary;
   onToggleSelection: (key: string) => void;
 }) {
+  const { intl } = useZCodeIntl();
   const itemKey = getResourceSelectionKey({
     agent: agent.agent,
     category,
     sourceScope,
     resourcePath: item.path,
   });
-  const checked = selected.has(itemKey);
+  const checked = item.importable && selected.has(itemKey);
 
   return (
     <button
       type="button"
-      onClick={() => onToggleSelection(itemKey)}
-      className="flex w-full min-w-0 items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-surface-hover/50"
+      disabled={!item.importable}
+      aria-disabled={!item.importable}
+      onClick={() => {
+        if (item.importable) onToggleSelection(itemKey);
+      }}
+      className={cn(
+        "flex w-full min-w-0 items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors",
+        item.importable ? "hover:bg-surface-hover/50" : "cursor-default opacity-60",
+      )}
     >
       <span className="flex min-w-0 items-center gap-2">
         <span
@@ -1439,6 +1445,11 @@ function ResourceSelectionRow({
           >
             {item.version.startsWith("v") ? item.version : `v${item.version}`}
           </Badge>
+        ) : null}
+        {item.skipReason ? (
+          <span className="shrink-0 text-ui-xs text-foreground-subtlest">
+            {intl.formatMessage({ id: `settings.${category}.import.skipReason.${item.skipReason}` })}
+          </span>
         ) : null}
       </span>
     </button>

@@ -1,5 +1,13 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — v4.2.4 fix migration discovery for skills and MCP servers
+
+- MCP migration sources now include Claude Code global `~/.claude.json` `mcpServers` and legacy ZCode `~/.zcode/cli/config.json` (`mcp.servers`, new `zcodeMcpJson` source format). Previously Claude global MCP servers living in `~/.claude.json` and legacy ZCode servers were invisible to Migration, yielding zero MCP discoveries on machines that had them.
+- Skills, commands, and plugins discovery now includes legacy ZCode sources (`~/.zcode/skills`, `~/.zcode/commands`, `~/.zcode/plugins`; global-only because workspace `.zcode/...` is already the import target) and shared `.agents/skills` / `.agents/commands`. Previously only third-party agent directories (Claude/Codex/etc.) were scanned, so skills present only in legacy ZCode or `.agents` were missed.
+- Migration selection UI now keeps discovered sources/items that already exist in the import target visible as disabled rows with their skip-reason label (`Directory exists` / `Name exists` / `Server exists`), instead of filtering them out and showing the misleading “No skills/MCP servers found in this scope” empty state.
+- Added engineering regression test `packages/services/test/settingsSyncExternalSources.test.ts` covering legacy ZCode/shared skills and commands plus Claude `.claude.json`/legacy ZCode MCP servers. Engineering suite: 174 passed / 3 skipped files, 1098 passed / 26 skipped tests.
+- Updated `docs/ui/onboarding-migration-flow.md` and the migration E2E target assertion to `.open-z-code/skills`.
+
 ## 2026-12-15 — v4.2.3 fix agent startup when file watchers are exhausted
 
 - Root cause of `ZCode agent transport closed: stdout_closed` / `ZCode Protocol client is disposed` on plugin store, hooks, and other agent-backed actions: on lan-124 the user inotify watch limit was exhausted (`ENOSPC: System limit for number of file watchers reached`). `NodeZCodeBuiltinProviderConfigSource.read()` aborted before writing the Active builtin provider config because `fs.watch()` threw; the host then passed a nonexistent Active path to spawned agent CLIs, whose startup failed with `Bundled 与 Active ZCode Built-in Release 均不可用` and exited with code 1. Every agent-backed RPC then failed with the closed transport errors.

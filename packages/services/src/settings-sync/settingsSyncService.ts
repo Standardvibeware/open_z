@@ -63,7 +63,8 @@ interface SkillSourceRoot {
 
 interface ExternalAgentPathSource {
   agent: SettingsSyncAgent;
-  projectPath: string[];
+  /** Omitted for global-only legacy sources whose workspace path is already the import target. */
+  projectPath?: string[];
   globalPath: string[];
 }
 
@@ -111,7 +112,7 @@ interface PluginSourceRoot {
 }
 
 type McpImportScope = "user" | "workspace";
-type McpConfigFormat = "mcpServersJson" | "mcpJson" | "codexToml";
+type McpConfigFormat = "mcpServersJson" | "mcpJson" | "zcodeMcpJson" | "codexToml";
 
 interface McpImportCandidate {
   agent: SettingsSyncAgent;
@@ -138,8 +139,14 @@ interface ExternalAgentMcpPathSource {
 }
 
 const SUPPORTED_SKILL_AGENT_SOURCES: ExternalAgentPathSource[] = [
+  { agent: "zcode", globalPath: [".zcode", "skills"] },
   { agent: "claudeCode", projectPath: [".claude", "skills"], globalPath: [".claude", "skills"] },
   { agent: "codexCli", projectPath: [".codex", "skills"], globalPath: [".codex", "skills"] },
+  {
+    agent: "agents",
+    projectPath: [".agents", "skills"],
+    globalPath: [".agents", "skills"],
+  },
   {
     agent: "openCode",
     projectPath: [".opencode", "skills"],
@@ -173,6 +180,7 @@ const SUPPORTED_SKILL_AGENT_SOURCES: ExternalAgentPathSource[] = [
 ];
 
 const SUPPORTED_COMMAND_AGENT_SOURCES: ExternalAgentPathSource[] = [
+  { agent: "zcode", globalPath: [".zcode", "commands"] },
   {
     agent: "claudeCode",
     projectPath: [".claude", "commands"],
@@ -182,6 +190,11 @@ const SUPPORTED_COMMAND_AGENT_SOURCES: ExternalAgentPathSource[] = [
     agent: "codexCli",
     projectPath: [".codex", "commands"],
     globalPath: [".codex", "commands"],
+  },
+  {
+    agent: "agents",
+    projectPath: [".agents", "commands"],
+    globalPath: [".agents", "commands"],
   },
   {
     agent: "openCode",
@@ -251,6 +264,7 @@ const SUPPORTED_COMMAND_AGENT_SOURCES: ExternalAgentPathSource[] = [
 ];
 
 const SUPPORTED_PLUGIN_AGENT_SOURCES: ExternalAgentPathSource[] = [
+  { agent: "zcode", globalPath: [".zcode", "plugins"] },
   {
     agent: "claudeCode",
     projectPath: [".claude", "plugins"],
@@ -332,8 +346,14 @@ const SUPPORTED_MCP_AGENT_SOURCES: ExternalAgentMcpPathSource[] = [
   {
     agent: "claudeCode",
     projectFiles: [[".claude", "settings.json"], [".mcp.json"]],
-    globalFiles: [[".claude", "settings.json"]],
+    globalFiles: [[".claude", "settings.json"], [".claude.json"]],
     format: "mcpServersJson",
+  },
+  {
+    agent: "zcode",
+    projectFiles: [],
+    globalFiles: [[".zcode", "cli", "config.json"]],
+    format: "zcodeMcpJson",
   },
   {
     agent: "codexCli",
@@ -636,11 +656,17 @@ function getExternalSkillRoots(workspacePath?: string): SkillSourceRoot[] {
   }
   return [
     ...userRoots,
-    ...SUPPORTED_SKILL_AGENT_SOURCES.map((source) => ({
-      agent: source.agent,
-      rootPath: join(workspacePath, ...source.projectPath),
-      scope: "workspace" as const,
-    })),
+    ...SUPPORTED_SKILL_AGENT_SOURCES.flatMap((source) =>
+      source.projectPath && source.projectPath.length > 0
+        ? [
+            {
+              agent: source.agent,
+              rootPath: join(workspacePath, ...source.projectPath),
+              scope: "workspace" as const,
+            },
+          ]
+        : [],
+    ),
   ];
 }
 
@@ -656,11 +682,17 @@ function getExternalCommandRoots(workspacePath?: string): CommandSourceRoot[] {
   }
   return [
     ...userRoots,
-    ...SUPPORTED_COMMAND_AGENT_SOURCES.map((source) => ({
-      agent: source.agent,
-      rootPath: join(workspacePath, ...source.projectPath),
-      scope: "workspace" as const,
-    })),
+    ...SUPPORTED_COMMAND_AGENT_SOURCES.flatMap((source) =>
+      source.projectPath && source.projectPath.length > 0
+        ? [
+            {
+              agent: source.agent,
+              rootPath: join(workspacePath, ...source.projectPath),
+              scope: "workspace" as const,
+            },
+          ]
+        : [],
+    ),
   ];
 }
 
@@ -676,11 +708,17 @@ function getExternalPluginRoots(workspacePath?: string): PluginSourceRoot[] {
   }
   return [
     ...userRoots,
-    ...SUPPORTED_PLUGIN_AGENT_SOURCES.map((source) => ({
-      agent: source.agent,
-      rootPath: join(workspacePath, ...source.projectPath),
-      scope: "workspace" as const,
-    })),
+    ...SUPPORTED_PLUGIN_AGENT_SOURCES.flatMap((source) =>
+      source.projectPath && source.projectPath.length > 0
+        ? [
+            {
+              agent: source.agent,
+              rootPath: join(workspacePath, ...source.projectPath),
+              scope: "workspace" as const,
+            },
+          ]
+        : [],
+    ),
   ];
 }
 
@@ -1074,7 +1112,9 @@ async function readMcpServersFromSourceFile(
     if (!isRecord(parsed)) {
       return {};
     }
-    return format === "mcpJson" ? readOpenCodeMcpServers(parsed) : readWrappedMcpServers(parsed);
+    if (format === "mcpJson") return readOpenCodeMcpServers(parsed);
+    if (format === "zcodeMcpJson") return readZcodeMcpServers(parsed);
+    return readWrappedMcpServers(parsed);
   } catch {
     return {};
   }

@@ -44,6 +44,16 @@ The current visible step order is:
 - Implementation: `packages/services/src/session/claude-native/claudeNativeSessionImportRepo.ts`, wired through `IZCodeTaskService.scanImportableClaudeSessions`.
 - Imported tasks are indexed with `provider: "claude"` and `migrationSource: "claudeCode"`. ZCode Agent task lists filter to `glm` by default but also include rows with `migration_source = claudeCode`, so migrated history appears in the sidebar without mixing in stale non-migrated Claude index rows.
 
+## Settings Import Sources
+
+External settings discovery in `packages/services/src/settings-sync/settingsSyncService.ts` scans user-level sources under `{HOME}` and optional workspace sources:
+
+- Skills: Claude Code `.claude/skills`, Codex CLI `.codex/skills`, shared `.agents/skills`, legacy ZCode `.zcode/skills` (global only; workspace `.zcode/skills` is the target), OpenCode, OpenClaw, Augment, Continue, Goose, Qwen Code, Qoder, Windsurf, Trae, Kiro, Roo, CodeBuddy. Global imports target `{HOME}/.open-z-code/skills`; workspace imports target `<workspace>/.zcode/skills`.
+- Commands: the same agents including shared `.agents/commands` and legacy ZCode `.zcode/commands` (global only); global target `{HOME}/.open-z-code/commands`, workspace target `<workspace>/.zcode/commands`.
+- Plugins: external agent plugin directories plus legacy ZCode `.zcode/plugins` (global only); global target `{HOME}/.open-z-code/plugins`, workspace target `<workspace>/.zcode/plugins`.
+- MCP servers: Claude Code global `~/.claude.json` top-level `mcpServers` and `~/.claude/settings.json`, project `.mcp.json`/`.claude/settings.json`; legacy ZCode `~/.zcode/cli/config.json` (`mcp.servers`, global only); Codex `config.toml`; OpenCode/OpenClaw/Qwen/Qoder/Trae/Kiro/Roo/CodeBuddy settings and shared `.agents/mcp.json`. Global imports merge into `{HOME}/.open-z-code/cli/config.json`; workspace imports merge into `<workspace>/.zcode/config.json`.
+- Discovery keeps already-existing target items in source summaries as skipped (`targetExists` / `sameNameExists`). The selection UI lists those skipped sources/items disabled with their skip-reason label instead of hiding them and claiming the scope has no items; only importable items are selectable/imported.
+
 ## Claude → ZCode Session Import
 
 Claude Code 原生 `.jsonl` 与 ZCode 协议 snapshot **不是同一格式**，导入时会在 services 层做归一化：
