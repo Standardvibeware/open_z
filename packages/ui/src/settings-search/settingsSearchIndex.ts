@@ -134,8 +134,26 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "settings.version",
-    section: "general",
+    section: "about",
     description: "settings.versionDescription",
+    visibility: "all",
+  },
+  {
+    id: "settings.about.original.title",
+    section: "about",
+    description: "settings.about.original.description",
+    visibility: "all",
+  },
+  {
+    id: "settings.about.openZCode.title",
+    section: "about",
+    description: "settings.about.openZCode.description",
+    visibility: "all",
+  },
+  {
+    id: "settings.about.contributing.title",
+    section: "about",
+    description: "settings.about.contributing.description",
     visibility: "all",
   },
   {

@@ -1425,6 +1425,7 @@ function RootInner({
     onCreateTask: handleCreateTask,
     onOpenWorkspace: handleOpenWorkspace,
     allowOpenWorkspace,
+    onOpenRemoteWorkspace: allowRemoteWorkspace ? handleOpenRemoteConnection : undefined,
     onLogin: !user ? handleOpenLoginEntry : undefined,
     onLogout: user ? handleLogout : undefined,
     user,

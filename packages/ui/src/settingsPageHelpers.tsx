@@ -24,6 +24,7 @@ import {
   TID_SETTINGS_AGENT_ALWAYS_BACKGROUND_SWITCH,
 } from "@zcode/shared/test-ids";
 import { useState, useCallback, useEffect } from "react";
+import { Check, Copy, ExternalLink } from "lucide-react";
 import type { IPlatformService } from "@zcode/shared";
 import {
   TID_SETTINGS_LOCALE_SELECT_ITEM,
@@ -795,6 +796,46 @@ export function GeneralSectionContent({
         />
       </SettingsGroupCard>
 
+    </div>
+  );
+}
+
+const ABOUT_ORIGINAL_ZCODE_REPOSITORY_URL = "https://github.com/zai-org/ZCode";
+const ABOUT_ORIGINAL_ZCODE_RELEASES_URL = "https://github.com/zai-org/ZCode/releases";
+const ABOUT_OPEN_Z_REPOSITORY_URL = "https://github.com/Standardvibeware/open_z";
+const ABOUT_OPEN_Z_RELEASES_URL = "https://github.com/Standardvibeware/open_z/releases";
+const ABOUT_OPEN_Z_ISSUES_URL = "https://github.com/Standardvibeware/open_z/issues";
+const ABOUT_OPEN_Z_NEW_ISSUE_URL = "https://github.com/Standardvibeware/open_z/issues/new";
+const ABOUT_OPEN_Z_PULL_REQUESTS_URL = "https://github.com/Standardvibeware/open_z/pulls";
+
+const ABOUT_CONTRIBUTION_PROMPT =
+  "Clone the Open Z Code repository at https://github.com/Standardvibeware/open_z.git (private; use my existing GitHub credentials if needed), read FORK.md, AGENTS.md, and the relevant docs, then reproduce the issue I describe. Follow the repository's verification and pre-push rules. If it is a bug, draft a GitHub issue with concrete evidence or implement a minimal fix with regression tests and prepare a pull request. Do not include credentials or secrets.";
+
+export function AboutSectionContent() {
+  const { intl } = useZCodeIntl();
+  const platform = usePlatform();
+  const [copied, setCopied] = useState(false);
+
+  const openExternal = (url: string) => {
+    void platform.openExternal(url);
+  };
+
+  const copyContributionPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(ABOUT_CONTRIBUTION_PROMPT);
+      setCopied(true);
+      toast(intl.formatMessage({ id: "settings.about.contributing.copied" }));
+    } catch {
+      toast(intl.formatMessage({ id: "settings.about.contributing.copyFailed" }));
+    }
+  };
+
+  return (
+    <div className="space-y-6" data-testid="settings-about-section">
+      <p className="max-w-2xl text-ui-base text-foreground-subtle">
+        {intl.formatMessage({ id: "settings.about.description" })}
+      </p>
+
       <SettingsGroupCard>
         <SettingsRow
           searchId="settings.version"
@@ -809,6 +850,140 @@ export function GeneralSectionContent({
             </span>
           }
         />
+      </SettingsGroupCard>
+
+      <SettingsGroupCard>
+        <SettingsRow
+          searchId="settings.about.original.title"
+          label={intl.formatMessage({ id: "settings.about.original.title" })}
+          description={intl.formatMessage({ id: "settings.about.original.description" })}
+          controlLayout="wide"
+          control={
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                data-testid="settings-about-original-repository"
+                onClick={() => openExternal(ABOUT_ORIGINAL_ZCODE_REPOSITORY_URL)}
+              >
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+                {intl.formatMessage({ id: "settings.about.repository" })}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                data-testid="settings-about-original-releases"
+                onClick={() => openExternal(ABOUT_ORIGINAL_ZCODE_RELEASES_URL)}
+              >
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+                {intl.formatMessage({ id: "settings.about.releaseNotes" })}
+              </Button>
+            </div>
+          }
+        />
+        <SettingsRow
+          searchId="settings.about.openZCode.title"
+          label={intl.formatMessage({ id: "settings.about.openZCode.title" })}
+          description={intl.formatMessage({ id: "settings.about.openZCode.description" })}
+          controlLayout="wide"
+          control={
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                data-testid="settings-about-open-z-repository"
+                onClick={() => openExternal(ABOUT_OPEN_Z_REPOSITORY_URL)}
+              >
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+                {intl.formatMessage({ id: "settings.about.repository" })}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                data-testid="settings-about-open-z-releases"
+                onClick={() => openExternal(ABOUT_OPEN_Z_RELEASES_URL)}
+              >
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+                {intl.formatMessage({ id: "settings.about.releaseNotes" })}
+              </Button>
+            </div>
+          }
+        />
+      </SettingsGroupCard>
+
+      <SettingsGroupCard>
+        <SettingsRow
+          searchId="settings.about.contributing.title"
+          label={intl.formatMessage({ id: "settings.about.contributing.title" })}
+          description={intl.formatMessage({ id: "settings.about.contributing.description" })}
+          control={
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              data-testid="settings-about-copy-prompt"
+              onClick={() => void copyContributionPrompt()}
+            >
+              {copied ? (
+                <Check className="size-3.5" aria-hidden="true" />
+              ) : (
+                <Copy className="size-3.5" aria-hidden="true" />
+              )}
+              {intl.formatMessage({
+                id: copied
+                  ? "settings.about.contributing.copied"
+                  : "settings.about.contributing.copyPrompt",
+              })}
+            </Button>
+          }
+        />
+        <div className="border-t border-border px-4 py-3">
+          <div className="text-ui-xs font-medium text-foreground-subtle">
+            {intl.formatMessage({ id: "settings.about.contributing.promptLabel" })}
+          </div>
+          <pre
+            data-testid="settings-about-contribution-prompt"
+            className="mt-2 max-h-60 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-surface p-3 font-mono text-ui-xs leading-relaxed text-foreground-subtle"
+          >
+            {ABOUT_CONTRIBUTION_PROMPT}
+          </pre>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              data-testid="settings-about-open-issues"
+              onClick={() => openExternal(ABOUT_OPEN_Z_ISSUES_URL)}
+            >
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+              {intl.formatMessage({ id: "settings.about.contributing.issues" })}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              data-testid="settings-about-new-issue"
+              onClick={() => openExternal(ABOUT_OPEN_Z_NEW_ISSUE_URL)}
+            >
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+              {intl.formatMessage({ id: "settings.about.contributing.newIssue" })}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              data-testid="settings-about-pull-requests"
+              onClick={() => openExternal(ABOUT_OPEN_Z_PULL_REQUESTS_URL)}
+            >
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+              {intl.formatMessage({ id: "settings.about.contributing.pullRequests" })}
+            </Button>
+          </div>
+        </div>
       </SettingsGroupCard>
     </div>
   );

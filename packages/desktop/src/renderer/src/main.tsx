@@ -363,6 +363,7 @@ function initializeBusinessRoot(port: MessagePort): void {
           services={services}
           platform={desktopPlatform}
           isDesktop
+          allowRemoteWorkspace
           assistantCodeCommentCardsEnabled
           isMacDesktop={isMacDesktop}
           isWindowsDesktop={isWindowsDesktop}

@@ -26,6 +26,7 @@ import {
   FileSearch,
   RefreshCw,
   User,
+  Info,
 } from "lucide-react";
 import { isSettingsSectionEnabled, type SettingsSectionId } from "@/lib/settingsNavigation.js";
 import type { Theme } from "@/useTheme.js";
@@ -219,6 +220,14 @@ const BASE_SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
     id: "shares",
     icon: Share2,
     titleId: "conversationShare.manage.nav",
+    groupId: "dataAndStats",
+  },
+  // 关于页集中展示版本、上游/分支仓库、发布说明和贡献入口（docs/ui/settings-about.md）。
+  {
+    id: "about",
+    icon: Info,
+    titleId: "settings.about.title",
+    contentTitleId: "settings.about.title",
     groupId: "dataAndStats",
   },
   // 暂时隐藏设置页里的 Migration 入口，只保留页面实现，后续可以直接恢复这一项。

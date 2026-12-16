@@ -137,6 +137,7 @@ import { resolveModelProviderConnectivityWorkspacePath } from "@/lib/modelProvid
 import {
   createSettingsPageConfig,
   GeneralSectionContent,
+  AboutSectionContent,
   AgentBehaviorSectionContent,
   TaskAutoArchiveSettings,
   isSettingsSectionAvailable,
@@ -2297,6 +2298,8 @@ export function SettingsPage({
                               remoteTarget={activeWorkspaceTab?.remoteTarget}
                               localWorkspacePath={activeWorkspaceTab?.localWorkspacePath}
                             />
+                          ) : activeSection === "about" ? (
+                            <AboutSectionContent />
                           ) : null}
                         </div>
                       </div>

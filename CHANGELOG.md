@@ -7,6 +7,8 @@
 - Migration selection UI now keeps discovered sources/items that already exist in the import target visible as disabled rows with their skip-reason label (`Directory exists` / `Name exists` / `Server exists`), instead of filtering them out and showing the misleading “No skills/MCP servers found in this scope” empty state.
 - Added engineering regression test `packages/services/test/settingsSyncExternalSources.test.ts` covering legacy ZCode/shared skills and commands plus Claude `.claude.json`/legacy ZCode MCP servers. Engineering suite: 174 passed / 3 skipped files, 1098 passed / 26 skipped tests.
 - Updated `docs/ui/onboarding-migration-flow.md` and the migration E2E target assertion to `.open-z-code/skills`.
+- Fixed Settings → Data sync / Remote devices missing the **Connect remote device** and add-connection actions: the desktop renderer now passes `allowRemoteWorkspace` to `Root`, and the standalone Settings page receives `onOpenRemoteWorkspace` so the connection dialog is available. Data Sync still shows the **Migrate data** button (import from other AI tools); Data Sync’s device list/empty state now offers the connection flow required by `docs/remote/data-sync.md`.
+- Added a dedicated **Settings → About** tab (`docs/ui/settings-about.md`) with the app version, original z.ai ZCode and Open Z Code GitHub repository/release-notes links, and a **How to contribute** section with a copyable LLM prompt plus issue and pull-request links. Removed the duplicate Version card from Settings → General (the `settings.version` search entry now targets About).
 
 ## 2026-12-15 — v4.2.3 fix agent startup when file watchers are exhausted
 
