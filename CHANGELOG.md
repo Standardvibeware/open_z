@@ -6,6 +6,7 @@
 - New task draft precedence: explicit project default → per-project composer Recent → global configured default → registry fallback. Invalid/unavailable project assignments fall back and surface `projectDefaultIssue` instead of blocking drafts. Existing sessions/drafts keep their own model.
 - Composer model menu footer now offers **Set as project default**, **Clear project default**, **Set as global default**, and **Clear global default** actions with localized toasts; shows “Project default model is unavailable; using a fallback.” or “Using project default model” status.
 - Spec added at `docs/ui/project-model-assignments.md`; regression tests added in `packages/provider/tests/model-selection-config.test.ts` and `packages/services/test/modelSelectionProjectAssignments.test.ts`. Engineering suite: 175 passed / 3 skipped files, 1102 passed / 26 skipped tests.
+- Release assets: Linux `Open.Z.Code-4.2.5-linux-x86_64.AppImage` published (`245315531` bytes, sha256 `b9dba33275078ccedcd4d2cc8ad48384e9402f7b842ddc2d28efadc5ed64dc5a`) plus `.sha256` and combined `SHA256SUMS` (digest `6ca15c4ccf0f831604c5a3cb1408a113443642a386ee4ba1247f25cbd97f2c2a`); macOS/Windows GitHub Actions jobs failed before starting (run `49706470213`) so those assets are not present.
 
 ## 2026-12-15 — v4.2.4 fix migration discovery for skills and MCP servers
 
