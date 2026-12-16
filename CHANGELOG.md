@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-16 — v4.2.8 fix composer model menu crash on open
+
+- Fixed the composer provider/model dropdown crash reported on v4.2.7 (`MenuItem` must be used within `Menu`, shown by the "This section ran into a problem" error boundary): the v4.2.5 default-model footer actions were passed into `ModelConfigSelect`, whose composer branch renders inside a `Popover` but still rendered the shared `DropdownMenu` footer list (`DropdownMenuItem`/`DropdownMenuSeparator`) without a Radix Menu context. Composer footer actions now render only as plain buttons in the provider footer; the `DropdownMenu` footer list is limited to non-composer selectors, and leading-item separators no longer use `DropdownMenu` primitives in composer mode.
+- Added E2E regression coverage in `conversation-session-v4-composer-toolbar.test.ts` and documented the Popover/Menu constraint in `docs/ui/project-model-assignments.md`.
+- Version bump to 4.2.8.
+
 ## 2026-12-15 — v4.2.7 public-readiness: branding, sanitization, E2E root, release workflow
 
 - Replaced upstream ZCode icon/logo assets and inline SVG marks with an original Open Z Code "OZ" mark across app icons, README, startup/about/wordmark components, Windows/Linux/macOS packaging assets, and Chrome extension icons.

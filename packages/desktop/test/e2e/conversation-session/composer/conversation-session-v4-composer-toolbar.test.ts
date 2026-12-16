@@ -988,6 +988,29 @@ describe("v4 M5 门禁：composer 工具条与 slash 候选面板", () => {
     await waitForNoComposerPickerOpen("模型设置返回后菜单关闭");
   });
 
+  it("composer 模型菜单默认操作只在 Provider 子菜单按普通按钮渲染", async () => {
+    await ensureCompletedTask();
+    await openComposerPicker("model");
+    await waitForOnlyComposerPickerOpen("model", "打开 composer 模型菜单");
+    const modelPanel = await $('[data-testid="composer-model-panel"]');
+    await modelPanel.waitForDisplayed();
+    expect(
+      await browser.execute(() =>
+        Array.from(document.querySelectorAll('[role="alert"]')).some((node) =>
+          node.textContent?.includes("must be used within"),
+        ),
+      ),
+    ).toBe(false);
+    // 回归：composer 菜单是 Popover；Radix DropdownMenuItem 缺少 Menu 上下文会抛错，
+    // 默认模型操作必须只出现在 Provider 子菜单的普通按钮中。
+    expect(await modelPanel.$("[data-model-footer-action]").isExisting()).toBe(false);
+    await $('[data-testid="composer-provider-trigger"]').click();
+    const providerPanel = await $('[data-testid="composer-provider-panel"]');
+    await providerPanel.waitForDisplayed();
+    await providerPanel.$('[data-model-footer-action="set-project-default"]').waitForDisplayed();
+    await closeComposerPicker();
+  });
+
   it("completed task 的 picker 不跨 scope 自动弹到新 draft", async () => {
     await selectV4TaskById(await ensureCompletedTask());
     await openComposerPicker("model");

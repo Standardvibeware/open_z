@@ -613,9 +613,13 @@ export const ModelConfigSelect = memo(function ModelConfigSelectComponent({
     [onConnectionValueChange],
   );
 
-  const renderedFooterActions = useMemo<ModelSelectFooterAction[]>(() => {
+  // Bug 修复：composer 菜单由 Popover 承载，底部若复用 DropdownMenuItem/DropdownMenuSeparator
+  // 会因缺少 Radix Menu 上下文抛出 "`MenuItem` must be used within `Menu`"。
+  // composer 的默认模型操作已由 providerFooter 的普通 Button 呈现，这里只服务 DropdownMenu 路径。
+  const renderedFooterActions = useMemo<readonly ModelSelectFooterAction[]>(() => {
+    if (composerOptions) return EMPTY_MODEL_SELECT_FOOTER_ACTIONS;
     const actions = [...footerActions];
-    if (!composerOptions && showManageModelsAction && manageModelsLabel) {
+    if (showManageModelsAction && manageModelsLabel) {
       actions.push({
         key: "manage-models",
         label: manageModelsLabel,
@@ -822,7 +826,13 @@ export const ModelConfigSelect = memo(function ModelConfigSelectComponent({
           {leadingItems !== undefined && leadingItems.length > 0 ? (
             <>
               {renderModelItems(leadingItems)}
-              {hasSelectableModel ? <DropdownMenuSeparator /> : null}
+              {hasSelectableModel ? (
+                composerOptions ? (
+                  <div role="separator" className="-mx-1 my-1 h-px shrink-0 bg-border/50" />
+                ) : (
+                  <DropdownMenuSeparator />
+                )
+              ) : null}
             </>
           ) : null}
           {composerOptions ? (
