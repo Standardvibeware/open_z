@@ -82,7 +82,7 @@ describe("dev Electron app bundle", () => {
       `${outputRoot}/41.0.3-arm64/Open Z Code Dev.app/Contents/MacOS/Electron`,
     );
     const plist = await readFile(join(result.appPath, "Contents", "Info.plist"), "utf8");
-    expect(plist).toContain("dev.zcode.app.development");
+    expect(plist).toContain("io.github.standardvibeware.openzcode.development");
     expect(plist).toContain("<string>zcode</string>");
   });
 

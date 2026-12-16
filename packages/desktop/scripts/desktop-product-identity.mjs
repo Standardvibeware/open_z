@@ -8,7 +8,7 @@ export const ZCODE_PREVIEW_IDENTITY_ENV = "ZCODE_PREVIEW_IDENTITY";
 
 const PRODUCTION_IDENTITY = Object.freeze({
   flavor: "production",
-  appId: "dev.zcode.app",
+  appId: "io.github.standardvibeware.openzcode",
   productName: "Open Z Code",
   linuxExecutableName: "zcode",
   linuxPackageName: "zcode",
@@ -17,7 +17,7 @@ const PRODUCTION_IDENTITY = Object.freeze({
 
 const PREVIEW_IDENTITY = Object.freeze({
   flavor: "preview",
-  appId: "dev.zcode.app.preview",
+  appId: "io.github.standardvibeware.openzcode.preview",
   productName: "Open Z Code Preview",
   linuxExecutableName: "zcode-preview",
   linuxPackageName: "zcode-preview",
@@ -85,7 +85,7 @@ export function resolveDesktopArtifactSuffix(env = process.env) {
  */
 export function resolveWindowsAppUserModelIdForFlavor(flavor, runtime = { isPackaged: true }) {
   if (runtime.isPackaged === false) {
-    return "cn.aminer.zcode";
+    return "io.github.standardvibeware.openzcode.development";
   }
   return desktopProductIdentities[flavor === "preview" ? "preview" : "production"].appId;
 }

@@ -1,10 +1,19 @@
+# Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-15; see FORK.md.
 name: Release desktop builds
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and upload (for example v4.2.7-open_z)"
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+env:
+  RELEASE_TAG: ${{ inputs.tag }}
 
 jobs:
   build:
@@ -31,15 +40,26 @@ jobs:
             os: win
             arch: arm64
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: v4.2.6-open_z
+      - name: Validate release tag
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-open_z$ ]]; then
+            echo "Invalid release tag: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24.14.0
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           version: 10.33.2
 
@@ -78,12 +98,14 @@ jobs:
             exit 1
           fi
           for file in "${files[@]}"; do
+            asset_name="${file// /.}"
             if command -v sha256sum >/dev/null 2>&1; then
-              sha256sum "$file" > "$file.sha256"
+              digest="$(sha256sum "$file" | awk '{print $1}')"
             else
-              shasum -a 256 "$file" > "$file.sha256"
+              digest="$(shasum -a 256 "$file" | awk '{print $1}')"
             fi
-            gh release upload v4.2.6-open_z "$file" "$file.sha256" --clobber
+            printf '%s  %s\n' "$digest" "$asset_name" > "$file.sha256"
+            gh release upload "$RELEASE_TAG" "$file" "$file.sha256" --clobber
           done
 
   checksums:
@@ -97,8 +119,8 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release-sums
           cd /tmp/release-sums
-          gh release download v4.2.6-open_z --repo "$GITHUB_REPOSITORY" --pattern '*.sha256' --clobber
-          gh release download v4.2.6-open_z --repo "$GITHUB_REPOSITORY" --pattern 'SHA256SUMS' --clobber || true
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.sha256' --clobber
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern 'SHA256SUMS' --clobber || true
           if [ ! -f SHA256SUMS ]; then
             : > SHA256SUMS
           fi
@@ -110,4 +132,4 @@ jobs:
           fi
           cat SHA256SUMS "${sums[@]}" | sort -u -k2 > SHA256SUMS.merged
           mv SHA256SUMS.merged SHA256SUMS
-          gh release upload v4.2.6-open_z SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$RELEASE_TAG" SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber

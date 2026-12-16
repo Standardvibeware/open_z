@@ -1,7 +1,7 @@
 # open_z
 
 <p align="center">
-  <img src="public/logo/icons/1024x1024.png" alt="ZCode" width="128" height="128" />
+  <img src="public/logo/icons/1024x1024.png" alt="Open Z Code" width="128" height="128" />
 </p>
 <p align="center">
   <a href="https://github.com/zai-org/ZCode">ZCode</a> 的独立分支，面向桌面与终端。

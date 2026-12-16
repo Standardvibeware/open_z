@@ -1,5 +1,15 @@
 # open_z CHANGELOG
 
+## 2026-12-15 — v4.2.7 public-readiness: branding, sanitization, E2E root, release workflow
+
+- Replaced upstream ZCode icon/logo assets and inline SVG marks with an original Open Z Code "OZ" mark across app icons, README, startup/about/wordmark components, Windows/Linux/macOS packaging assets, and Chrome extension icons.
+- Changed bundle identifiers from upstream `dev.zcode.app` / `cn.aminer.zcode` to `io.github.standardvibeware.openzcode` (+ `.preview`, `.development`, `.finder-open-workflow`).
+- Sanitized private-repo/operator wording across READMEs, FORK, About-tab translations, autoUpdater error text, docs and CHANGELOG; added non-affiliation/trademark disclaimers. Untracked internal continuity/planning notes and removed references to them.
+- Migrated E2E tests/fixtures from home `~/.zcode` to `~/.open-z-code` while preserving workspace `<workspace>/.zcode` project config paths (~250 files); updated path helpers, wdio config, remote fixture paths, and path-sensitive unit tests.
+- Parameterized `.github/workflows/release-desktop.yml` with a required `tag` input, pinned actions to commit SHAs, normalized per-asset checksum filenames to GitHub asset names, and used the input tag for uploads/downloads in both build and checksums jobs.
+- TruffleHog 3.100.1 full git-history scan: 0 verified secrets; 70 unverified hits were test/example patterns and third-party inventory false positives.
+- Purged old releases/tags (`v4.2.0`–`v4.2.5`), keeping only `v4.2.6` (now superseded by v4.2.7). Version bump to 4.2.7 across `package.json` and `package-lock.json`.
+
 ## 2026-12-15 — v4.2.6 Apache-2.0 packaging and modification-notice compliance
 
 - Desktop packages now stage `LICENSE` and `NOTICE.md` alongside `THIRD-PARTY-NOTICES.md` and Electron/Chromium notices (Apache-2.0 §§4(a)/(d)).
