@@ -2,6 +2,7 @@
 
 ## 2026-12-16 — v4.2.10 worktree tasks on Git < 2.36
 
+- Published `v4.2.10-open_z` (release id `486859728`, tag/commit `3afbcc7c`): Linux AppImage `Open.Z.Code-4.2.10-linux-x86_64.AppImage` (`244,796,425` bytes, sha256 `1ee1b55173c41f140cef971e47d4fd050ea574e2d3641ff23d3d2b73f80422d1`) + `.sha256` uploaded; release workflow run `50129926373` dispatched for macOS/Windows assets and combined `SHA256SUMS`.
 - Fixed managed worktree detection on Git versions that reject `git worktree list --porcelain -z` (`unknown switch 'z'`, e.g. Git 2.34 on lan-124): `readWorktreeListPorcelain` now falls back to line-delimited `git worktree list --porcelain` output. Previously every managed worktree resolved as missing, so new worktree tasks showed the read-only “workspace directory does not exist…” notice and the worktree inventory was empty. Updated `docs/git/worktree.md` §6.5 and added a unit test simulating the unsupported `-z` flag.
 - Reduced the fork's notification-only GitHub update poll from 15 minutes to hourly (`FORK_UPDATE_POLL_INTERVAL_MS = 60 * 60 * 1000`); the startup check and manual Help → Check for updates remain unchanged. Updated `FORK.md` and `autoUpdater.ts`.
 - Version bump to 4.2.10.
