@@ -3811,6 +3811,7 @@ const idID: Record<string, string> = {
   "taskList.unpin": "Lepas sematan tugas",
   "taskList.rename": "Ubah nama tugas",
   "taskList.archive": "Arsipkan tugas",
+  "taskList.editProjectRules": "Edit aturan proyek (AGENTS.md)",
   "taskList.archiveFailed": "Gagal mengarsipkan tugas",
   "taskList.archiveBlockedWhileRunning": "Hentikan tugas sebelum mengarsipkannya",
   "taskList.unarchive": "Keluarkan tugas dari arsip",

@@ -3847,6 +3847,7 @@ const ptBR: Record<string, string> = {
   "taskList.unpin": "Desafixar tarefa",
   "taskList.rename": "Renomear tarefa",
   "taskList.archive": "Arquivar tarefa",
+  "taskList.editProjectRules": "Editar regras do projeto (AGENTS.md)",
   "taskList.archiveFailed": "Não foi possível arquivar a tarefa",
   "taskList.archiveBlockedWhileRunning": "Interrompa a tarefa antes de arquivá-la",
   "taskList.unarchive": "Desarquivar tarefa",

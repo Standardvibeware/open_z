@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import { SidebarNativeTooltip } from "@/ControlHintTooltip.js";
 import type { ProjectTask as ZCodeTaskMeta } from "@/project-sidebar/contract.js";
 
@@ -21,6 +22,7 @@ export function GroupedTaskContextMenuContent({
   taskSessionFile,
   taskNativeSessionLogFile,
   providerConfigFile,
+  projectRulesFile,
   onMoveTaskToGroup,
   onMoveTaskToTop,
   onStartRenameTask,
@@ -29,6 +31,7 @@ export function GroupedTaskContextMenuContent({
   onOpenTaskPathInFileManager,
   onCopyText,
   onOpenProviderConfig,
+  onOpenProjectRules,
   onOpenTaskFeedback,
   disabledReason,
   archiveDisabledReason,
@@ -43,6 +46,7 @@ export function GroupedTaskContextMenuContent({
   taskSessionFile: { loading: boolean; path: string | null };
   taskNativeSessionLogFile: { loading: boolean; path: string | null };
   providerConfigFile: { loading: boolean; path: string | null };
+  projectRulesFile: { loading: boolean; path: string | null };
   onMoveTaskToGroup: (task: ZCodeTaskMeta, groupId: string | null) => void;
   onMoveTaskToTop: (task: ZCodeTaskMeta) => void;
   onStartRenameTask: (task: ZCodeTaskMeta) => void;
@@ -51,6 +55,7 @@ export function GroupedTaskContextMenuContent({
   onOpenTaskPathInFileManager: () => void;
   onCopyText: (label: string, text: string | null) => void;
   onOpenProviderConfig: () => void;
+  onOpenProjectRules: () => void;
   onOpenTaskFeedback: () => void;
   disabledReason?: string;
   /** 归档专属的禁用原因（运行中任务）；其余操作不受影响。 */
@@ -210,6 +215,13 @@ export function GroupedTaskContextMenuContent({
         <span className="truncate">
           {intl.formatMessage({ id: "appHeader.goToProviderConfig" })}
         </span>
+      </ContextMenuItem>
+      <ContextMenuItem
+        data-testid="task-open-project-rules"
+        disabled={projectRulesFile.loading || !projectRulesFile.path}
+        onSelect={onOpenProjectRules}
+      >
+        <span className="truncate">{intl.formatMessage({ id: "taskList.editProjectRules" })}</span>
       </ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={onOpenTaskFeedback}>

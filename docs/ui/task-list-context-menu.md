@@ -12,6 +12,7 @@
 - Copy path
 - Copy log path
 - Go to config
+- Edit project rules (AGENTS.md)
 
 ## 交互说明
 
@@ -32,3 +33,4 @@
 - `Copy path` 指向 task 的持久化快照文件路径
 - `Copy log path` 指向 task 对应的原生日志路径；ZCode Agent 使用按日期滚动的结构化 JSONL 日志
 - `Go to config` 会复用当前持久化的编辑器偏好；如果无法直接用编辑器打开，则回退到文件管理器
+- `Edit project rules (AGENTS.md)` 打开任务所属 workspace 的项目规则文件，按顺序探测 `AGENTS.md`、`.zcode/AGENTS.md`、`.agents/AGENTS.md`，命中第一个存在的文件；都不存在时目标为 workspace 根目录的 `AGENTS.md`，由编辑器创建。打开方式复用当前持久化的编辑器偏好并遵守远程 workspace 的编辑器过滤（SSH 仅 VS Code 系列，WSL 仅 VS Code 系列与资源管理器）；没有可用编辑器或打开失败时回退到文件管理器打开 workspace 目录。探测走 workspace 作用域文件服务，菜单未打开时不发 RPC；远程 workspace 断连等待期该入口禁用

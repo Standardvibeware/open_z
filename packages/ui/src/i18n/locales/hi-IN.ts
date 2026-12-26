@@ -3694,6 +3694,7 @@ const hiIN: Record<string, string> = {
   "taskList.unpin": "टास्क अनपिन करें",
   "taskList.rename": "टास्क का नाम बदलें",
   "taskList.archive": "टास्क आर्काइव करें",
+  "taskList.editProjectRules": "प्रोजेक्ट नियम संपादित करें (AGENTS.md)",
   "taskList.archiveFailed": "टास्क आर्काइव नहीं हो सका",
   "taskList.archiveBlockedWhileRunning": "आर्काइव करने से पहले टास्क रोकें",
   "taskList.unarchive": "टास्क को आर्काइव से निकालें",

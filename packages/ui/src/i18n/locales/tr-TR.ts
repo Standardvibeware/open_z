@@ -3826,6 +3826,7 @@ const trTR: Record<string, string> = {
   "taskList.unpin": "Görevin sabitlemesini kaldır",
   "taskList.rename": "Görevi yeniden adlandır",
   "taskList.archive": "Görevi arşivle",
+  "taskList.editProjectRules": "Proje kurallarını düzenle (AGENTS.md)",
   "taskList.archiveFailed": "Görev arşivlenemedi",
   "taskList.archiveBlockedWhileRunning": "Arşivlemeden önce görevi durdurun",
   "taskList.unarchive": "Görevi arşivden çıkar",

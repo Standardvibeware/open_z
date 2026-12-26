@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import {
   ContextMenuContent,
   ContextMenuItem,
@@ -15,6 +16,7 @@ export function TaskListItemContextMenu({
   activeSessionId,
   taskNativeSessionLogFile,
   providerConfigFile,
+  projectRulesFile,
   onTogglePinTask,
   onStartRenameTask,
   onArchiveTask,
@@ -27,6 +29,7 @@ export function TaskListItemContextMenu({
   onCopySessionId,
   onViewModelTrajectory,
   onOpenProviderConfig,
+  onOpenProjectRules,
   disableTaskActions = false,
   disabledReason,
   archiveDisabledReason,
@@ -46,6 +49,7 @@ export function TaskListItemContextMenu({
     exists: boolean;
   };
   providerConfigFile: { loading: boolean; path: string | null; exists: boolean };
+  projectRulesFile: { loading: boolean; path: string | null; exists: boolean };
   onTogglePinTask: () => void;
   onStartRenameTask: () => void;
   onArchiveTask: () => void;
@@ -58,6 +62,7 @@ export function TaskListItemContextMenu({
   onCopySessionId?: () => void;
   onViewModelTrajectory?: () => void;
   onOpenProviderConfig: () => void;
+  onOpenProjectRules: () => void;
   disableTaskActions?: boolean;
   disabledReason?: string;
   archiveDisabledReason?: string;
@@ -74,6 +79,7 @@ export function TaskListItemContextMenu({
         activeSessionId={activeSessionId}
         taskNativeSessionLogFile={taskNativeSessionLogFile}
         providerConfigFile={providerConfigFile}
+        projectRulesFile={projectRulesFile}
         Item={ContextMenuItem}
         Separator={ContextMenuSeparator}
         onTogglePinTask={onTogglePinTask}
@@ -88,6 +94,7 @@ export function TaskListItemContextMenu({
         onCopySessionId={onCopySessionId}
         onViewModelTrajectory={onViewModelTrajectory}
         onOpenProviderConfig={onOpenProviderConfig}
+        onOpenProjectRules={onOpenProjectRules}
         disableTaskActions={disableTaskActions}
         disabledReason={disabledReason}
         archiveDisabledReason={archiveDisabledReason}

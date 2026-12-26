@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import { ControlHintTooltip } from "@/ControlHintTooltip.js";
 import { useSessionRuntimeRestart } from "@/app-shell/useWorkspaceSessionReload.js";
 import {
@@ -251,10 +252,12 @@ export function WorkspaceHeaderTitleSection({
     taskSessionFile,
     taskNativeSessionLogFile,
     providerConfigFile,
+    projectRulesFile,
     fileManagerLabel,
     handleCopyText,
     handleOpenTaskPathInFileManager,
     handleOpenProviderConfig,
+    handleOpenProjectRules,
   } = useTaskListItemContextActions({
     workspacePath: workspaceAbsPath,
     remoteSessionId,
@@ -684,6 +687,7 @@ export function WorkspaceHeaderTitleSection({
                 activeSessionId={activeSessionId}
                 taskNativeSessionLogFile={taskNativeSessionLogFile}
                 providerConfigFile={providerConfigFile}
+                projectRulesFile={projectRulesFile}
                 disableTaskTargetActions={disableTaskTargetActions || taskMenuMembershipLoading}
                 disableTaskActions={Boolean(readOnlyReason)}
                 disabledReason={readOnlyReason}
@@ -815,6 +819,9 @@ export function WorkspaceHeaderTitleSection({
                 }
                 onOpenProviderConfig={() => {
                   void handleOpenProviderConfig();
+                }}
+                onOpenProjectRules={() => {
+                  void handleOpenProjectRules();
                 }}
               />
             </DropdownMenuContent>

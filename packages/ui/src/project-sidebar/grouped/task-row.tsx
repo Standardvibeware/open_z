@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import { TID_TASK_ITEM, TID_TASK_ROW_WORKTREE_ICON, testId } from "@zcode/shared/test-ids";
 import type { ProjectTask as ZCodeTaskMeta } from "@/project-sidebar/contract.js";
 import { memo, useContext, useState } from "react";
@@ -248,10 +249,12 @@ function GroupedTaskRowComponent({
     taskSessionFile,
     taskNativeSessionLogFile,
     providerConfigFile,
+    projectRulesFile,
     fileManagerLabel,
     handleCopyText,
     handleOpenTaskPathInFileManager,
     handleOpenProviderConfig,
+    handleOpenProjectRules,
   } = useTaskListItemContextActions({
     workspacePath: task.workspacePath,
     remoteSessionId,
@@ -261,6 +264,7 @@ function GroupedTaskRowComponent({
     intl,
     loadTaskPaths: contextMenuOpen,
     loadProviderConfig: contextMenuOpen,
+    loadProjectRules: contextMenuOpen,
   });
   const handleSelect = () => {
     onSelectTask(task.workspacePath, task.taskId, task.workspaceIdentity);
@@ -515,6 +519,7 @@ function GroupedTaskRowComponent({
           taskSessionFile={taskSessionFile}
           taskNativeSessionLogFile={taskNativeSessionLogFile}
           providerConfigFile={providerConfigFile}
+          projectRulesFile={projectRulesFile}
           onMoveTaskToGroup={onMoveTaskToGroup}
           onMoveTaskToTop={onMoveTaskToTop}
           onStartRenameTask={onStartRenameTask}
@@ -523,6 +528,7 @@ function GroupedTaskRowComponent({
           onOpenTaskPathInFileManager={() => void handleOpenTaskPathInFileManager()}
           onCopyText={(label, text) => void handleCopyText(label, text)}
           onOpenProviderConfig={() => void handleOpenProviderConfig()}
+          onOpenProjectRules={() => void handleOpenProjectRules()}
           onOpenTaskFeedback={() => void handleOpenTaskFeedback()}
           disabledReason={workspaceActionsDisabledReason}
           archiveDisabledReason={archiveDisabledReason}

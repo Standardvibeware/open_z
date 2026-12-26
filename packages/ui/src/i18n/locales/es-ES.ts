@@ -3878,6 +3878,7 @@ const esES: Record<string, string> = {
   "taskList.unpin": "Dejar de fijar tarea",
   "taskList.rename": "Cambiar nombre de la tarea",
   "taskList.archive": "Archivar tarea",
+  "taskList.editProjectRules": "Editar reglas del proyecto (AGENTS.md)",
   "taskList.archiveFailed": "No se pudo archivar la tarea",
   "taskList.archiveBlockedWhileRunning": "Detén la tarea antes de archivarla",
   "taskList.unarchive": "Desarchivar tarea",

@@ -3403,6 +3403,7 @@ const jaJP: Record<string, string> = {
   "taskList.unpin": "タスクのピン留めを外す",
   "taskList.rename": "タスクの名前を変更",
   "taskList.archive": "タスクをアーカイブ",
+  "taskList.editProjectRules": "プロジェクトルールを編集 (AGENTS.md)",
   "taskList.archiveFailed": "タスクをアーカイブできませんでした",
   "taskList.archiveBlockedWhileRunning":
     "タスクの実行中はアーカイブできません。先に停止してください",

@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import { RemoteTaskDeviceLabel } from "@/remote-connection/RemoteTaskDeviceLabel.js";
 /* eslint-disable max-lines -- task item 同时承载默认列表和 timeline 两行布局的共享交互，先保持动作链路集中避免归档/置顶回归。 */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -942,10 +943,12 @@ export function TaskListItemContextMenuContent({
     taskSessionFile,
     taskNativeSessionLogFile,
     providerConfigFile,
+    projectRulesFile,
     fileManagerLabel,
     handleCopyText,
     handleOpenTaskPathInFileManager,
     handleOpenProviderConfig,
+    handleOpenProjectRules,
   } = useTaskListItemContextActions({
     workspacePath,
     remoteSessionId,
@@ -957,6 +960,7 @@ export function TaskListItemContextMenuContent({
     // 因此路径探测和 provider 配置探测可以直接随打开态运行，避免每个 idle row 订阅和计算。
     loadTaskPaths: true,
     loadProviderConfig: true,
+    loadProjectRules: true,
   });
   const taskTitle =
     task.title ||
@@ -1013,6 +1017,7 @@ export function TaskListItemContextMenuContent({
       activeSessionId={task.taskId}
       taskNativeSessionLogFile={taskNativeSessionLogFile}
       providerConfigFile={providerConfigFile}
+      projectRulesFile={projectRulesFile}
       disableTaskActions={workspaceActionsDisabled}
       disabledReason={workspaceActionsDisabledReason}
       archiveDisabledReason={archiveDisabledReason}
@@ -1062,6 +1067,9 @@ export function TaskListItemContextMenuContent({
       }}
       onOpenProviderConfig={() => {
         void handleOpenProviderConfig();
+      }}
+      onOpenProjectRules={() => {
+        void handleOpenProjectRules();
       }}
     />
   );

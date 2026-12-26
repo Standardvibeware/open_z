@@ -3309,6 +3309,7 @@ const koKR: Record<string, string> = {
   "taskList.unpin": "작업 고정 해제",
   "taskList.rename": "작업 이름 바꾸기",
   "taskList.archive": "작업 보관",
+  "taskList.editProjectRules": "프로젝트 규칙 편집 (AGENTS.md)",
   "taskList.archiveFailed": "작업을 보관할 수 없습니다",
   "taskList.archiveBlockedWhileRunning": "작업이 실행 중입니다. 먼저 중지한 후 보관하세요",
   "taskList.unarchive": "작업 보관 해제",

@@ -3377,6 +3377,7 @@ const ruRU: Record<string, string> = {
   "taskList.unpin": "Открепить задачу",
   "taskList.rename": "Переименовать задачу",
   "taskList.archive": "Архивировать задачу",
+  "taskList.editProjectRules": "Редактировать правила проекта (AGENTS.md)",
   "taskList.archiveFailed": "Не удалось архивировать задачу",
   "taskList.archiveBlockedWhileRunning": "Задача выполняется. Остановите её перед архивированием",
   "taskList.unarchive": "Разархивировать задачу",

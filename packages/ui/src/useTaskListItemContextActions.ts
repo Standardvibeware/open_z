@@ -1,12 +1,16 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 import type { ZCodeProvider } from "@zcode/shared";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePlatform } from "@/hooks/usePlatform.js";
 import { useTaskNativeSessionLogFile } from "@/hooks/useTaskNativeSessionLogFile.js";
 import { useTaskSessionFilePath } from "@/hooks/useTaskSessionFilePath.js";
 import { useWorkspaceProviderConfigFile } from "@/hooks/useWorkspaceProviderConfigFile.js";
 import { useWorkspaceOpenInEditorTarget } from "@/hooks/useWorkspaceOpenInEditorTarget.js";
+import { useWorkspaceServicesResolution } from "@/hooks/useWorkspaceServices.js";
 import { readLastSelectedEditorId } from "@/lib/editorPreference.js";
 import { sortInstalledEditorsForOpenWith } from "@/lib/openWithEditors.js";
+import { joinFilePath } from "@/lib/path.js";
+import { resolveWorkspaceEditorSelection } from "@/lib/workspaceEditorSelection.js";
 import { logger } from "@/logger.js";
 
 interface TaskPathState {
@@ -19,10 +23,12 @@ interface TaskListItemContextActionsResult {
   taskSessionFile: TaskPathState;
   taskNativeSessionLogFile: TaskPathState;
   providerConfigFile: TaskPathState;
+  projectRulesFile: TaskPathState;
   fileManagerLabel: string;
   handleCopyText: (label: string, value: string | null) => Promise<void>;
   handleOpenTaskPathInFileManager: () => Promise<void>;
   handleOpenProviderConfig: () => Promise<void>;
+  handleOpenProjectRules: () => Promise<void>;
 }
 
 export function resolveProviderConfigOpenTargetPath(
@@ -58,6 +64,116 @@ export function resolveProviderConfigOpenTargetPath(
   return parentPath || path;
 }
 
+/**
+ * 项目规则文件候选：按 ZCode 实际读取/约定的优先级排列。
+ * 根目录 AGENTS.md 是 CLI 注入 workspace 指令的文件；隐藏候选与 `/init` 命令的检查顺序一致。
+ */
+const PROJECT_RULES_FILE_CANDIDATES = [
+  "AGENTS.md",
+  ".zcode/AGENTS.md",
+  ".agents/AGENTS.md",
+] as const;
+
+function getWorkspaceProjectRulesCandidates(workspacePath: string): string[] {
+  return PROJECT_RULES_FILE_CANDIDATES.map((relativePath) =>
+    joinFilePath(workspacePath, relativePath),
+  );
+}
+
+function resolveWorkspaceProjectRulesFile(
+  workspacePath: string,
+  existingStates: ReadonlyArray<{ path: string; exists: boolean }>,
+): { path: string; exists: boolean } {
+  const candidates = getWorkspaceProjectRulesCandidates(workspacePath);
+  const existing = existingStates.find((entry) => entry.exists);
+  if (existing) {
+    return { path: existing.path, exists: true };
+  }
+
+  return { path: candidates[0] ?? joinFilePath(workspacePath, "AGENTS.md"), exists: false };
+}
+
+function useWorkspaceProjectRulesFile(
+  workspacePath: string,
+  preferredRemoteSessionId?: string | null,
+  workspaceIdentity?: string,
+  options?: { enabled?: boolean },
+): TaskPathState {
+  const enabled = options?.enabled ?? true;
+  const { services, rpcReady } = useWorkspaceServicesResolution(
+    workspacePath,
+    preferredRemoteSessionId,
+    workspaceIdentity,
+  );
+  const [state, setState] = useState<TaskPathState>({
+    path: null,
+    exists: false,
+    loading: false,
+  });
+  const requestVersionRef = useRef(0);
+
+  useEffect(() => {
+    let disposed = false;
+
+    if (!enabled || !workspacePath) {
+      requestVersionRef.current += 1;
+      setState({ path: null, exists: false, loading: false });
+      return () => {
+        disposed = true;
+      };
+    }
+
+    if (!rpcReady) {
+      requestVersionRef.current += 1;
+      // 远程 workspace 尚未完成绑定时保持加载态，避免把远端路径交给本机文件服务或编辑器。
+      setState({ path: null, exists: false, loading: true });
+      return () => {
+        disposed = true;
+      };
+    }
+
+    const requestVersion = requestVersionRef.current + 1;
+    requestVersionRef.current = requestVersion;
+    setState({ path: null, exists: false, loading: true });
+
+    const candidates = getWorkspaceProjectRulesCandidates(workspacePath);
+    void services.fileService
+      .checkFilesExist({ paths: candidates })
+      .then((results) => {
+        if (disposed || requestVersionRef.current !== requestVersion) {
+          return;
+        }
+
+        const resolved = resolveWorkspaceProjectRulesFile(workspacePath, results);
+        setState({
+          path: resolved.path,
+          exists: resolved.exists,
+          loading: false,
+        });
+      })
+      .catch((error: unknown) => {
+        if (disposed || requestVersionRef.current !== requestVersion) {
+          return;
+        }
+
+        logger.warn("[useWorkspaceProjectRulesFile] 读取项目规则文件路径失败", {
+          workspacePath,
+          workspaceIdentity,
+          preferredRemoteSessionId,
+          candidates,
+          error: error instanceof Error ? error.message : String(error),
+        });
+        setState({ path: null, exists: false, loading: false });
+      });
+
+    return () => {
+      disposed = true;
+    };
+  }, [enabled, preferredRemoteSessionId, rpcReady, services, workspaceIdentity, workspacePath]);
+
+  return state;
+}
+
 export function useTaskListItemContextActions({
   workspacePath,
   remoteSessionId,
@@ -67,6 +183,7 @@ export function useTaskListItemContextActions({
   intl,
   loadTaskPaths = true,
   loadProviderConfig = true,
+  loadProjectRules = true,
 }: {
   workspacePath: string;
   remoteSessionId?: string;
@@ -81,6 +198,7 @@ export function useTaskListItemContextActions({
   };
   loadTaskPaths?: boolean;
   loadProviderConfig?: boolean;
+  loadProjectRules?: boolean;
 }): TaskListItemContextActionsResult {
   const platform = usePlatform();
   const workspaceOpenTarget = useWorkspaceOpenInEditorTarget({
@@ -114,6 +232,15 @@ export function useTaskListItemContextActions({
       // Bugfix: 任务列表里每个 item 都会挂载右键菜单动作；如果挂载时就读取 provider 配置路径，
       // 远程 workspace 会按任务数量放大 base RPC 和日志。这里改成菜单真正打开时才加载。
       enabled: loadProviderConfig,
+    },
+  );
+  const projectRulesFile = useWorkspaceProjectRulesFile(
+    workspacePath,
+    remoteSessionId,
+    workspaceIdentity,
+    {
+      // 项目规则探测同样只在右键菜单打开时触发，避免列表挂载时按行放大 RPC。
+      enabled: loadProjectRules,
     },
   );
 
@@ -261,14 +388,71 @@ export function useTaskListItemContextActions({
     taskProvider,
   ]);
 
+  const handleOpenProjectRules = useCallback(async () => {
+    const rulesPath = projectRulesFile.path;
+    if (!rulesPath) {
+      return;
+    }
+
+    const remoteTarget = workspaceOpenTarget.remoteTarget;
+    try {
+      const preferredEditorId = readLastSelectedEditorId();
+      const editors = await platform.getInstalledEditors();
+      // 远程 workspace 只允许能消费远端路径的编辑器；本机沿用持久化偏好和默认排序。
+      const selection = resolveWorkspaceEditorSelection({
+        installedEditors: editors,
+        selectedEditorId: preferredEditorId,
+        remoteTarget,
+      });
+      const preferredEditor = selection.selectedEditor;
+      if (
+        preferredEditor &&
+        preferredEditor.id !== "finder" &&
+        preferredEditor.id !== "explorer"
+      ) {
+        const result = await platform.openInEditor(preferredEditor.id, rulesPath, {
+          pathKind: "file",
+          ...(remoteTarget ? { remoteTarget } : {}),
+          ...(workspaceIdentity ? { workspaceIdentity } : {}),
+        });
+        if (result.success) {
+          return;
+        }
+      }
+
+      // 没有可用编辑器或打开失败时回退到文件管理器打开 workspace 目录；
+      // 规则文件缺失时也能看到项目目录并用其它方式创建 AGENTS.md。
+      await handleOpenTaskPathInFileManager();
+    } catch (error) {
+      logger.warn("[TaskListItem] 打开项目规则失败", {
+        taskId,
+        workspacePath,
+        path: rulesPath,
+        exists: projectRulesFile.exists,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }, [
+    handleOpenTaskPathInFileManager,
+    platform,
+    projectRulesFile.exists,
+    projectRulesFile.path,
+    taskId,
+    workspaceIdentity,
+    workspaceOpenTarget.remoteTarget,
+    workspacePath,
+  ]);
+
   return {
     taskSessionFile,
     taskNativeSessionLogFile,
     providerConfigFile,
+    projectRulesFile,
     fileManagerLabel: getFileManagerLabel(intl),
     handleCopyText,
     handleOpenTaskPathInFileManager,
     handleOpenProviderConfig,
+    handleOpenProjectRules,
   };
 }
 

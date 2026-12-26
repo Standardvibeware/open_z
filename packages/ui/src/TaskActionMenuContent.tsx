@@ -1,3 +1,4 @@
+// Modified by the Open Z Code fork (open_z) from upstream ZCode on 2026-12-16; see FORK.md.
 interface TaskActionMenuItemProps {
   children: React.ReactNode;
   "data-testid"?: string;
@@ -19,6 +20,7 @@ export function TaskActionMenuContent({
   activeSessionId,
   taskNativeSessionLogFile,
   providerConfigFile,
+  projectRulesFile,
   disableTaskActions = false,
   disableTaskTargetActions = false,
   disablePinTaskAction = false,
@@ -41,6 +43,7 @@ export function TaskActionMenuContent({
   onCopySessionId,
   onViewModelTrajectory,
   onOpenProviderConfig,
+  onOpenProjectRules,
 }: {
   intl: {
     formatMessage: (desc: { id: string }, values?: Record<string, string>) => string;
@@ -56,6 +59,7 @@ export function TaskActionMenuContent({
     exists: boolean;
   };
   providerConfigFile: { loading: boolean; path: string | null; exists: boolean };
+  projectRulesFile: { loading: boolean; path: string | null; exists: boolean };
   disableTaskActions?: boolean;
   disableTaskTargetActions?: boolean;
   disablePinTaskAction?: boolean;
@@ -80,6 +84,7 @@ export function TaskActionMenuContent({
   onCopySessionId?: () => void;
   onViewModelTrajectory?: () => void;
   onOpenProviderConfig: () => void;
+  onOpenProjectRules: () => void;
 }) {
   const taskTargetActionsDisabled = disableTaskActions || disableTaskTargetActions;
 
@@ -204,6 +209,23 @@ export function TaskActionMenuContent({
         >
           <span className="truncate">
             {intl.formatMessage({ id: "appHeader.goToProviderConfig" })}
+          </span>
+        </Item>
+      ) : null}
+      {!hideMobileUnsupportedActions ? (
+        /* 项目规则文件与 provider 配置同属“交给外部编辑器打开本地/远端文件”，手机远控无法消费。 */
+        <Item
+          data-testid="task-open-project-rules"
+          disabled={disableTaskActions || projectRulesFile.loading || !projectRulesFile.path}
+          title={disableTaskActions ? disabledReason : undefined}
+          onSelect={() => {
+            if (!disableTaskActions) {
+              onOpenProjectRules();
+            }
+          }}
+        >
+          <span className="truncate">
+            {intl.formatMessage({ id: "taskList.editProjectRules" })}
           </span>
         </Item>
       ) : null}
