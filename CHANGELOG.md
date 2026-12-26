@@ -9,6 +9,7 @@
 - Updated specs (`docs/desktop/database-migration-startup-gate-plan.md`, `docs/dynamic-workflow/transcript-and-notifications.md`, `docs/hooks-runtime-contract.md`, `apps/zcode-cli/packages/dynamic-workflow/docs/execution-engine.md`) and added the architecture exception `fork-upstream-feedback-fixes-2026-12-25`.
 - Includes the pending local **Edit project rules (AGENTS.md)** task-context-menu update recorded above. Verified: root `pnpm typecheck`, `pnpm lint` (555 warnings / 0 errors), `pnpm architecture:check --changed`, `pnpm docs:stale-phrases:check`, full engineering suite (176 passed / 3 skipped, 1106 passed / 26 skipped), and targeted CLI adapters/core/bootstrap tests. The pre-existing `dynamic-workflow-run-service` memory-journal sequence test (`被打断的 run` expects `sequence: 4`, memory journal is 0-based → 3) still fails on both baseline and this change.
 - Version bump to 4.2.11.
+- Published `v4.2.11-open_z` (release id `498053668`, tag/commit `08557dd8`): Linux AppImage `Open.Z.Code-4.2.11-linux-x86_64.AppImage` (`244,795,877` bytes, sha256 `69b1eea62f9be45f05f77f6f5c6abc464926a63d85d43366eb3aced01facfb65`) + `.sha256` uploaded; macOS arm64/x64 and Windows x64/arm64 dmg/zip/exe assets built by workflow run `51899291602` (all build jobs and checksums job success); combined `SHA256SUMS` uploaded (sha256 `bf51e960ee6752285b8b9b0c75f64c640e9221a9f1befd39bac91dfbf767c035`).
 
 ## 2026-12-16 — task context menu: edit project rules
 
