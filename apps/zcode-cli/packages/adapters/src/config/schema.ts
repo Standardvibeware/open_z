@@ -279,6 +279,7 @@ export const hooksSchema = z
     enabled: z.boolean().optional(),
     timeoutMs: positiveNumberSchema.optional(),
     maxOutputBytes: positiveNumberSchema.optional(),
+    onError: z.enum(["allow", "deny"]).optional(),
     events: z
       .object({
         SessionStart: z.array(hookMatcherSchema).optional(),

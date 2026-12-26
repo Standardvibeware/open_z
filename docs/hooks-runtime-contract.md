@@ -196,8 +196,13 @@ Hook 自身失败时的处置（单条 Hook 的 `onError` 字段，`process` 与
   `errorMessage` 保留原始失败。已信任的工作区 Hook 在派发前复核时发现入口脚本不可用（脚本被删、不可读、
   内容变化、复核超时）也算失败。用户中断不算失败；未受信任或被撤销而没有运行的工作区 Hook、
   会话开始时入口脚本已不可用的工作区 Hook、`async: true` 的 Hook 与其他事件不受影响。
+- 全局默认：配置根 `hooks` 上的可选 `onError`（`allow` / `deny`）作为同文件内未单独声明
+  `onError` 的 Hook 的缺省处置；单条 Hook 的 `onError` 优先。根级 `onError: "deny"` 即
+  全局 fail-closed 选项；工作区根级默认会折算进每条声明摘要，修改它同样需要重新信任。
 - 工作区 Hook 的 `onError: "deny"` 进声明摘要：加上或去掉它都要重新信任；不写或写 `allow`
   的声明摘要不变。
+- 子代理会话（`subagent_child`）继承父会话的 `hooks` 配置与工作区 Hook 快照/准入结果；子代理的
+  工具调用同样经过 `PreToolUse` / `PostToolUse` 等配置级 Hook。
 
 放行也留痕：用户、项目、插件配置的 `PreToolUse` Hook 每放行一次工具调用，记一条 info 日志
 `hook.run.allowed`（含 source、sourceKind、toolName、toolCallId、耗时）。内置 Hook 不记。
@@ -216,7 +221,7 @@ Hook 自身失败时的处置（单条 Hook 的 `onError` 字段，`process` 与
 
 兼容字段：
 
-- 顶层 `decision:"approve"|"block"`。
+- 顶层 `decision:"approve"|"allow"|"block"`；`allow` 是 `approve` 的兼容别名。
 - 顶层 `continue:false` 在 `UserPromptSubmit`、`PreToolUse`、`PermissionRequest` 中阻断。
 - Stop 使用 `decision:"block"`；为兼容已发布的 ZCode 配置，`continue:true` 且带
   `additionalContext` 也可继续一轮。

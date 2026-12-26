@@ -18,6 +18,7 @@ import { ModelErrorCode, ModelFailureReason } from "@zcode/contracts";
 import type { ClassifiedModelFailure } from "./failure-classifier.js";
 import { isRetryableFailure } from "./failure-classifier.js";
 import type { ModelRetryBudget } from "@zcode/contracts";
+import { getApiCallErrorData, getApiCallResponseBody } from "./failure-inspection.js";
 import { isUnboundedRetryBudget } from "./retry-budget.js";
 
 /** `ProviderStop` 的判定键：通知文案表按它选句子（不是按 reason）。 */
@@ -258,7 +259,15 @@ export function inspectWorkflowModelFailure(
   if (providerId !== undefined) inspection.providerId = providerId;
   const modelId = stringValue(context.modelId);
   if (modelId !== undefined) inspection.modelId = modelId;
-  if (message.length > 0) inspection.rawMessage = message;
+  // 修复原因：通用 400/422 分类只保留 “Provider rejected the model request.”，provider 的
+  // 原始错误正文（message/code/request_id）在 adapter 归一化时丢失，停止记录与日志都看不到
+  // 真实原因。通用文案时改用从响应体/错误链提取的原始诊断，已有具体 message 保持原样。
+  const responseDetail = readProviderResponseDetail(error);
+  const rawMessage =
+    message.length > 0 && !isGenericModelFailureMessage(message)
+      ? message
+      : (responseDetail ?? message);
+  if (rawMessage.length > 0) inspection.rawMessage = rawMessage.slice(0, 2000);
   if (policy.decision === "stop" && policy.kind === "quota") {
     // Retry-After 是 provider 给的相对时长，最准；没有、或算出的时刻落在合理窗口外时，退到原文里的
     // 绝对时刻。重置时刻是自动续跑的唯一依据（bootstrap 的 dynamic-workflow-quota-resume.ts），两者
@@ -274,6 +283,126 @@ export function inspectWorkflowModelFailure(
     if (resetAt !== undefined) inspection.resetAt = resetAt;
   }
   return inspection;
+}
+
+const GENERIC_PROVIDER_FAILURE_MESSAGES: ReadonlySet<string> = new Set([
+  "Provider rejected the model request.",
+  "Provider returned a server error.",
+  "Provider authentication failed.",
+  "Provider rate limited the model request.",
+  "Provider is overloaded.",
+  "Provider returned a business error.",
+  "Model request failed.",
+  "Model request timed out.",
+]);
+
+function isGenericModelFailureMessage(message: string): boolean {
+  return GENERIC_PROVIDER_FAILURE_MESSAGES.has(message.trim());
+}
+
+interface ProviderResponseDetail {
+  message?: string;
+  code?: string;
+  requestId?: string;
+}
+
+/** 从 adapter 错误链、APICallError 响应体与 provider 业务错误中提取可诊断的原始字段。 */
+export function readProviderResponseDetail(error: unknown): string | undefined {
+  const seen = new WeakSet<object>();
+  const queue: unknown[] = [error];
+  const details: ProviderResponseDetail[] = [];
+  while (queue.length > 0 && details.length < 16) {
+    const current = queue.shift();
+    if (typeof current === "string") {
+      const parsed = parseJsonRecord(current);
+      if (parsed) queue.push(parsed);
+      continue;
+    }
+    if (!current || typeof current !== "object") continue;
+    if (seen.has(current)) continue;
+    seen.add(current);
+    const record = current as Record<string, unknown>;
+    if (isErrorLike(record)) {
+      // Error 自身的 message 多半是通用包装；只取 provider 专有字段，正文去响应体里找。
+      const providerMessage = firstString(record, ["providerMessage"]);
+      const providerCode = firstString(record, ["providerCode"]);
+      const providerRequestId = firstString(record, ["providerRequestId"]);
+      if (providerMessage || providerCode || providerRequestId) {
+        details.push({
+          ...(providerMessage === undefined ? {} : { message: providerMessage }),
+          ...(providerCode === undefined ? {} : { code: providerCode }),
+          ...(providerRequestId === undefined ? {} : { requestId: providerRequestId }),
+        });
+      }
+    } else {
+      const detail: ProviderResponseDetail = {
+        message: firstString(record, [
+          "message",
+          "msg",
+          "error_message",
+          "errorMessage",
+          "error_description",
+        ]),
+        code: firstString(record, ["code", "error_code", "errorCode", "type"]),
+        requestId: firstString(record, ["request_id", "requestId", "id"]),
+      };
+      if (detail.message || detail.code || detail.requestId) details.push(detail);
+    }
+    const body = getApiCallResponseBody(current);
+    if (body !== undefined && body !== current) queue.push(body);
+    const data = getApiCallErrorData(current);
+    if (data !== undefined && data !== current) queue.push(data);
+    if (typeof record.responseBody === "string" && record.responseBody.trim().startsWith("{")) {
+      queue.push(record.responseBody);
+    } else if (record.responseBody && typeof record.responseBody === "object") {
+      queue.push(record.responseBody);
+    }
+    if (record.error && typeof record.error === "object") queue.push(record.error);
+    if (record.responseBodySummary && typeof record.responseBodySummary === "object") {
+      queue.push(record.responseBodySummary);
+    }
+    if (record.cause && record.cause !== current) queue.push(record.cause);
+  }
+  const message = details.find((detail) => detail.message !== undefined)?.message;
+  const code = details.find((detail) => detail.code !== undefined)?.code;
+  const requestId = details.find((detail) => detail.requestId !== undefined)?.requestId;
+  if (message === undefined && code === undefined && requestId === undefined) return undefined;
+  const codePrefix =
+    code === undefined ? "" : message?.startsWith("[") ? "" : `[${code.trim()}]`;
+  const messagePart = message?.trim() ?? "";
+  const requestPart = requestId === undefined ? "" : `(request_id: ${requestId.trim()})`;
+  return [codePrefix, messagePart, requestPart].filter((part) => part.length > 0).join(" ");
+}
+
+function parseJsonRecord(value: string): Record<string, unknown> | undefined {
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("{")) return undefined;
+  try {
+    const parsed: unknown = JSON.parse(trimmed);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function isErrorLike(record: Record<string, unknown>): boolean {
+  return (
+    Object.prototype.toString.call(record) === "[object Error]" ||
+    typeof record.stack === "string"
+  );
+}
+
+function firstString(
+  record: Record<string, unknown>,
+  keys: readonly string[],
+): string | undefined {
+  for (const key of keys) {
+    const value = record[key];
+    if (typeof value === "string" && value.trim().length > 0) return value.trim();
+  }
+  return undefined;
 }
 
 function readAdapterError(

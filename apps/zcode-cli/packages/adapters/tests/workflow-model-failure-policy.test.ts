@@ -1,3 +1,4 @@
+import { APICallError } from "ai";
 import { describe, expect, it } from "vitest";
 import { ModelErrorCode, ModelFailureReason, ModelRetryBudget } from "@zcode/contracts";
 import { AiSdkModelAdapterError } from "../src/model/errors.js";
@@ -212,6 +213,40 @@ describe("inspectWorkflowModelFailure", () => {
       decision: "stop",
       kind: "quota",
     });
+  });
+
+  it("通用 400 文案时从响应体带出 provider 原始 message / request id", () => {
+    const apiError = new APICallError({
+      message: "Bad Request",
+      url: "https://api.example.com/v1/chat/completions",
+      requestBodyValues: {},
+      statusCode: 400,
+      responseBody: JSON.stringify({
+        error: {
+          code: "invalid_request_error",
+          message: "messages.3.content: unexpected text block",
+          type: "invalid_request_error",
+        },
+        request_id: "req_abc123",
+      }),
+    });
+    const adapterError = new AiSdkModelAdapterError(
+      ModelErrorCode.InvalidModelRequest,
+      "Provider rejected the model request.",
+      {
+        cause: apiError,
+        context: {
+          reason: "invalid_request",
+          retryable: false,
+          providerId: "kimi-code-intl",
+          modelId: "k3.1-pro",
+        },
+      },
+    );
+    const inspected = inspectWorkflowModelFailure(adapterError);
+    expect(inspected?.policy).toEqual({ decision: "stop", kind: "invalid_request" });
+    expect(inspected?.rawMessage).toContain("messages.3.content: unexpected text block");
+    expect(inspected?.rawMessage).toContain("req_abc123");
   });
 
   it("并发上限是 retry；非模型层错误返回 undefined", () => {

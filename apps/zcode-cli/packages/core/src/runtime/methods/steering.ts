@@ -1,5 +1,6 @@
 import { PLUGIN_DISCOVERY_INPUT } from "@zcode/contracts";
 import { parseRuntimeInputPresentation } from "@zcode/contracts";
+import { WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND } from "@zcode/contracts";
 import {
   unpublishedPermissionGrants,
   recoverPendingPermissionGrant,
@@ -1613,6 +1614,9 @@ export async function discardPersistedPendingSteerInputs(
         status: "admitted",
       })) ?? [];
     for (const record of admitted) {
+      // 工作流终态通知是 durable 出站事实，不是重启即弃的排队输入；留给 resume 的
+      // restoreWorkflowTerminalNotifications 恢复并晋升，不能在这里随手 discarded。
+      if (record.kind === WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND) continue;
       await this.sessionStore?.settleSessionInput?.({
         id: record.id,
         sessionID: this.sessionId,

@@ -2626,3 +2626,12 @@ exceptions:
     rule: unmanaged-new-file
     paths: [packages/ui/src/lib/desktopUpdateMenu.ts]
     reason: 已准入的上游更新入口可见性函数只增加 fork 自动更新禁用常量判断（OPEN_Z_AUTO_UPDATE_DISABLED），隐藏会从 z.ai 源更新的入口；不新增模块边界，接管整个 ui 目录不在本次范围内。
+  - id: fork-upstream-feedback-fixes-2026-12-25
+    rule: unmanaged-new-file
+    paths:
+      - packages/services/src/zcode-agent/zcodeStorageStartupGate.ts
+      - apps/zcode-cli/packages/bootstrap/src/app/dynamic-workflow-run-reconcile.ts
+      - apps/zcode-cli/packages/core/src/runtime/methods/workflow-terminal-notifications.ts
+      - apps/zcode-cli/packages/core/src/tool/executor/workflow-terminal-notification.ts
+    reason: 上游反馈修复（#1317 启动门禁超时后不永久 latch、#1848 工作流终态通知 durable 出站/恢复/孤儿收敛 warm 进度、#1862 Hook allow 与失败默认、#1857 provider 原始错误正文）只改这些未受管文件或新增小模块：启动门禁保持同一状态所有者；通知从既有 session_input 账本恢复，格式器从既有 BackgroundTaskTracker 原样抽出共用；孤儿收敛沿用冷回放铸造链。不接管整个 zcode-cli/services 模块，不新增跨层依赖或所有者。
+

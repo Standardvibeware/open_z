@@ -152,6 +152,8 @@ function createHookRegistration(input: {
   sourceKind: HookSourceKind;
   timeoutMs: number;
 }): HookRegistration {
+  // 单条 onError 优先；缺席时继承 hooks 根的全局默认（全局 fail-closed 选项）。
+  const onError = input.hook.onError ?? input.options.config.onError;
   return {
     ...(input.admission ? { admission: input.admission } : {}),
     ...(input.verifyBeforeDispatch ? { verifyBeforeDispatch: input.verifyBeforeDispatch } : {}),
@@ -180,7 +182,7 @@ function createHookRegistration(input: {
       }),
     event: input.event,
     matcher: input.matcher,
-    ...(input.hook.onError === undefined ? {} : { onError: input.hook.onError }),
+    ...(onError === undefined ? {} : { onError }),
     source: input.source,
     sourceKind: input.sourceKind,
     timeoutMs: input.timeoutMs,

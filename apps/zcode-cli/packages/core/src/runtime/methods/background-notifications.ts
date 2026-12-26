@@ -268,6 +268,34 @@ export async function persistBackgroundTaskNotificationBatch(
         });
       });
   }
+  // 同一批里的工作流 run 终态通知已随 synthetic message 持久化；同步晋升 durable 出站记录，
+  // 避免 resume 再恢复一遍，也避免残留 admitted 挡住会话空闲回收/插件重载。
+  const workflowRunIds = new Set(
+    commands.flatMap((command) => {
+      const originMeta = command.originMeta;
+      return originMeta?.backgroundSource === "workflow" &&
+        originMeta.workflowNotification?.kind === "terminal"
+        ? [originMeta.workId]
+        : [];
+    }),
+  );
+  for (const runId of workflowRunIds) {
+    await this.sessionStore
+      ?.markWorkflowTerminalNotificationPromoted?.({
+        sessionID: this.sessionId,
+        runId,
+        promotedMessageID: messageID,
+      })
+      .catch((error: unknown) => {
+        this.logger?.warn("Failed to mark workflow terminal notification promoted", {
+          errorMessage: error instanceof Error ? error.message : String(error),
+          event: "session_input.workflow_terminal_promote_mark_failed",
+          module: "core.runtime",
+          runId,
+          status: "failed",
+        });
+      });
+  }
   return {
     ...(backgroundSource ? { backgroundSource } : {}),
     messageId: messageID,

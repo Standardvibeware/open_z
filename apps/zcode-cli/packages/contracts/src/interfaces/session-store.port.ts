@@ -966,6 +966,13 @@ export type SessionInputDelivery = "startNow" | "guide" | "queue";
 
 export type SessionInputStatus = "admitted" | "promoted" | "cancelled" | "discarded" | "failed";
 
+/**
+ * 动态工作流 run 进入终态时写入 session_input 的 durable 通知出站记录。
+ * 正常结算、关闭与孤儿收敛都经同一状态写路径落一条；普通后台通知持久化后按 runId 晋升它，
+ * 保证进程关闭/崩溃后仍有一次终态通知可恢复，且不会重复发送。
+ */
+export const WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND = "workflowTerminalNotification" as const;
+
 export interface SessionInputRecord {
   id: string;
   sessionID: SessionId;
@@ -1359,6 +1366,12 @@ export interface SessionStorePort {
   markSessionInputPromoted?(input: {
     id: string;
     sessionID: SessionId;
+    promotedMessageID: MessageId;
+  }): Promise<void>;
+  /** 后台通知批已持久化对应 run 的终态通知后，将出站记录标记为 promoted。 */
+  markWorkflowTerminalNotificationPromoted?(input: {
+    sessionID: SessionId;
+    runId: string;
     promotedMessageID: MessageId;
   }): Promise<void>;
   /** 终态收口：cancelled（user_removed 等）/ discarded（session_resumed / user_cleared）。 */

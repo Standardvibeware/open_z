@@ -3,6 +3,7 @@
 // / cancelled / discarded / failed。promotion 的原子性是硬要求：杜绝
 // 「queue 已消费但 transcript 无 user message」的孤儿窗口（旧 drain 跨 store 无事务）。
 import type { DatabaseSync } from "node:sqlite";
+import { WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND } from "@zcode/contracts";
 import type {
   MessageInfo,
   MessagePart,
@@ -308,6 +309,77 @@ export async function markSessionInputPromoted(
       where id = ? and session_id = ? and status = 'admitted'
       `,
   ).run(input.promotedMessageID, input.sessionID, Date.now(), input.id, input.sessionID);
+}
+
+/**
+ * run 从终态恢复为 running 时，旧的未晋升终态通知出站记录不再有效。
+ * 在 dwf journal 的状态事务里同步调用。
+ */
+export function cancelAdmittedWorkflowTerminalNotifications(
+  db: DatabaseSync,
+  input: { sessionID: SessionId; runId: string },
+): void {
+  db.prepare(
+    `
+      update session_input
+      set status = 'cancelled', status_reason = 'run_resumed', time_updated = ?
+      where session_id = ?
+        and kind = ?
+        and status = 'admitted'
+        and (case when json_valid(payload) then json_extract(payload, '$.runId') end) = ?
+      `,
+  ).run(
+    Date.now(),
+    input.sessionID,
+    WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND,
+    input.runId,
+  );
+}
+
+/** 后台通知批持久化后，把同 run 的未晋升终态通知出站记录标记为 promoted。 */
+export async function markWorkflowTerminalNotificationPromoted(
+  db: DatabaseSync,
+  input: { sessionID: SessionId; runId: string; promotedMessageID: string },
+): Promise<void> {
+  const rows = db
+    .prepare(
+      `
+        select id from session_input
+        where session_id = ?
+          and kind = ?
+          and status = 'admitted'
+          and (case when json_valid(payload) then json_extract(payload, '$.runId') end) = ?
+        `,
+    )
+    .all(input.sessionID, WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND, input.runId) as {
+    id: string;
+  }[];
+  if (rows.length === 0) return;
+  const now = Date.now();
+  db.exec("begin immediate");
+  try {
+    const update = db.prepare(
+      `
+        update session_input
+        set status = 'promoted',
+            promoted_message_id = ?,
+            promoted_sequence = (
+              select coalesce(max(promoted_sequence), -1) + 1
+              from session_input
+              where session_id = ?
+            ),
+            time_updated = ?
+        where id = ? and session_id = ? and status = 'admitted'
+        `,
+    );
+    for (const row of rows) {
+      update.run(input.promotedMessageID, input.sessionID, now, row.id, input.sessionID);
+    }
+    db.exec("commit");
+  } catch (error) {
+    db.exec("rollback");
+    throw error;
+  }
 }
 
 export async function settleSessionInput(

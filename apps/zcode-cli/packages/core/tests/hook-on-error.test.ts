@@ -273,6 +273,45 @@ describe("configured PreToolUse hook onError", () => {
       expect(result?.permissionBehavior).toBeUndefined();
     }
   });
+
+  it("applies a root-level onError deny as the global fail-closed default", async () => {
+    const runnerForRoot = (rootOnError: "allow" | "deny", hookOnError?: "allow" | "deny") =>
+      createConfiguredHookRunner({
+        config: {
+          enabled: true,
+          events: {
+            PreToolUse: [
+              {
+                matcher: "CreateWorkflow",
+                hooks: [
+                  {
+                    type: "command",
+                    command: "node guard.mjs",
+                    ...(hookOnError === undefined ? {} : { onError: hookOnError }),
+                  },
+                ],
+              },
+            ],
+          },
+          maxOutputBytes: 1_024,
+          onError: rootOnError,
+          timeoutMs: 5_000,
+        },
+        executionPort: exitingWith(1),
+        getWorkingDirectory: () => "/workspace",
+      });
+    const denied = await runnerForRoot("deny")?.run(preToolInput(), {
+      matchValue: "CreateWorkflow",
+    });
+    expect(denied?.permissionBehavior).toBe("deny");
+    expect(denied?.hookPermissionDecisionReason).toContain("guard: cannot read field");
+
+    // 单条 hook 显式 allow 仍覆盖根级全局 deny。
+    const allowed = await runnerForRoot("deny", "allow")?.run(preToolInput(), {
+      matchValue: "CreateWorkflow",
+    });
+    expect(allowed?.permissionBehavior).toBeUndefined();
+  });
 });
 
 describe("configured PreToolUse hook exit code 2", () => {

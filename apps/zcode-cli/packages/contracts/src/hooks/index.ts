@@ -211,7 +211,7 @@ export interface HookJSONOutput {
   additionalContext?: string;
   additional_context?: string;
   continue?: boolean;
-  decision?: "approve" | "block";
+  decision?: "approve" | "allow" | "block";
   hookSpecificOutput?: HookSpecificOutput;
   reason?: string;
   stopReason?: string;
@@ -297,7 +297,7 @@ export const HookJSONOutputSchema = z.object({
   additionalContext: z.string().optional(),
   additional_context: z.string().optional(),
   continue: z.boolean().optional(),
-  decision: z.enum(["approve", "block"]).optional(),
+  decision: z.enum(["approve", "allow", "block"]).optional(),
   hookSpecificOutput: HookSpecificOutputSchema.optional(),
   reason: z.string().optional(),
   stopReason: z.string().optional(),
@@ -353,6 +353,8 @@ export interface HooksRuntimeConfig {
   enabled: boolean;
   events: Partial<Record<HookEventName, HookMatcherConfig[]>>;
   maxOutputBytes: number;
+  /** hook 自身出错且单条 hook 未声明 `onError` 时的全局默认处置；缺席 = allow。 */
+  onError?: HookOnError;
   timeoutMs: number;
 }
 
@@ -360,6 +362,7 @@ export interface HooksRuntimeConfigPatch {
   enabled?: boolean;
   events?: Partial<Record<HookEventName, HookMatcherConfig[]>>;
   maxOutputBytes?: number;
+  onError?: HookOnError;
   timeoutMs?: number;
 }
 
@@ -426,6 +429,7 @@ export const HooksRuntimeConfigPatchSchema = z.object({
   enabled: z.boolean().optional(),
   timeoutMs: z.number().int().positive().optional(),
   maxOutputBytes: z.number().int().positive().optional(),
+  onError: HookOnErrorSchema.optional(),
   events: z
     .object({
       SessionStart: z.array(HookMatcherConfigSchema).optional(),

@@ -846,6 +846,22 @@ export async function createZCodeApp(options: ZCodeAppOptions): Promise<ZCodeApp
     // journal 窄化失败（store 不带 dwf_* 表）时**不构造**服务——端口保持 undefined，
     // CreateWorkflow 因此回到占位诊断路径。这是一个记了日志的可见降级，而不是一条
     // 会静默丢掉持久化的运行路径（详见 dynamic-workflow-run-service.ts 的文件头）。
+    // 孤儿收敛在 run service 构造时执行，早于 runtime 赋值；期间合成的进度载荷先排队，
+    // runtime 构造完成后再送入同一个 progress sink（否则 sink 的 getRuntime 会同步抛错并丢掉 UI 收敛）。
+    const workflowRunProgressSink = createDynamicWorkflowRunProgressSink({
+      // 惰性：run service 在 runtime 构造之前就建好了（它是 AgentRuntime 的依赖之一）。
+      getRuntime,
+      logger,
+      sessionId,
+    });
+    const pendingWorkflowRunProgress: Array<Parameters<typeof workflowRunProgressSink>> = [];
+    const dispatchWorkflowRunProgress = (...args: Parameters<typeof workflowRunProgressSink>) => {
+      if (runtime === undefined) {
+        pendingWorkflowRunProgress.push(args);
+        return;
+      }
+      workflowRunProgressSink(...args);
+    };
     const dynamicWorkflowJournal = resolveDynamicWorkflowJournalStore(sessionStore, logger);
     const dynamicWorkflowRunPort =
       dynamicWorkflowJournal === undefined
@@ -962,13 +978,9 @@ export async function createZCodeApp(options: ZCodeAppOptions): Promise<ZCodeApp
             // 补 sequenceNumber 与扇出，冷恢复与 replayable 重连因此免费。
             //
             // 身份闸门、runtime 未就绪与 append 失败三条降级路径都在这个汇里（连同它们的单测），
-            // 见 dynamic-workflow-run-progress-sink.ts 的文件头。
-            onRunEvent: createDynamicWorkflowRunProgressSink({
-              // 惰性：run service 在 runtime 构造之前就建好了（它是 AgentRuntime 的依赖之一）。
-              getRuntime,
-              logger,
-              sessionId,
-            }),
+            // 见 dynamic-workflow-run-progress-sink.ts 的文件头。构造期孤儿收敛的载荷经
+            // dispatchWorkflowRunProgress 排队，runtime 赋值后再落盘/扇出。
+            onRunEvent: dispatchWorkflowRunProgress,
             // 孤儿收敛的作用域：本 app 的会话。构造时把**这个会话**留在 journal 里的非终态
             // run（死进程的遗物）收敛成 failed；兄弟会话的在飞 run 因此绝不会被误伤。
             parentSessionId: sessionId,
@@ -1114,6 +1126,9 @@ export async function createZCodeApp(options: ZCodeAppOptions): Promise<ZCodeApp
       sessionId,
       startupTimer,
     });
+    for (const [progress, routing] of pendingWorkflowRunProgress.splice(0)) {
+      workflowRunProgressSink(progress, routing);
+    }
     completeAppStartup({
       sessionId,
       startupTimer,

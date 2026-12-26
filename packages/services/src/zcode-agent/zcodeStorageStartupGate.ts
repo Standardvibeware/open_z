@@ -12,6 +12,10 @@ const FIRST_STATUS_TIMEOUT_MS = 30_000;
 export class ZCodeStorageStartupGate {
   private current?: ZCodeStorageStartupState;
   private terminalError?: Error;
+  private timedOut = false;
+  /** 最近一次真正收到的启动帧；超时后允许同一 attempt 的后续帧与新的 attempt 恢复。 */
+  private lastFrameAttemptId?: string;
+  private lastFrameSequence = 0;
   private pending?: Promise<void>;
   private resolve?: () => void;
   private reject?: (error: Error) => void;
@@ -22,7 +26,13 @@ export class ZCodeStorageStartupGate {
   constructor(required: boolean, firstStatusTimeoutMs = FIRST_STATUS_TIMEOUT_MS) {
     if (required) {
       this.ensurePending();
-      this.timer = setTimeout(() => this.fail("startup_status_timeout"), firstStatusTimeoutMs);
+      this.timer = setTimeout(() => {
+        // 修复原因：首状态超时曾把 gate 永久锁死，48 秒慢启动的 agent 在 30 秒后就被
+        // 判定失败，之后真实 ready 帧也因 terminalError 被丢弃，只能重启进程恢复。
+        // 超时仍即时失败本次等待，但允许同 attempt 的迟到帧或新的 attempt 恢复状态。
+        this.timedOut = true;
+        this.fail("startup_status_timeout");
+      }, firstStatusTimeoutMs);
       this.timer.unref?.();
     }
   }
@@ -37,22 +47,40 @@ export class ZCodeStorageStartupGate {
 
   accept(input: unknown): boolean {
     const parsed = zcodeStorageStartupStateSchema.safeParse(input);
-    if (!parsed.success || this.terminalError) return false;
+    if (!parsed.success) return false;
     const next = parsed.data;
+    // 真正的 SQLite 失败仍是终态；只有首状态超时允许恢复。
+    if (this.terminalError && !this.timedOut) return false;
+    if (this.lastFrameAttemptId !== undefined) {
+      if (next.attemptId === this.lastFrameAttemptId) {
+        if (next.sequence <= this.lastFrameSequence) return false;
+        if (this.current && this.current.databaseId !== next.databaseId) return false;
+      } else if (!this.timedOut) {
+        return false;
+      }
+    }
     if (
+      !this.timedOut &&
       this.current &&
-      (next.attemptId !== this.current.attemptId ||
-        next.databaseId !== this.current.databaseId ||
-        next.sequence <= this.current.sequence ||
-        this.current.phase === "ready" ||
-        this.current.phase === "failed")
+      (this.current.phase === "ready" || this.current.phase === "failed")
     )
       return false;
     clearTimeout(this.timer);
+    this.lastFrameAttemptId = next.attemptId;
+    this.lastFrameSequence = next.sequence;
     this.current = next;
-    if (next.phase === "ready") this.resolve?.();
-    else if (next.phase === "failed") this.fail(next.errorCode ?? "sql_failed");
-    else this.ensurePending();
+    if (next.phase === "ready") {
+      // 修复原因：超时后的真实 ready 必须解除 latch，否则该连接上的所有后续请求
+      // 永久以 startup_status_timeout 失败；只有进程重启才能恢复。
+      this.timedOut = false;
+      this.terminalError = undefined;
+      this.resolve?.();
+    } else if (next.phase === "failed") {
+      this.timedOut = false;
+      this.fail(next.errorCode ?? "sql_failed");
+    } else {
+      this.ensurePending();
+    }
     this.changed.fire(next);
     return true;
   }

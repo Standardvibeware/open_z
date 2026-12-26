@@ -358,19 +358,17 @@ export function createDynamicWorkflowRunService(
   const fillQueues = new Map<string, Promise<unknown>>();
 
   // 构造即收敛：本实例名下此刻零个在飞 run，所以本会话的非终态行都是死进程的遗物。
+  // 调到默认并发计算之后，收敛时合成的终态进度载荷才能带上与 live 一致的默认并发。
   // 见文件头不变式 4 与 {@link reconcileOrphanRuns}。
-  reconcileOrphanRuns(deps);
-
-  /**
-   * 本进程的默认并发 D（docs/dynamic-workflow/concurrency.md「Two bounds on a run」）。
-   * 与进程级治理器的桶起点同一份实现（决策 30）：run 的默认上界与桶的起点永远对得上。
-   *
-   * 本服务里它有四个读者，全部经这一个函数：新 run 的 caps 缺省、端口上的
-   * {@link DynamicWorkflowRunPort.defaultConcurrency}（工具层据它写「（默认）」与判断「值不值得一提」）、
-   * 两条读面的 `maxConcurrency` 判据，以及 `run-started` 载荷上的派生字段。
-   */
   const defaultConcurrency = (): number =>
     resolveWorkflowDefaultConcurrency(deps.availableParallelism);
+  reconcileOrphanRuns({
+    journal: deps.journal,
+    ...(deps.logger === undefined ? {} : { logger: deps.logger }),
+    ...(deps.onRunEvent === undefined ? {} : { onRunEvent: deps.onRunEvent }),
+    defaultConcurrency: defaultConcurrency(),
+    parentSessionId: deps.parentSessionId,
+  });
 
   // caps 只剩并发上界（docs/dynamic-workflow/authoring.md：token 预算与节点上限整体移除，
   // 无墙钟超时；取消是唯一的停止手段）。缺席即默认并发；给了就照用（向下取整、至少 1），

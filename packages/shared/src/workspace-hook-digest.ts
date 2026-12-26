@@ -84,6 +84,12 @@ export function resolveWorkspaceHookEntries(input: {
     for (const event of WORKSPACE_HOOK_EVENT_NAMES) {
       for (const [matcherIndex, matcher] of (source.hooks.events?.[event] ?? []).entries()) {
         for (const [hookIndex, hook] of matcher.hooks.entries()) {
+          // 根级 onError 是该文件内未单独声明 onError 的 hook 的默认处置；折算进单条声明摘要，
+          // 因此信任仍绑定实际操作语义，修改根级默认值也会改变信任摘要。
+          const effectiveHook =
+            hook.onError === undefined && source.hooks.onError !== undefined
+              ? { ...hook, onError: source.hooks.onError }
+              : hook;
           const gates = resolveWorkspaceHookConfiguredGates({
             sourceEnabled: source.hooks.enabled,
             declarationEnabled: hook.enabled,
@@ -120,7 +126,7 @@ export function resolveWorkspaceHookEntries(input: {
             resolvedTimeoutMs,
             resolvedMaxOutputBytes: input.runtimeRoot.maxOutputBytes,
             ...(hook.statusMessage ? { statusMessage: hook.statusMessage } : {}),
-            ...(hook.onError === "deny" ? { onError: "deny" as const } : {}),
+            ...(effectiveHook.onError === "deny" ? { onError: "deny" as const } : {}),
             ...(scriptEntry ? { scriptEntry } : {}),
             ...gates,
             editable: source.editable,
@@ -132,7 +138,7 @@ export function resolveWorkspaceHookEntries(input: {
               matcher: matcher.matcher ?? null,
               matcherIndex,
               hookIndex,
-              hook,
+              hook: effectiveHook,
               defaultTimeoutMs: input.runtimeRoot.timeoutMs,
               resolvedMaxOutputBytes: input.runtimeRoot.maxOutputBytes,
               ...(scriptEntry ? { scriptEntry } : {}),

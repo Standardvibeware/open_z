@@ -73,6 +73,8 @@ export const workspaceHooksConfigSchema = z
     enabled: z.boolean().optional(),
     timeoutMs: positiveNumberSchema.optional(),
     maxOutputBytes: positiveNumberSchema.optional(),
+    // hook 自身出错且单条 hook 未声明 onError 时的全局默认处置。
+    onError: z.enum(["allow", "deny"]).optional(),
     events: z
       .object({
         SessionStart: z.array(workspaceHookMatcherConfigSchema).optional(),

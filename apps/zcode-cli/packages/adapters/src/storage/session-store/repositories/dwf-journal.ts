@@ -10,7 +10,12 @@
  * 事务性不在端口面上：需要与 session 写入同原子的场景由 driver 用 `begin immediate` 组合。
  */
 
+import { randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
+import {
+  WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND,
+  type SessionId,
+} from "@zcode/contracts";
 import type {
   ActorRecord,
   Caps,
@@ -28,6 +33,10 @@ import type {
   StoredEvent,
 } from "@zcode/dynamic-workflow";
 import { encodeJson } from "../json.js";
+import {
+  cancelAdmittedWorkflowTerminalNotifications,
+  saveSessionInput,
+} from "./session-inputs.js";
 // 产物读面自成一个模块：它只要一个 db 句柄，与 run/actor/node/event 的写入-读取无共享状态，
 // 而它的两条查询各自带着一大段「为什么是这个取数源、这个排序、这个游标」的论证。
 import {
@@ -83,8 +92,20 @@ export type {
   DwfRunLifeSpan,
 } from "./dwf-journal-introspection.js";
 
-class SqliteDwfJournalStore implements JournalStorePort, DwfRunIntrospectionQueries {
-  constructor(private readonly db: DatabaseSync) {}
+const TERMINAL_DWF_RUN_STATUSES: ReadonlySet<string> = new Set([
+  "completed",
+  "errored",
+  "stopped",
+  // 旧库词表：迁移/解码会归一，但读取历史行时仍按终态处理。
+  "failed",
+  "cancelled",
+]);
+
+function isTerminalRunStatus(status: string): boolean {
+  return TERMINAL_DWF_RUN_STATUSES.has(status);
+}
+
+class SqliteDwfJournalStore implements JournalStorePort, DwfRunIntrospectionQueries {  constructor(private readonly db: DatabaseSync) {}
 
   createRun(record: RunRecord): void {
     const now = Date.now();
@@ -146,14 +167,36 @@ class SqliteDwfJournalStore implements JournalStorePort, DwfRunIntrospectionQuer
 
   updateRunStatus(runId: string, status: RunStatus, settlement?: RunSettlementRecord): void {
     const now = Date.now();
-    // 非终态 = 无 settlement：resume 把 run 翻回 running 时必须清掉上一世的 failure_json /
-    // result_json——引擎的 resume 分支不带结算袋，「缺席键 = 不触碰」的终态语义会让孤儿收敛
-    // 写下的 Interrupted 失败与 running 并存。矛盾的结算袋（非终态却携带 failure/result）
-    // 同样按清空处理（契约测钉住，两实现同语义）。
-    if (status === "pending" || status === "running") {
-      const { changes } = this.db
+    // 修复原因（#1848）：终态通知原先只在内存后台任务追踪器里生成，进程关闭/崩溃会连同
+    // 内存队列一起丢弃，且 resume 会把残留 admitted 输入统一 discarded。现在把
+    // 「非终态 → 终态」与通知出站记录写入同一 SQLite 事务（session_input），终态事实与
+    // 通知可达性同生共死；终态 → running 时取消尚未晋升的旧通知。终态与产物仍保持一笔写。
+    this.db.exec("begin immediate");
+    try {
+      const previous = this.db
         .prepare(
           `
+          select status, parent_session_id, name, tool_call_id
+          from dwf_run
+          where id = ?
+          `,
+        )
+        .get(runId) as
+        | {
+            status: string;
+            parent_session_id: string | null;
+            name: string | null;
+            tool_call_id: string | null;
+          }
+        | undefined;
+      // 非终态 = 无 settlement：resume 把 run 翻回 running 时必须清掉上一世的 failure_json /
+      // result_json——引擎的 resume 分支不带结算袋，「缺席键 = 不触碰」的终态语义会让孤儿收敛
+      // 写下的 Interrupted 失败与 running 并存。矛盾的结算袋（非终态却携带 failure/result）
+      // 同样按清空处理（契约测钉住，两实现同语义）。
+      if (status === "pending" || status === "running") {
+        const { changes } = this.db
+          .prepare(
+            `
           update dwf_run set
             status = ?,
             failure_json = null,
@@ -161,26 +204,33 @@ class SqliteDwfJournalStore implements JournalStorePort, DwfRunIntrospectionQuer
             time_updated = ?
           where id = ?
           `,
-        )
-        .run(status, now, runId);
-      this.assertRunTouched(changes, runId);
-      return;
-    }
-    // 终态与产物**一笔写**：分两条 UPDATE 会开出崩溃窗口，造出「completed 但 result_json
-    // 为空」的 run——正是 0020 这一列要关死的损失类别。
-    //
-    // `failure_json` **整列改写**（不 coalesce）。第二个桌面实例的孤儿
-    // 收敛在本进程引擎仍活着的 run 上写下 failed + Interrupted；引擎随后正常 completed，而
-    // coalesce 让那份外来失败原样留了下来——行同时说「完成了」和「被打断了」。结算袋是那一刻
-    // 失败的**全部真相**：stopped 恒写信封、errored 写它自己的失败（缺席即 NULL，那就是真相）、
-    // completed 写 NULL。
-    //
-    // `result_json` 保留 coalesce：产物的语义是「缺席 = 不触碰」（契约用例「keeps an
-    // already-settled artifact when a later write omits it」），一次不带产物的重复结算不该抹掉它。
-    const encoded = encodeRunSettlement(status, settlement);
-    const { changes } = this.db
-      .prepare(
-        `
+          )
+          .run(status, now, runId);
+        this.assertRunTouched(changes, runId);
+        if (previous && isTerminalRunStatus(previous.status) && previous.parent_session_id) {
+          cancelAdmittedWorkflowTerminalNotifications(this.db, {
+            sessionID: previous.parent_session_id as SessionId,
+            runId,
+          });
+        }
+        this.db.exec("commit");
+        return;
+      }
+      // 终态与产物**一笔写**：分两条 UPDATE 会开出崩溃窗口，造出「completed 但 result_json
+      // 为空」的 run——正是 0020 这一列要关死的损失类别。
+      //
+      // `failure_json` **整列改写**（不 coalesce）。第二个桌面实例的孤儿
+      // 收敛在本进程引擎仍活着的 run 上写下 failed + Interrupted；引擎随后正常 completed，而
+      // coalesce 让那份外来失败原样留了下来——行同时说「完成了」和「被打断了」。结算袋是那一刻
+      // 失败的**全部真相**：stopped 恒写信封、errored 写它自己的失败（缺席即 NULL，那就是真相）、
+      // completed 写 NULL。
+      //
+      // `result_json` 保留 coalesce：产物的语义是「缺席 = 不触碰」（契约用例「keeps an
+      // already-settled artifact when a later write omits it」），一次不带产物的重复结算不该抹掉它。
+      const encoded = encodeRunSettlement(status, settlement);
+      const { changes } = this.db
+        .prepare(
+          `
         update dwf_run set
           status = ?,
           failure_json = ?,
@@ -188,9 +238,53 @@ class SqliteDwfJournalStore implements JournalStorePort, DwfRunIntrospectionQuer
           time_updated = ?
         where id = ?
         `,
-      )
-      .run(encoded.status, encoded.failureJson, encodeResultJson(settlement?.result), now, runId);
-    this.assertRunTouched(changes, runId);
+        )
+        .run(encoded.status, encoded.failureJson, encodeResultJson(settlement?.result), now, runId);
+      this.assertRunTouched(changes, runId);
+      if (
+        previous &&
+        previous.parent_session_id &&
+        !isTerminalRunStatus(previous.status) &&
+        settlement?.stopReason !== "superseded"
+      ) {
+        this.insertWorkflowTerminalNotification(previous, runId, status, settlement);
+      }
+      this.db.exec("commit");
+    } catch (error) {
+      this.db.exec("rollback");
+      throw error;
+    }
+  }
+
+  private insertWorkflowTerminalNotification(
+    previous: {
+      parent_session_id: string | null;
+      name: string | null;
+      tool_call_id: string | null;
+    },
+    runId: string,
+    status: RunStatus,
+    settlement: RunSettlementRecord | undefined,
+  ): void {
+    if (previous.parent_session_id === null) return;
+    const sessionID = previous.parent_session_id as SessionId;
+    // 测试/旧库可能只建了 dwf_* 表或没有对应 session 行；缺外键目标时不写，保持原行为。
+    if (!this.db.prepare("select 1 from session where id = ?").get(sessionID)) return;
+    saveSessionInput(this.db, {
+      id: `workflow-terminal:${runId}:${randomUUID()}`,
+      sessionID,
+      kind: WORKFLOW_TERMINAL_NOTIFICATION_INPUT_KIND,
+      delivery: "queue",
+      payload: {
+        text: "",
+        runId,
+        status,
+        ...(previous.name === null ? {} : { name: previous.name }),
+        ...(previous.tool_call_id === null ? {} : { toolCallId: previous.tool_call_id }),
+        ...(settlement?.stopReason === undefined ? {} : { stopReason: settlement.stopReason }),
+        ...(settlement?.failure === undefined ? {} : { failure: settlement.failure }),
+      },
+    });
   }
 
   updateRunUsage(runId: string, spentTokens: number): void {

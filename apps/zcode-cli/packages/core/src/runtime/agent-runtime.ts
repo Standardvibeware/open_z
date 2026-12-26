@@ -157,6 +157,7 @@ import type { ProjectMemoryUpdate } from "./helpers/project-memory-dream.js";
 import { projectPersistentAgentMemoryTools } from "../subagent/persistent-memory.js";
 import { RuntimeTelemetryFacade } from "../telemetry/runtime-telemetry.js";
 import type { WorkspaceHookRuntimeAdmissionPort } from "../hooks/workspace-hook-runtime-admission.js";
+import type { WorkspaceHookBundleSnapshot } from "@zcode/contracts";
 import { disposeNodeReplSession } from "../tool/handlers/node-repl.js";
 import { cloneModelSelection } from "./model-selection.js";
 
@@ -193,6 +194,7 @@ export class AgentRuntime {
   private executor: ToolExecutor;
   private hookRunner?: HookRunner;
   private workspaceHookAdmission?: WorkspaceHookRuntimeAdmissionPort;
+  private workspaceHookSnapshot?: WorkspaceHookBundleSnapshot;
   private modelFactory: AgentRuntimeDeps["modelFactory"];
   private modelIoDir?: string;
   private providerRuntimeHeadersPort?: AgentRuntimeDeps["providerRuntimeHeadersPort"];
@@ -403,6 +405,7 @@ export class AgentRuntime {
     const tooling = initializeRuntimeTooling(runtime, deps, sessionId);
     this.hookRunner = tooling.hookRunner;
     this.workspaceHookAdmission = deps.workspaceHookAdmission;
+    this.workspaceHookSnapshot = deps.workspaceHookSnapshot;
     this.executor = tooling.executor;
 
     this.contextBuilder = deps.contextBuilder ?? null;

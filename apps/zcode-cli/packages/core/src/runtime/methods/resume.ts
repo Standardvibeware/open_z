@@ -40,6 +40,7 @@ import { mainTurnCacheHitAggregateFromMessages } from "./turn-model-step-usage.j
 import { loadPromptSnapshot } from "../helpers/prompt-snapshot.js";
 import { stageSessionStartContext } from "./hooks.js";
 import { collectPreviousRuntimeAgentInterruptions } from "./background-notifications.js";
+import { restoreWorkflowTerminalNotifications } from "./workflow-terminal-notifications.js";
 import { isSubagentDispatchToolName } from "../../tool/compat.js";
 import { createTotalTokensBudgetState } from "../helpers/total-tokens-budget.js";
 
@@ -273,6 +274,16 @@ export async function resumeFromStore(
     traceContext,
   });
   await this.discardPersistedPendingSteerInputs(traceContext);
+  // 上一进程未送达的工作流终态通知：从 durable 出站账本恢复成 model-only 通知消息，
+  // 随下一轮模型输入送达（不主动开新轮）。放在清扫之后，因为清扫会跳过这类 admitted 行。
+  await restoreWorkflowTerminalNotifications.call(this, messages, traceContext).catch((error: unknown) => {
+    this.logger?.warn("Workflow terminal notification restore failed", {
+      ...traceContextToLogContext(traceContext),
+      errorMessage: error instanceof Error ? error.message : String(error),
+      event: "dynamic_workflow.terminal_notification.restore_error",
+      module: "core.runtime",
+    });
+  });
   this.pendingPreviousRuntimeAgentNotice = await collectPreviousRuntimeAgentInterruptions
     .call(this, activeMessages)
     .catch((error: unknown) => {

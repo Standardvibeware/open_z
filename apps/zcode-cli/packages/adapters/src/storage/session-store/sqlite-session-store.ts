@@ -857,6 +857,15 @@ export class SqliteSessionStore
     return sessionInputRepository.markSessionInputPromoted(this.db, input);
   }
 
+  async markWorkflowTerminalNotificationPromoted(input: {
+    sessionID: SessionId;
+    runId: string;
+    promotedMessageID: MessageId;
+  }): Promise<void> {
+    this.throwBeforeWrite();
+    return sessionInputRepository.markWorkflowTerminalNotificationPromoted(this.db, input);
+  }
+
   async settleSessionInput(input: {
     id: string;
     sessionID: SessionId;

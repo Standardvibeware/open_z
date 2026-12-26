@@ -31,7 +31,12 @@ export function processHookOutput(
     result.stopShouldContinue = true;
     result.stopReason = output.stopReason ?? output.reason;
   }
-  if (output.decision === "approve" && isPermissionEvent(expectedEvent)) {
+  // 兼容 `decision:"allow"`：PreToolUse 授权钩子常按 permissionDecision 的词表写 allow，
+  // 原先只认 approve，整个输出被 schema 判失败而记成 hook.run.failed（真实放行被当成出错）。
+  if (
+    (output.decision === "approve" || output.decision === "allow") &&
+    isPermissionEvent(expectedEvent)
+  ) {
     result.permissionBehavior = "allow";
   }
   if (output.decision === "block") {

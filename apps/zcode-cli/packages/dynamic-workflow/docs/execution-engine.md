@@ -571,7 +571,7 @@ export interface ProviderStopDetails {
 }
 ```
 
-The engine enriches the details with the stopping subagent's birth phase before recording. The failure is stored as the stopped run's `failure`, and the notification reads `kind` to choose its wording, never the message (`transcript-and-notifications.md`). A stopped-for-provider run is resumable once the cause is fixed: the in-flight asks re-execute, and the completed ones replay from the journal.
+The engine enriches the details with the stopping subagent's birth phase before recording. When the adapter error's message is only a generic sentence (`Provider rejected the model request.` etc.), `rawMessage` is filled from the provider's response body / error chain (provider `message` + `code` + `request_id` when present), bounded to 2,000 characters; a concrete adapter message is kept as-is. The failure is stored as the stopped run's `failure`, and the notification reads `kind` to choose its wording, never the message (`transcript-and-notifications.md`). A stopped-for-provider run is resumable once the cause is fixed: the in-flight asks re-execute, and the completed ones replay from the journal.
 
 A run whose subagents are all retrying makes no progress and emits no failure. The driver keeps one run-level stall clock: any successful model request resets it, any scheduled retry arms it, and when `WORKFLOW_STALL_NOTIFY_AFTER_MS` (twenty minutes) pass without a success while a retry has been scheduled, it fires once and the engine records `run-stalled {sinceMs, reason?, cap?}`. The run keeps going; the notice exists so the user can decide to cancel. The clock is described from the governor's side in `concurrency.md`.
 

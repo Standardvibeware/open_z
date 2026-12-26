@@ -13,7 +13,7 @@ import type { ToolExecutorDeps } from "./types.js";
 import { isRecord } from "./utils.js";
 import { formatTaskNotification } from "../../runtime-task/notification.js";
 import { isTerminalRuntimeTask } from "../../runtime-task/registry.js";
-import { describeWorkflowScriptPath } from "../handlers/workflow-script-path.js";
+import { formatWorkflowTerminalNotification } from "./workflow-terminal-notification.js";
 import {
   claimRuntimeBackgroundTaskNotification,
   isDynamicWorkflowRunDispatchToolName,
@@ -24,26 +24,11 @@ import {
 } from "./background-task-registry.js";
 import { backgroundTaskOutputMetadata } from "./background-task-output.js";
 import {
-  buildWorkflowReportsNotificationSection,
   type BackgroundTaskSnapshot,
-  buildWorkflowTaskSummary,
   workflowSnapshotTerminal,
   workflowTaskSubject,
-  runtimeString,
   buildWorkflowNotificationOriginMeta,
-  workflowSnapshotScriptPath,
-  workflowSnapshotReports,
-  workflowSnapshotReportCount,
-  workflowSnapshotArtifacts,
-  serializeWorkflowArtifact,
 } from "./workflow-artifact.js";
-// ⚠ 两个 artifact：上面那个是脚本的**顶层返回值**（引擎内部的 `RunSettlement.artifact`，进
-// `<result>`），下面这个是脚本经 `artifact.*` **发布给用户看的产出**（进 `<artifacts>`）。
-// 两者在同一条完成通知里并列出现，所以模块也分开。
-import {
-  buildWorkflowArtifactsNotificationSection,
-  WORKFLOW_ARTIFACTS_NOTIFICATION_MAX_LINES,
-} from "./workflow-published-artifacts.js";
 
 type BackgroundTaskWaiter = {
   waitForBackgroundTask(
@@ -669,81 +654,15 @@ export class BackgroundTaskTracker {
     snapshot: BackgroundTaskSnapshot | undefined,
     launchOutput?: Record<string, unknown>,
   ): string {
-    const output =
-      snapshot && "output" in snapshot && isRecord(snapshot.output)
-        ? snapshot.output
-        : launchOutput;
-    const subject = workflowTaskSubject(toolCall, taskId, snapshot, output);
-    const notificationStatus = normalizeBackgroundTaskNotificationStatus(status);
-    // dwf 的三终态词与停止原因从快照读：run service 把
-    // journal 里的 `stopReason` 投影到 `snapshot.stopReason`，所以「谁停的」不再只活在 registry。
-    // registry 的 stopInitiator 只作兼容兜底（老端口 / stub 不发 stopReason 时）。
-    const terminal = workflowSnapshotTerminal(status, snapshot);
-    const stopReason =
-      terminal?.stopReason ??
-      (status === "cancelled"
-        ? this.deps.runtimeTaskRegistry?.get(taskId)?.stopInitiator
-        : undefined);
-    const summary = buildWorkflowTaskSummary({
-      lost: status === "lost",
-      status: notificationStatus,
-      runStatus: terminal?.runStatus,
-      stopReason,
-      subject,
-    });
-    // dwf 与 legacy `Workflow` 在**结果**这一项上分道：
-    //   - dwf 的产物是脚本的任意顶层返回值，取 `snapshot.output` 原值并统一序列化，且**绝不**
-    //     回退到 launch output——后者的 `response` 是「run 已在后台启动」的陈旧散文，
-    //     回退过去比缺席更糟（桌面实测 bug 的第二种表现）。
-    //   - legacy `Workflow` 的 `output.response` 真实存在，launchOutput 回退是它自己的契约，
-    //     逐字节保留。
-    // subject 仍走上面那个 record 门控的 output（展示名不涉及产物形状）。
-    // dwf 分派名扩到 ResumeWorkflowRun：恢复的 run 与新启动的 run 在通知形状上同构。
-    const result = isDynamicWorkflowRunDispatchToolName(toolCall.name)
-      ? serializeWorkflowArtifact(snapshot && "output" in snapshot ? snapshot.output : undefined)
-      : stringField(output, "response");
-    // 渐进产物（`report(item)`）只属于 dwf：legacy `Workflow` 没有这个概念，它的通知逐字节不变。
-    // **三个终态一律携带**（completed / failed / cancelled）：一个死在第 12 个 ask 上的 run
-    // 仍然做完了 11 个 ask 的活，只报一句「失败」等于把它全扔了——那正是 report 存在的理由。
-    // 条目来自 journal 的 kind="report" 行（run service 放在快照上），不是 memory-only 的投影。
-    const isDynamicWorkflow = isDynamicWorkflowRunDispatchToolName(toolCall.name);
-    const reports = isDynamicWorkflow
-      ? buildWorkflowReportsNotificationSection(
-          workflowSnapshotReports(snapshot),
-          workflowSnapshotReportCount(snapshot),
-        )
-      : undefined;
-    // 用户面产物同样只属于 dwf（legacy `Workflow` 没有这个概念，通知逐字节不变）。三个终态
-    // 一律携带：一个失败的 run 已经发布的产物仍然摆在用户面前，通知不提它，模型就会重述一遍。
-    const artifacts = isDynamicWorkflow
-      ? buildWorkflowArtifactsNotificationSection(
-          workflowSnapshotArtifacts(snapshot),
-          WORKFLOW_ARTIFACTS_NOTIFICATION_MAX_LINES,
-        )
-      : undefined;
-    // 脚本文件同样只属于 dwf：呈现指引据它把
-    // 下一步说成「就地编辑那个文件」。journal 存的是绝对路径，模型面给工作区相对写法——
-    // 它接下来要 Edit 这个文件，而那正是它在别处读写文件时用的那一种路径。
-    const scriptPath = isDynamicWorkflow ? workflowSnapshotScriptPath(snapshot) : undefined;
-    return formatTaskNotification({
-      description: subject,
-      // 交付物呈现指引同样只属于 dwf。
-      ...(isDynamicWorkflow ? { deliveryGuidance: true } : {}),
-      ...(scriptPath === undefined
-        ? {}
-        : { scriptPath: describeWorkflowScriptPath(scriptPath, this.deps.getWorkingDirectory()) }),
-      error: snapshot && "error" in snapshot ? runtimeString(snapshot.error) : undefined,
-      ...(reports === undefined ? {} : { reports }),
-      ...(artifacts === undefined ? {} : { artifacts }),
-      result,
-      status: notificationStatus,
-      ...(terminal?.runStatus === undefined ? {} : { runStatus: terminal.runStatus }),
-      ...(stopReason === undefined ? {} : { stopReason }),
-      ...(terminal?.failure === undefined ? {} : { failure: terminal.failure }),
-      summary,
+    const stopInitiator = this.deps.runtimeTaskRegistry?.get(taskId)?.stopInitiator;
+    return formatWorkflowTerminalNotification({
+      toolCall,
       taskId,
-      taskType: "local_workflow",
-      toolUseId: toolCall.id,
+      status,
+      snapshot,
+      ...(launchOutput === undefined ? {} : { launchOutput }),
+      workingDirectory: this.deps.getWorkingDirectory(),
+      ...(stopInitiator === "user" || stopInitiator === "model" ? { stopInitiator } : {}),
     });
   }
 

@@ -965,6 +965,33 @@ open state is local to the row and not persisted. The TUI shows the full text.
 - **Guessing the primary** (the last content artifact, the largest document): wrong exactly
   when it matters; the only inference kept is the singleton, which is not a guess.
 
+### Durable terminal notifications and cold restore
+
+The terminal notification must survive runtime shutdown, crash, and orphan reconciliation
+without ever being sent twice:
+
+- **One durable outbox.** The SQLite journal writes one `session_input` row with kind
+  `workflowTerminalNotification` in the same transaction as a non-terminal → terminal
+  `dwf_run` transition (completed / errored / stopped, except `stopped(superseded)`).
+  Repeated terminal updates insert nothing; terminal → running on resume cancels the
+  unpromoted row. Normal settlement, shutdown settlement, and startup orphan
+  reconciliation therefore produce the same outbox fact without a second write path.
+- **Normal delivery.** When the background-notification batch persists the terminal
+  message (and writes its `originMeta` with `workflowNotification.kind = "terminal"`),
+  the matching outbox row is promoted in the same step, so it cannot be delivered again.
+- **Resume restore.** `resumeFromStore` sweeps ordinary admitted inputs to `discarded` as
+  before, but skips `workflowTerminalNotification` rows. `restoreWorkflowTerminalNotifications`
+  then returns each missing run's terminal notice as a model-only synthetic user message
+  (with the same terminal `originMeta` card payload), promoting the outbox row; a run
+  whose terminal notice already exists in the transcript only gets its row settled.
+  Restored notices do not start a model turn by themselves; they ride with the next user or
+  model input. Superseded rows are discarded without a message.
+- **Warm reconciliation.** When orphan reconciliation turns a leftover non-terminal run
+  into `stopped(interrupted)`, it replays the same synthesized terminal progress payload
+  (via the cold-replay casting chain) through the parent session progress sink so the warm
+  `workflowRuns` projection receives `run-settled`; no engine event is fabricated in
+  `dwf_event`. The initial reconcile payloads are queued until the App runtime exists.
+
 ## Open questions
 
 - A reminder reaches only the main agent. Once both are spent the user is the one who can

@@ -5,9 +5,13 @@
 // （interruptedRunFailure / reconcileOrphanRuns）拆到本文件；公开面仍从
 // dynamic-workflow-run-service.ts 导出。语义见那边文件头的不变式 4。
 
-import type { Logger } from "@zcode/contracts";
+import type {
+  DynamicWorkflowRunProgressPayload,
+  Logger,
+} from "@zcode/contracts";
 import type { JournalStorePort, RunRecord, WorkflowErrorJson } from "@zcode/dynamic-workflow";
 import { supportsNonTerminalRunQuery } from "./dynamic-workflow-run-journal.js";
+import { replayRunProgress } from "./dynamic-workflow-run-replay.js";
 import {
   INTERRUPTED_FAILURE_CODE,
   TERMINAL_RUN_STATUSES,
@@ -22,6 +26,12 @@ interface DynamicWorkflowOrphanReconcileDeps {
   journal: JournalStorePort;
   parentSessionId: string;
   logger?: Logger;
+  /** 宿主进度接缝：把收敛后的终态合成载荷送回父会话投影（不写 dwf_event）。 */
+  onRunEvent?: (
+    progress: DynamicWorkflowRunProgressPayload,
+    routing: { parentSessionId?: string },
+  ) => void;
+  defaultConcurrency?: number;
 }
 
 /**
@@ -86,9 +96,10 @@ export function reconcileOrphanRuns(deps: DynamicWorkflowOrphanReconcileDeps): v
     try {
       // stopped(interrupted)：可恢复，且与用户
       // 取消 / 模型侧停止分辨得开——reason 说「进程死了」，code 是同一事实的第二证据。
+      const failure = interruptedRunFailure(record.runId);
       journal.updateRunStatus(record.runId, "stopped", {
         stopReason: "interrupted",
-        failure: interruptedRunFailure(record.runId),
+        failure,
       });
       logger?.warn?.("Dynamic workflow run reconciled as interrupted", {
         event: "dynamic_workflow.run.reconciled_interrupted",
@@ -96,6 +107,35 @@ export function reconcileOrphanRuns(deps: DynamicWorkflowOrphanReconcileDeps): v
         previousStatus: record.status,
         runId: record.runId,
       });
+      // 修复原因（#1848）：孤儿收敛只改写了 journal 行，本进程 warm UI 的消息流里没有
+      // run-settled 进度载荷，卡片会一直显示运行中。按冷回放同一条铸造链生成进度载荷并
+      // 经 onRunEvent 送父会话投影（只合成内存载荷，不向 dwf_event 写伪造的引擎事件）。
+      if (deps.onRunEvent) {
+        try {
+          const reconciled = {
+            ...record,
+            status: "stopped",
+            stopReason: "interrupted",
+            failure,
+            timeCreated: 0,
+            timeUpdated: Date.now(),
+          } as unknown as Parameters<typeof replayRunProgress>[0];
+          for (const progress of replayRunProgress(
+            reconciled,
+            deps.journal,
+            deps.defaultConcurrency ?? 1,
+          )) {
+            deps.onRunEvent(progress, { parentSessionId: deps.parentSessionId });
+          }
+        } catch (error) {
+          logger?.warn?.("Dynamic workflow reconciled run progress replay failed", {
+            errorMessage: error instanceof Error ? error.message : String(error),
+            event: "dynamic_workflow.run.reconcile_progress_failed",
+            module: "bootstrap.app",
+            runId: record.runId,
+          });
+        }
+      }
     } catch (error) {
       logger?.warn?.("Dynamic workflow orphan run reconciliation failed", {
         errorMessage: error instanceof Error ? error.message : String(error),

@@ -253,6 +253,7 @@ function mergeRuntimeHooks(
     enabled: true,
     events: mergedEvents,
     maxOutputBytes: base?.maxOutputBytes ?? 32768,
+    ...(base?.onError === undefined ? {} : { onError: base.onError }),
     timeoutMs: base?.timeoutMs ?? 60000,
   };
 }

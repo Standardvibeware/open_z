@@ -392,6 +392,9 @@ export function createDefaultSubagentPort(
             toolset: builtInExplore ? "explore" : "main",
             toolAllowlist: childToolAllowlist,
             toolDisallowlist: this.config.toolDisallowlist,
+            // 修复原因：子代理 runtime 原先不继承父会话的 hooks 配置，子代理工具调用因此
+            // 完全绕过配置级 PreToolUse/PostToolUse 钩子；显式继承父会话的生效配置。
+            hooks: this.config.hooks,
             embeddedSearchBackend: this.config.embeddedSearchBackend,
             nativeSearchEnhancementsEnabled: this.config.nativeSearchEnhancementsEnabled,
             subagents: {
@@ -442,6 +445,13 @@ export function createDefaultSubagentPort(
             toolScheduler: deps.toolScheduler ?? defaultScheduler,
             executionPort: deps.executionPort,
             fileSystemPort: deps.fileSystemPort,
+            // 项目级工作区钩子的准入端口与快照随子会话继承，与父会话共用同一信任结果。
+            ...(this.workspaceHookAdmission === undefined
+              ? {}
+              : { workspaceHookAdmission: this.workspaceHookAdmission }),
+            ...(this.workspaceHookSnapshot === undefined
+              ? {}
+              : { workspaceHookSnapshot: this.workspaceHookSnapshot }),
             // Explore 子运行时会暴露 WebFetch，但之前没有继承主 runtime 的
             // HTTP client port，导致工具在真正发请求前抛出配置错误，而不是网络请求失败。
             httpClientPort: deps.httpClientPort,
