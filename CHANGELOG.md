@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-26 — v4.2.11 release finalized and continuity refreshed
+
+- Verified release workflow run `51899291602` completed **success** for all jobs (`macos-arm64`, `macos-x64`, `windows-x64`, `windows-arm64`, `checksums`); release `v4.2.11-open_z` (id `498053668`) contains all 15 assets: Linux AppImage + `.sha256`, macOS dmg/zip (arm64/x64) + `.sha256`, Windows exe (x64/arm64) + `.sha256`, and combined `SHA256SUMS` (sha256 `bf51e960ee6752285b8b9b0c75f64c640e9221a9f1befd39bac91dfbf767c035`).
+- Pushed release tag `v4.2.11-open_z` at `08557dd8` and release-record commit `b40a0ada` to `main` after full pre-push verification (root typecheck, lint 0 errors, docs stale phrases, architecture, desktop boot gate PASS, engineering suite 176 passed/3 skipped, 1106 passed/26 skipped). For tag-only push, set `ZCODE_PRE_PUSH_BASE="$(git rev-parse HEAD)"` so the affected-test scope resolves instead of requiring `origin/staging`.
+- Updated `DEV_NOTES.md`, `TODO.md`, and `LESSONS.md` for the v4.2.11 state; preserved the untracked `docs/superpowers/specs/2026-12-16-ollama-local-models-design.md` draft.
+
 ## 2026-12-25 — upstream feedback fixes (#1317, #1848, #1862/#361, #1857) — v4.2.11
 
 - **SQLite startup gate no longer latches after the 30 s first-status timeout (#1317).** `ZCodeStorageStartupGate` still fails the current wait with `startup_status_timeout` and a failed snapshot, but a later valid `ready` frame for the same attempt (or a new attempt) clears the latch and lets subsequent requests proceed; sequence/attempt order is enforced and a real SQLite `failed` frame remains terminal. Added `packages/services/test/zcodeStorageStartupGate.test.ts` (registered in the engineering suite).
