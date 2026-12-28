@@ -33,6 +33,7 @@ function Fixture() {
  <AppearanceSectionContent isMacDesktop={platform === "mac"}
  fontSmoothingEnabled={state.fontSmoothingEnabled} setFontSmoothingEnabled={state.setFontSmoothingEnabled}
  theme={state.theme} setTheme={state.setTheme} uiFontSizePx={state.uiFontSizePx} setUiFontSizePx={state.setUiFontSizePx}
+ uiAppearance={state.uiAppearance} setUiAppearance={state.setUiAppearance}
  codePreviewSettings={state.codePreviewSettings} setCodePreviewSettings={state.setCodePreviewSettings} />
  </main></ZCodeIntlProvider>;
 }

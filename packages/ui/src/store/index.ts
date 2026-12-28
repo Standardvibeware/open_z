@@ -31,6 +31,13 @@ import {
   UI_FONT_SIZE_STORAGE_KEY,
 } from "@/lib/uiFontSize.js";
 import {
+  applyUiAppearance,
+  loadUiAppearance,
+  normalizeUiAppearance,
+  UI_APPEARANCE_STORAGE_KEY,
+  type UiAppearancePreferences,
+} from "@/lib/uiAppearance.js";
+import {
   isTaskNotificationEnabled,
   isTaskNotificationSoundPreferenceEnabled,
   persistTaskNotificationEnabled,
@@ -154,6 +161,9 @@ export interface ZCodeState {
   /** UI 字号 token 的基准值（px），不改变根 rem。 */
   uiFontSizePx: number;
   setUiFontSizePx: (fontSizePx: number) => void;
+  /** 本机界面外观自定义：背景色、文字颜色、字体；未设置项跟随主题。 */
+  uiAppearance: UiAppearancePreferences;
+  setUiAppearance: (patch: Partial<UiAppearancePreferences>) => void;
 
   /** 是否启用性能模式 */
   performanceMode: boolean;
@@ -255,6 +265,7 @@ const BROADCAST_FIELDS = new Set([
   "theme",
   "locale",
   "uiFontSizePx",
+  "uiAppearance",
   "fontSmoothingEnabled",
   "interfaceMode",
   "notificationEnabled",
@@ -265,6 +276,7 @@ type BroadcastField =
   | "theme"
   | "locale"
   | "uiFontSizePx"
+  | "uiAppearance"
   | "fontSmoothingEnabled"
   | "interfaceMode"
   | "hideProjectDeviceNames"
@@ -372,6 +384,14 @@ export function createZCodeStore(
       writeSafeLocalStorage(UI_FONT_SIZE_STORAGE_KEY, String(normalizedFontSizePx));
       applyUiFontSizePx(normalizedFontSizePx);
       set({ uiFontSizePx: normalizedFontSizePx });
+    },
+
+    uiAppearance: loadUiAppearance(),
+    setUiAppearance: (patch: Partial<UiAppearancePreferences>) => {
+      const next = normalizeUiAppearance({ ...get().uiAppearance, ...patch });
+      writeSafeLocalStorage(UI_APPEARANCE_STORAGE_KEY, JSON.stringify(next));
+      applyUiAppearance(next);
+      set({ uiAppearance: next });
     },
 
     performanceMode: loadPerformanceMode(),
@@ -571,6 +591,8 @@ export function createZCodeStore(
         state.setFontSmoothingEnabled(msg.payload);
       } else if (field === "uiFontSizePx" && typeof msg.payload === "number") {
         state.setUiFontSizePx(msg.payload);
+      } else if (field === "uiAppearance" && typeof msg.payload === "object" && msg.payload) {
+        state.setUiAppearance(normalizeUiAppearance(msg.payload));
       } else if (field === "notificationEnabled" && typeof msg.payload === "boolean") {
         state.setNotificationEnabled(msg.payload);
       } else if (field === "hideProjectDeviceNames" && typeof msg.payload === "boolean") {
@@ -584,6 +606,7 @@ export function createZCodeStore(
   syncSystemThemeListener(useStore.getState().theme);
   applyTheme(useStore.getState().theme);
   applyUiFontSizePx(useStore.getState().uiFontSizePx);
+  applyUiAppearance(useStore.getState().uiAppearance);
   applyFontSmoothing(useStore.getState().fontSmoothingEnabled);
   document.documentElement.classList.toggle(
     "dark",

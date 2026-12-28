@@ -470,6 +470,8 @@ export function SettingsPage({
   const setFontSmoothingEnabled = useZCodeStore((state) => state.setFontSmoothingEnabled);
   const uiFontSizePx = useZCodeStore((state) => state.uiFontSizePx);
   const setUiFontSizePx = useZCodeStore((state) => state.setUiFontSizePx);
+  const uiAppearance = useZCodeStore((state) => state.uiAppearance);
+  const setUiAppearance = useZCodeStore((state) => state.setUiAppearance);
   const hideProjectDeviceNames = useZCodeStore((state) => state.hideProjectDeviceNames);
   const setHideProjectDeviceNames = useZCodeStore((state) => state.setHideProjectDeviceNames);
   const notificationEnabled = useZCodeStore((state) => state.notificationEnabled);
@@ -2098,6 +2100,8 @@ export function SettingsPage({
                               theme={theme}
                               setTheme={(nextTheme) => handleFooterThemeChange(nextTheme)}
                               uiFontSizePx={uiFontSizePx}
+                              uiAppearance={uiAppearance}
+                              setUiAppearance={setUiAppearance}
                               setUiFontSizePx={(fontSizePx) =>
                                 runUserAction({
                                   input: {

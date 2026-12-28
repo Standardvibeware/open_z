@@ -4128,7 +4128,7 @@ const esES: Record<string, string> = {
   "settings.shortcuts.command.resetZoom": "Restablecer zoom",
   "settings.appearance.interfaceTitle": "Configuración de la interfaz",
   "settings.appearance.interfaceDescription":
-    "Elige el tema de la aplicación y el tamaño del texto de la interfaz.",
+    "Elige el tema de la aplicación, los colores, la fuente y el tamaño del texto de la interfaz.",
   "settings.appearance.codeTitle": "Configuración del código",
   "settings.appearance.codeDescription":
     "Elige los temas, el tamaño de fuente y las opciones de visualización del código, de forma independiente del tamaño de fuente de la interfaz.",
@@ -4138,6 +4138,22 @@ const esES: Record<string, string> = {
   "settings.uiFontSize": "Tamaño de fuente de la interfaz",
   "settings.uiFontSizeDescription":
     "Ajusta el texto de la interfaz sin cambiar los iconos ni las dimensiones del diseño.",
+  "settings.backgroundColor": "Color de fondo",
+  "settings.backgroundColorDescription":
+    "Personaliza el color de fondo de la aplicación. Restablece para seguir el tema seleccionado.",
+  "settings.foregroundColor": "Color del texto",
+  "settings.foregroundColorDescription":
+    "Personaliza el color del texto de la aplicación. Restablece para seguir el tema seleccionado.",
+  "settings.uiFontFamily": "Fuente de la interfaz",
+  "settings.uiFontFamilyDescription": "Elige la fuente que se usa en el texto de la interfaz.",
+  "settings.uiFontFamily.system": "Predeterminada del sistema",
+  "settings.uiFontFamily.sans": "Sin serifa",
+  "settings.uiFontFamily.serif": "Con serifa",
+  "settings.uiFontFamily.mono": "Monoespaciada",
+  "settings.uiFontFamily.custom": "Personalizada",
+  "settings.uiFontFamilyCustom": "Fuente personalizada",
+  "settings.uiFontFamilyCustomPlaceholder": "p. ej. Inter, sans-serif",
+  "settings.appearanceCustomReset": "Restablecer",
   "settings.agentBehavior.title": "Comportamiento y herramientas",
   "settings.systemTitle": "General",
   "settings.systemDescription": "Estas preferencias afectan a la experiencia de la ventana actual.",

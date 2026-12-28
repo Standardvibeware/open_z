@@ -4089,7 +4089,7 @@ const ptBR: Record<string, string> = {
   "settings.shortcuts.command.resetZoom": "Redefinir zoom",
   "settings.appearance.interfaceTitle": "Configurações da interface",
   "settings.appearance.interfaceDescription":
-    "Escolha o tema do app e o tamanho do texto da interface.",
+    "Escolha o tema do app, as cores, a fonte e o tamanho do texto da interface.",
   "settings.appearance.codeTitle": "Configurações de código",
   "settings.appearance.codeDescription":
     "Escolha temas de código, tamanho da fonte e opções de exibição, independentemente do tamanho da fonte da interface.",
@@ -4099,6 +4099,22 @@ const ptBR: Record<string, string> = {
   "settings.uiFontSize": "Tamanho da fonte da interface",
   "settings.uiFontSizeDescription":
     "Ajusta o texto da interface sem alterar ícones ou dimensões do layout.",
+  "settings.backgroundColor": "Cor de fundo",
+  "settings.backgroundColorDescription":
+    "Personalize a cor de fundo do app. Redefina para seguir o tema selecionado.",
+  "settings.foregroundColor": "Cor do texto",
+  "settings.foregroundColorDescription":
+    "Personalize a cor do texto do app. Redefina para seguir o tema selecionado.",
+  "settings.uiFontFamily": "Fonte da interface",
+  "settings.uiFontFamilyDescription": "Escolha a fonte usada no texto da interface.",
+  "settings.uiFontFamily.system": "Padrão do sistema",
+  "settings.uiFontFamily.sans": "Sem serifa",
+  "settings.uiFontFamily.serif": "Com serifa",
+  "settings.uiFontFamily.mono": "Monoespaçada",
+  "settings.uiFontFamily.custom": "Personalizada",
+  "settings.uiFontFamilyCustom": "Fonte personalizada",
+  "settings.uiFontFamilyCustomPlaceholder": "ex.: Inter, sans-serif",
+  "settings.appearanceCustomReset": "Redefinir",
   "settings.agentBehavior.title": "Comportamento e ferramentas",
   "settings.systemTitle": "Geral",
   "settings.systemDescription": "Estas preferências afetam a experiência da janela atual.",

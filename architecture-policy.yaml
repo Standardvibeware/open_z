@@ -2634,4 +2634,8 @@ exceptions:
       - apps/zcode-cli/packages/core/src/runtime/methods/workflow-terminal-notifications.ts
       - apps/zcode-cli/packages/core/src/tool/executor/workflow-terminal-notification.ts
     reason: 上游反馈修复（#1317 启动门禁超时后不永久 latch、#1848 工作流终态通知 durable 出站/恢复/孤儿收敛 warm 进度、#1862 Hook allow 与失败默认、#1857 provider 原始错误正文）只改这些未受管文件或新增小模块：启动门禁保持同一状态所有者；通知从既有 session_input 账本恢复，格式器从既有 BackgroundTaskTracker 原样抽出共用；孤儿收敛沿用冷回放铸造链。不接管整个 zcode-cli/services 模块，不新增跨层依赖或所有者。
+  - id: ui-appearance-customization-preferences
+    rule: unmanaged-new-file
+    paths: [packages/ui/src/lib/uiAppearance.ts]
+    reason: 外观设置新增本机背景色、文字颜色与界面字体偏好（docs/ui/appearance-customization.md），与既有 lib/uiFontSize.ts 同属 UI 渲染偏好纯函数模块：只读写本机 localStorage 并应用根元素 CSS 变量，状态归既有 Zustand store，不新增所有者、协议或跨层依赖；接管整个 ui 未受管模块不在本次范围内。
 

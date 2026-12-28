@@ -4055,7 +4055,7 @@ const idID: Record<string, string> = {
   "settings.shortcuts.command.zoomOut": "Perkecil",
   "settings.shortcuts.command.resetZoom": "Atur ulang zoom",
   "settings.appearance.interfaceTitle": "Pengaturan antarmuka",
-  "settings.appearance.interfaceDescription": "Pilih tema aplikasi dan ukuran teks antarmuka.",
+  "settings.appearance.interfaceDescription": "Pilih tema aplikasi, warna, font, dan ukuran teks antarmuka.",
   "settings.appearance.codeTitle": "Pengaturan kode",
   "settings.appearance.codeDescription":
     "Atur tema, ukuran font, dan opsi tampilan kode secara terpisah dari ukuran font antarmuka.",
@@ -4065,6 +4065,22 @@ const idID: Record<string, string> = {
   "settings.uiFontSize": "Ukuran font antarmuka",
   "settings.uiFontSizeDescription":
     "Sesuaikan ukuran teks antarmuka tanpa mengubah ukuran ikon atau tata letak.",
+  "settings.backgroundColor": "Warna latar",
+  "settings.backgroundColorDescription":
+    "Sesuaikan warna latar aplikasi. Atur ulang untuk mengikuti tema yang dipilih.",
+  "settings.foregroundColor": "Warna teks",
+  "settings.foregroundColorDescription":
+    "Sesuaikan warna teks aplikasi. Atur ulang untuk mengikuti tema yang dipilih.",
+  "settings.uiFontFamily": "Font antarmuka",
+  "settings.uiFontFamilyDescription": "Pilih font untuk teks antarmuka.",
+  "settings.uiFontFamily.system": "Bawaan sistem",
+  "settings.uiFontFamily.sans": "Tanpa kait",
+  "settings.uiFontFamily.serif": "Dengan kait",
+  "settings.uiFontFamily.mono": "Monospace",
+  "settings.uiFontFamily.custom": "Kustom",
+  "settings.uiFontFamilyCustom": "Font kustom",
+  "settings.uiFontFamilyCustomPlaceholder": "mis. Inter, sans-serif",
+  "settings.appearanceCustomReset": "Atur ulang",
   "settings.agentBehavior.title": "Perilaku dan alat",
   "settings.systemTitle": "Umum",
   "settings.systemDescription":

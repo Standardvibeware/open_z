@@ -3618,7 +3618,7 @@ const ruRU: Record<string, string> = {
   "settings.shortcuts.command.resetZoom": "Сбросить масштаб",
   "settings.appearance.interfaceTitle": "Интерфейс",
   "settings.appearance.interfaceDescription":
-    "Выберите тему приложения и размер текста интерфейса.",
+    "Выберите тему приложения, цвета, шрифт и размер текста интерфейса.",
   "settings.appearance.codeTitle": "Настройки кода",
   "settings.appearance.codeDescription":
     "Темы кода, размер шрифта и параметры отображения настраиваются отдельно от шрифта интерфейса.",
@@ -3628,6 +3628,22 @@ const ruRU: Record<string, string> = {
   "settings.uiFontSize": "Размер шрифта интерфейса",
   "settings.uiFontSizeDescription":
     "Меняет размер текста интерфейса без изменения значков и размеров макета.",
+  "settings.backgroundColor": "Цвет фона",
+  "settings.backgroundColorDescription":
+    "Настройте цвет фона приложения. Сбросьте, чтобы следовать выбранной теме.",
+  "settings.foregroundColor": "Цвет текста",
+  "settings.foregroundColorDescription":
+    "Настройте цвет текста приложения. Сбросьте, чтобы следовать выбранной теме.",
+  "settings.uiFontFamily": "Шрифт интерфейса",
+  "settings.uiFontFamilyDescription": "Выберите шрифт для текста интерфейса.",
+  "settings.uiFontFamily.system": "Системный по умолчанию",
+  "settings.uiFontFamily.sans": "Без засечек",
+  "settings.uiFontFamily.serif": "С засечками",
+  "settings.uiFontFamily.mono": "Моноширинный",
+  "settings.uiFontFamily.custom": "Пользовательский",
+  "settings.uiFontFamilyCustom": "Пользовательский шрифт",
+  "settings.uiFontFamilyCustomPlaceholder": "например, Inter, sans-serif",
+  "settings.appearanceCustomReset": "Сбросить",
   "settings.agentBehavior.title": "Поведение и инструменты",
   "settings.systemTitle": "Общие",
   "settings.systemDescription": "Эти параметры влияют на работу текущего окна.",

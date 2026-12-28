@@ -4076,7 +4076,7 @@ const enUS: Record<string, string> = {
   "settings.shortcuts.command.zoomOut": "Zoom Out",
   "settings.shortcuts.command.resetZoom": "Reset Zoom",
   "settings.appearance.interfaceTitle": "Interface Setting",
-  "settings.appearance.interfaceDescription": "Choose the app theme and interface text size.",
+  "settings.appearance.interfaceDescription": "Choose the app theme, colors, font, and interface text size.",
   "settings.appearance.codeTitle": "Code settings",
   "settings.appearance.codeDescription":
     "Choose code themes, font size, and display options independently from the interface font size.",
@@ -4086,6 +4086,22 @@ const enUS: Record<string, string> = {
   "settings.uiFontSize": "UI font size",
   "settings.uiFontSizeDescription":
     "Adjust interface text without changing icons or layout dimensions.",
+  "settings.backgroundColor": "Background color",
+  "settings.backgroundColorDescription":
+    "Customize the app background color. Reset to follow the selected theme.",
+  "settings.foregroundColor": "Font color",
+  "settings.foregroundColorDescription":
+    "Customize the app text color. Reset to follow the selected theme.",
+  "settings.uiFontFamily": "UI font",
+  "settings.uiFontFamilyDescription": "Choose the font used for interface text.",
+  "settings.uiFontFamily.system": "System default",
+  "settings.uiFontFamily.sans": "Sans serif",
+  "settings.uiFontFamily.serif": "Serif",
+  "settings.uiFontFamily.mono": "Monospace",
+  "settings.uiFontFamily.custom": "Custom",
+  "settings.uiFontFamilyCustom": "Custom font family",
+  "settings.uiFontFamilyCustomPlaceholder": "e.g. Inter, sans-serif",
+  "settings.appearanceCustomReset": "Reset",
   "settings.agentBehavior.title": "Behavior and tools",
   "settings.systemTitle": "General",
   "settings.systemDescription": "These preferences affect the current window experience.",

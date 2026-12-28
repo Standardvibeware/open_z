@@ -231,6 +231,24 @@ export const SETTINGS_SEARCH_ITEMS = [
     visibility: "macDesktop",
   },
   {
+    id: "settings.backgroundColor",
+    section: "appearance",
+    description: "settings.backgroundColorDescription",
+    visibility: "all",
+  },
+  {
+    id: "settings.foregroundColor",
+    section: "appearance",
+    description: "settings.foregroundColorDescription",
+    visibility: "all",
+  },
+  {
+    id: "settings.uiFontFamily",
+    section: "appearance",
+    description: "settings.uiFontFamilyDescription",
+    visibility: "all",
+  },
+  {
     id: "settings.uiFontSize",
     section: "appearance",
     description: "settings.uiFontSizeDescription",

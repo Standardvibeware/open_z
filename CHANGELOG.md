@@ -1,5 +1,11 @@
 # open_z CHANGELOG
 
+## 2026-12-28 — appearance customization and ChatLoading performance (local, not pushed)
+
+- **Appearance customization.** Settings → Appearance now has background color and font color pickers with per-item Reset, plus a UI font selector (system default, sans serif, serif, monospace, or custom CSS `font-family` input) alongside the existing UI font size. Overrides are stored locally (`zcode-ui-appearance`), applied as root inline CSS variables across theme surfaces/text/font, and synced across windows through `state:uiAppearance`. Added all 10 locale translations and settings search entries (`settings.backgroundColor`, `settings.foregroundColor`, `settings.uiFontFamily`). Spec `docs/ui/appearance-customization.md`; browser test `packages/ui/test/browser/manual-review/pending/appearance-customization.test.mjs`.
+- **ChatLoading Orbs Z performance (#1872 from `zai-org/feedback`).** `ChatLoadingOrbs` now mounts only the 49-dot union of the 35 sphere dots and 28 Z targets instead of 105 circles, caches written `cx`/`cy`/`opacity` values, hides fully transparent dots and skips updates during the Z hold; the loading-row gradient text drops extra compositing hints. Updated `docs/working-timer-seconds.md`.
+- **Upstream check (2026-12-28).** `zai-org/ZCode` `main` is still `82a618d4` (v4.2.0 sync, 2026-12-07); no newer branches, tags, releases, or commits. Triage of new `zai-org/feedback` issues recorded in `TODO.md`.
+
 ## 2026-12-26 — v4.2.11 release finalized and continuity refreshed
 
 - Verified release workflow run `51899291602` completed **success** for all jobs (`macos-arm64`, `macos-x64`, `windows-x64`, `windows-arm64`, `checksums`); release `v4.2.11-open_z` (id `498053668`) contains all 15 assets: Linux AppImage + `.sha256`, macOS dmg/zip (arm64/x64) + `.sha256`, Windows exe (x64/arm64) + `.sha256`, and combined `SHA256SUMS` (sha256 `bf51e960ee6752285b8b9b0c75f64c640e9221a9f1befd39bac91dfbf767c035`).

@@ -4066,7 +4066,7 @@ const trTR: Record<string, string> = {
   "settings.shortcuts.command.zoomOut": "Uzaklaştır",
   "settings.shortcuts.command.resetZoom": "Yakınlaştırmayı sıfırla",
   "settings.appearance.interfaceTitle": "Arayüz ayarları",
-  "settings.appearance.interfaceDescription": "Uygulama temasını ve arayüz yazı boyutunu seçin.",
+  "settings.appearance.interfaceDescription": "Uygulama temasını, renkleri, yazı tipini ve arayüz yazı boyutunu seçin.",
   "settings.appearance.codeTitle": "Kod ayarları",
   "settings.appearance.codeDescription":
     "Kod temalarını, yazı boyutunu ve görüntüleme seçeneklerini arayüz yazı boyutundan bağımsız olarak seçin.",
@@ -4076,6 +4076,22 @@ const trTR: Record<string, string> = {
   "settings.uiFontSize": "Arayüz yazı boyutu",
   "settings.uiFontSizeDescription":
     "Simgelerin veya düzenin boyutlarını değiştirmeden arayüz yazı boyutunu ayarlayın.",
+  "settings.backgroundColor": "Arka plan rengi",
+  "settings.backgroundColorDescription":
+    "Uygulama arka plan rengini özelleştirin. Seçili temayı izlemek için sıfırlayın.",
+  "settings.foregroundColor": "Yazı rengi",
+  "settings.foregroundColorDescription":
+    "Uygulama metin rengini özelleştirin. Seçili temayı izlemek için sıfırlayın.",
+  "settings.uiFontFamily": "Arayüz yazı tipi",
+  "settings.uiFontFamilyDescription": "Arayüz metni için kullanılacak yazı tipini seçin.",
+  "settings.uiFontFamily.system": "Sistem varsayılanı",
+  "settings.uiFontFamily.sans": "Sans serif",
+  "settings.uiFontFamily.serif": "Serif",
+  "settings.uiFontFamily.mono": "Eş aralıklı",
+  "settings.uiFontFamily.custom": "Özel",
+  "settings.uiFontFamilyCustom": "Özel yazı tipi",
+  "settings.uiFontFamilyCustomPlaceholder": "örn. Inter, sans-serif",
+  "settings.appearanceCustomReset": "Sıfırla",
   "settings.agentBehavior.title": "Davranış ve araçlar",
   "settings.systemTitle": "Genel",
   "settings.systemDescription":

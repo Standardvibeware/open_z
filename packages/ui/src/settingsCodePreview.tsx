@@ -1,6 +1,7 @@
 import type { Theme } from "@/useTheme.js";
 import { useState } from "react";
 import { resolveTheme } from "@/useTheme.js";
+import { Button } from "@/components/ui/button.js";
 import { Card, CardContent } from "@/components/ui/card.js";
 import { Input } from "@/components/ui/input.js";
 import { Switch } from "@/components/ui/switch.js";
@@ -22,6 +23,58 @@ import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import type { CodePreviewSettings } from "@/store/index.js";
 import { THEME_MODES } from "@/settings/settingsPageConfig.js";
 import { MAX_UI_FONT_SIZE_PX, MIN_UI_FONT_SIZE_PX } from "@/lib/uiFontSize.js";
+import {
+  normalizeHexColor,
+  type UiAppearancePreferences,
+  type UiFontFamilyPreset,
+} from "@/lib/uiAppearance.js";
+
+const FONT_FAMILY_PRESET_OPTIONS: UiFontFamilyPreset[] = [
+  "system",
+  "sans",
+  "serif",
+  "mono",
+  "custom",
+];
+
+function ColorOverrideControl({
+  value,
+  fallbackValue,
+  testId,
+  ariaLabel,
+  resetLabel,
+  onChange,
+}: {
+  value: string | null;
+  fallbackValue: string;
+  testId: string;
+  ariaLabel: string;
+  resetLabel: string;
+  onChange: (color: string | null) => void;
+}) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <input
+        type="color"
+        data-testid={testId}
+        aria-label={ariaLabel}
+        value={value ?? fallbackValue}
+        onChange={(event) => onChange(normalizeHexColor(event.currentTarget.value))}
+        className="size-7 cursor-pointer rounded-md border border-input-border bg-transparent p-0.5"
+      />
+      <Button
+        type="button"
+        variant="ghost"
+        size="xs"
+        data-testid={`${testId}-reset`}
+        disabled={value === null}
+        onClick={() => onChange(null)}
+      >
+        {resetLabel}
+      </Button>
+    </div>
+  );
+}
 
 function FontSizeInput({
   value,
@@ -85,6 +138,8 @@ export function AppearanceSectionContent({
   setTheme,
   uiFontSizePx,
   setUiFontSizePx,
+  uiAppearance,
+  setUiAppearance,
   isMacDesktop,
   fontSmoothingEnabled,
   setFontSmoothingEnabled,
@@ -98,6 +153,8 @@ export function AppearanceSectionContent({
   setFontSmoothingEnabled: (enabled: boolean) => void;
   uiFontSizePx: number;
   setUiFontSizePx: (fontSizePx: number) => void;
+  uiAppearance: UiAppearancePreferences;
+  setUiAppearance: (patch: Partial<UiAppearancePreferences>) => void;
 }) {
   const { intl } = useZCodeIntl();
   const activePreviewMode = resolveTheme(theme);
@@ -137,6 +194,85 @@ export function AppearanceSectionContent({
                             id: `settings.themeMode.${mode}`,
                           })}
                         </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              }
+            />
+            <SettingsRow
+              searchId="settings.backgroundColor"
+              label={intl.formatMessage({ id: "settings.backgroundColor" })}
+              description={intl.formatMessage({
+                id: "settings.backgroundColorDescription",
+              })}
+              control={
+                <ColorOverrideControl
+                  value={uiAppearance.backgroundColor}
+                  fallbackValue={activePreviewMode === "dark" ? "#161616" : "#f8f8f8"}
+                  testId="settings-background-color"
+                  ariaLabel={intl.formatMessage({ id: "settings.backgroundColor" })}
+                  resetLabel={intl.formatMessage({ id: "settings.appearanceCustomReset" })}
+                  onChange={(backgroundColor) => setUiAppearance({ backgroundColor })}
+                />
+              }
+            />
+            <SettingsRow
+              searchId="settings.foregroundColor"
+              label={intl.formatMessage({ id: "settings.foregroundColor" })}
+              description={intl.formatMessage({
+                id: "settings.foregroundColorDescription",
+              })}
+              control={
+                <ColorOverrideControl
+                  value={uiAppearance.foregroundColor}
+                  fallbackValue={activePreviewMode === "dark" ? "#f5f5f5" : "#0d0d0d"}
+                  testId="settings-foreground-color"
+                  ariaLabel={intl.formatMessage({ id: "settings.foregroundColor" })}
+                  resetLabel={intl.formatMessage({ id: "settings.appearanceCustomReset" })}
+                  onChange={(foregroundColor) => setUiAppearance({ foregroundColor })}
+                />
+              }
+            />
+            <SettingsRow
+              searchId="settings.uiFontFamily"
+              label={intl.formatMessage({ id: "settings.uiFontFamily" })}
+              description={intl.formatMessage({
+                id: "settings.uiFontFamilyDescription",
+              })}
+              detail={
+                uiAppearance.fontFamilyPreset === "custom" ? (
+                  <Input
+                    data-testid="settings-font-family-custom"
+                    aria-label={intl.formatMessage({ id: "settings.uiFontFamilyCustom" })}
+                    value={uiAppearance.fontFamilyCustom}
+                    placeholder={intl.formatMessage({
+                      id: "settings.uiFontFamilyCustomPlaceholder",
+                    })}
+                    onChange={(event) =>
+                      setUiAppearance({ fontFamilyCustom: event.currentTarget.value })
+                    }
+                  />
+                ) : null
+              }
+              control={
+                <Select
+                  value={uiAppearance.fontFamilyPreset}
+                  onValueChange={(value) =>
+                    setUiAppearance({ fontFamilyPreset: value as UiFontFamilyPreset })
+                  }
+                >
+                  <SelectTrigger
+                    size="lg"
+                    data-testid="settings-font-family-trigger"
+                    className="w-[260px] min-w-0 justify-between"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {FONT_FAMILY_PRESET_OPTIONS.map((preset) => (
+                      <SelectItem key={preset} value={preset}>
+                        {intl.formatMessage({ id: `settings.uiFontFamily.${preset}` })}
                       </SelectItem>
                     ))}
                   </SelectContent>
