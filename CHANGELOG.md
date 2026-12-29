@@ -7,6 +7,7 @@
 - **Marketplace catalog drift.** Live `cdn-zcode.z.ai` marketplace now lists 64 plugins (40 official, 24 community); vs the 2026-12-14 stock cache: +24 plugins (15 official, 9 community), −29 entries (all 17 built-in definitions plus 12 community plugins; built-ins are now seeded locally only). No fork code impact; optional `FORK.md` audit refresh.
 - **Feedback triage.** New `zai-org/feedback` issues #1874–#1883 triaged in `TODO.md`.
 - Version bump to 4.2.12.
+- Published `v4.2.12-open_z` (release id `502768467`, tag/commit `5d4148cf`): Linux `Open.Z.Code-4.2.12-linux-x86_64.AppImage` (`244,783,666` bytes, sha256 `afdf6272944473214f8630638a7d709f345a65ca7c8f22b7867edef6e2d78be0`) + `.sha256` uploaded; macOS arm64/x64 and Windows x64/arm64 dmg/zip/exe assets built by workflow run `52576577847` (attempt 1 `macos-arm64` runner cancelled before steps; attempt 2 `rerun-failed-jobs` succeeded; all 5 jobs success); combined `SHA256SUMS` uploaded (sha256 `a46ade49b7fad3901383c3852daa9a16155fe87944e631bcca5aa59f24803b22`). All 15 release assets uploaded and digests match.
 
 ## 2026-12-28 — appearance customization and ChatLoading performance (local, not pushed)
 
