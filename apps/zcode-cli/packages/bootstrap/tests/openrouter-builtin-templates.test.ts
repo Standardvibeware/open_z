@@ -96,7 +96,7 @@ describe("OpenRouter builtin templates", () => {
 
   it("shares one curated member list across all three protocols", () => {
     const members = template(formal, "openrouter").config.builtinModelIds;
-    expect(members).toHaveLength(71);
+    expect(members).toHaveLength(72);
     for (const templateId of SIBLINGS) {
       expect(template(formal, templateId).config.builtinModelIds).toEqual(members);
       expect(template(testConfig, templateId).config.builtinModelIds).toEqual(members);
@@ -118,7 +118,7 @@ describe("OpenRouter builtin templates", () => {
         .filter((rule) => rule.config.enabled === true)
         .map((rule) => rule.modelId)
         .sort();
-      expect(enabled).toHaveLength(17);
+      expect(enabled).toHaveLength(18);
       return enabled;
     });
     expect(enabledByTemplate[1]).toEqual(enabledByTemplate[0]);
@@ -136,8 +136,8 @@ describe("OpenRouter builtin templates", () => {
   });
 
   it("keeps the formal and test releases equivalent apart from test-only site rules", () => {
-    expect(formal.revision).toBe(56);
-    expect(testConfig.revision).toBe(56);
+    expect(formal.revision).toBe(57);
+    expect(testConfig.revision).toBe(57);
 
     expect(JSON.stringify(testConfig.config.providerConfigRules)).toBe(
       JSON.stringify(formal.config.providerConfigRules),

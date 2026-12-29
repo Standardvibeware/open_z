@@ -25,7 +25,7 @@ open_z is an independent fork of [ZCode](https://github.com/zai-org/ZCode), sync
 | --- | --- |
 | Surfaces | `packages/desktop` for Electron main, host, renderer, and packaging. `apps/zcode-cli` for the Agent CLI, TUI, runtime, and tools. |
 | Telemetry | Exporters and telemetry-only modules are deleted instead of hidden behind a flag. Retained compatibility shells are listed in [FORK.md](FORK.md) and send no data. |
-| Providers | The bundled catalog is authoritative and remote CDN refresh is disabled. Revision 56 ships 52 templates, including OpenRouter in three protocols, 13 common cloud providers, and local Ollama. |
+| Providers | The bundled catalog is authoritative and remote CDN refresh is disabled. Revision 57 ships 52 templates, including OpenRouter in three protocols, 13 common cloud providers, and local Ollama. |
 | Upstream | ZCode v4.2.0 (CLI 0.18.4), last synced 2026-12-07. Fork decisions and the sync procedure live in [FORK.md](FORK.md). |
 | Toolchain | Node.js 24.14.0 and pnpm 10.33.2, pinned in [mise.toml](mise.toml). Desktop packaging targets macOS, Windows, and Linux. |
 

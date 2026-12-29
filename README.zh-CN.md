@@ -24,7 +24,7 @@ open_z 是 [ZCode](https://github.com/zai-org/ZCode) 的独立分支，当前同
 | --- | --- |
 | 使用入口 | `packages/desktop` 提供 Electron Main、Host、Renderer 与桌面打包；`apps/zcode-cli` 提供 Agent CLI、TUI、运行时与工具。 |
 | 遥测 | 上报模块和仅用于遥测的 UI 模块直接删除，不再靠开关隐藏。保留的兼容壳记录在 [FORK.md](FORK.md)，不发送数据。 |
-| Provider | 内置配置是唯一来源，远程 CDN 刷新已禁用。revision 56 共 52 个模板，包含 OpenRouter 三种协议入口、13 个常见云厂商和本地 Ollama。 |
+| Provider | 内置配置是唯一来源，远程 CDN 刷新已禁用。revision 57 共 52 个模板，包含 OpenRouter 三种协议入口、13 个常见云厂商和本地 Ollama。 |
 | 上游基线 | ZCode v4.2.0（CLI 0.18.4），最近同步日期 2026-12-07。分支决策和同步流程见 [FORK.md](FORK.md)。 |
 | 工具链 | Node.js 24.14.0 和 pnpm 10.33.2，版本固定在 [mise.toml](mise.toml)。桌面打包面向 macOS、Windows 和 Linux。 |
 
